@@ -31,16 +31,23 @@ function contrast(a, b) {
 }
 
 describe('contraste de tokens', () => {
-  it('el azul de texto sobre fondo claro cumple AA', () => {
-    expect(contrast(token('--color-primary-600'), '#ffffff')).toBeGreaterThanOrEqual(4.5)
+  it('el texto secundario sobre dark cumple AA', () => {
+    expect(contrast(token('--text-dark-2'), token('--ink-950'))).toBeGreaterThanOrEqual(4.5)
   })
 
-  it('el acento sobre superficies oscuras cumple AA', () => {
-    expect(contrast(token('--color-primary-on-dark'), token('--color-ink-900'))).toBeGreaterThanOrEqual(4.5)
+  it('el cyan de señal sobre dark cumple AA', () => {
+    expect(contrast(token('--cyan'), token('--ink-950'))).toBeGreaterThanOrEqual(4.5)
   })
 
-  it('el degradado del botón primario mantiene AA en sus extremos', () => {
-    expect(contrast('#1f3bd6', '#ffffff')).toBeGreaterThanOrEqual(4.5)
-    expect(contrast('#2b4dff', '#ffffff')).toBeGreaterThanOrEqual(4.5)
+  it('el azul de texto sobre paper cumple AA', () => {
+    expect(contrast(token('--primary-strong'), token('--paper'))).toBeGreaterThanOrEqual(4.5)
+  })
+
+  it('el texto principal sobre dark cumple AA', () => {
+    expect(contrast(token('--text-dark-1'), token('--ink-950'))).toBeGreaterThanOrEqual(4.5)
+  })
+
+  it('el texto secundario sobre paper cumple AA', () => {
+    expect(contrast(token('--text-light-2'), token('--paper'))).toBeGreaterThanOrEqual(4.5)
   })
 })

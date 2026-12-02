@@ -12,8 +12,8 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--color-surface-0);
-  color: var(--color-text-900);
+  background: var(--ink-950);
+  color: var(--text-dark-2);
   font-family: var(--font-body);
   font-size: var(--text-body-size);
   line-height: var(--text-body-line);
@@ -65,13 +65,14 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-primary-500);
+  outline: 2px solid var(--cyan);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
 ::selection {
-  background: rgba(43, 77, 255, 0.18);
+  background: rgba(34, 211, 238, 0.24);
+  color: var(--text-dark-1);
 }
 
 /* ---------- Layout ---------- */
@@ -88,8 +89,13 @@ button {
 }
 
 .section--dark {
-  background: var(--color-ink-900);
-  color: var(--color-white);
+  background: var(--ink-900);
+  color: var(--text-dark-1);
+}
+
+.section--paper {
+  background: var(--paper);
+  color: var(--text-light-1);
 }
 
 /* ---------- Tipografía ---------- */
@@ -98,7 +104,7 @@ button {
 .type-h1,
 .type-h2,
 .type-h3 {
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   color: inherit;
   margin: 0;
 }
@@ -149,18 +155,27 @@ button {
 }
 
 .type-label {
+  font-family: var(--font-mono);
   font-size: var(--text-label-size);
   line-height: var(--text-label-line);
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.type-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-size);
+  line-height: var(--text-mono-line);
+  letter-spacing: 0.02em;
 }
 
 .text-muted {
-  color: var(--color-text-500);
+  color: var(--text-light-2);
 }
 
 .text-muted-dark {
-  color: var(--color-text-300);
+  color: var(--text-dark-3);
 }
 
 .sr-only {
@@ -181,24 +196,24 @@ button {
   }
 
   .type-display {
-    font-size: 48px;
-    line-height: 54px;
+    font-size: 56px;
+    line-height: 62px;
   }
 
   .type-h1 {
-    font-size: 38px;
-    line-height: 46px;
+    font-size: 42px;
+    line-height: 48px;
   }
 
   .type-h2 {
-    font-size: 30px;
-    line-height: 38px;
+    font-size: 32px;
+    line-height: 40px;
   }
 }
 
 @media (max-width: 600px) {
   .container {
-    padding-inline: 24px;
+    padding-inline: 20px;
   }
 
   .section {
@@ -206,18 +221,18 @@ button {
   }
 
   .type-display {
-    font-size: 38px;
-    line-height: 44px;
+    font-size: 44px;
+    line-height: 48px;
   }
 
   .type-h1 {
-    font-size: 32px;
-    line-height: 40px;
+    font-size: 34px;
+    line-height: 42px;
   }
 
   .type-h2 {
-    font-size: 26px;
-    line-height: 34px;
+    font-size: 27px;
+    line-height: 35px;
   }
 
   .type-h3 {
