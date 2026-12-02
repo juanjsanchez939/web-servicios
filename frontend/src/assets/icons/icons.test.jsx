@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { render } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import {
   ArrowIcon,
   BrandLogo,
@@ -34,7 +35,11 @@ describe('iconos', () => {
   })
 
   it('BrandLogo enlaza al inicio y muestra el wordmark', () => {
-    const { container, getByRole } = render(<BrandLogo href="/" />)
+    const { container, getByRole } = render(
+      <MemoryRouter>
+        <BrandLogo href="/" />
+      </MemoryRouter>,
+    )
 
     expect(getByRole('link', { name: /stack-five/i })).toHaveAttribute('href', '/')
     expect(container.querySelector('[data-testid="wordmark"]')).toHaveTextContent('Stack-Five')

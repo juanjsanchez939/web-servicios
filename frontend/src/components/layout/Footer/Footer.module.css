@@ -1,0 +1,139 @@
+.footer {
+  margin-top: auto;
+  padding-block: 72px 32px;
+  background: var(--color-ink-900);
+  color: var(--color-text-300);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 48px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 360px;
+}
+
+.claim {
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-line);
+  color: var(--color-text-300);
+}
+
+.socials {
+  display: flex;
+  gap: 10px;
+}
+
+.socials a {
+  border-color: var(--color-white-12);
+  color: var(--color-text-300);
+}
+
+.socials a:hover {
+  border-color: var(--color-primary-500);
+  color: var(--color-surface-0);
+  background: rgba(76, 107, 255, 0.14);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-surface-0);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+}
+
+.link {
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-line);
+  color: var(--color-text-300);
+  transition: color 160ms ease;
+}
+
+.link:hover {
+  color: var(--color-surface-0);
+}
+
+.muted {
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-line);
+  color: var(--color-text-300);
+}
+
+.legal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-white-08);
+  font-size: var(--text-caption-size);
+  color: var(--color-text-300);
+}
+
+.legal p {
+  margin: 0;
+}
+
+.legalLinks {
+  display: flex;
+  gap: 20px;
+}
+
+.legalLinks a {
+  color: var(--color-text-300);
+}
+
+.legalLinks a:hover {
+  color: var(--color-surface-0);
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer {
+    padding-top: 56px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .legal {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 40px;
+  }
+}

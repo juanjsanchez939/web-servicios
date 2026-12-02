@@ -1,3 +1,4 @@
+﻿import { Link } from 'react-router-dom'
 import styles from './Breadcrumbs.module.css'
 
 /**
@@ -14,9 +15,9 @@ export default function Breadcrumbs({ items }) {
           return (
             <li key={`${item.label}-${index}`} className={styles.item}>
               {item.href && !isLast ? (
-                <a href={item.href} className={styles.link}>
+                <Link to={item.href} className={styles.link}>
                   {item.label}
-                </a>
+                </Link>
               ) : (
                 <span aria-current={isLast ? 'page' : undefined} className={styles.current}>
                   {item.label}
@@ -34,3 +35,4 @@ export default function Breadcrumbs({ items }) {
     </nav>
   )
 }
+

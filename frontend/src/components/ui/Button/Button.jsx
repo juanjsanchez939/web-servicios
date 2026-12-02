@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import styles from './Button.module.css'
 
 /**
@@ -33,6 +34,22 @@ export default function Button({
     .join(' ')
 
   if (as === 'a' || href) {
+    const isInternal = typeof href === 'string' && href.startsWith('/') && !href.startsWith('//')
+
+    if (isInternal) {
+      return (
+        <Link
+          to={href}
+          className={classes}
+          aria-disabled={disabled || undefined}
+          tabIndex={disabled ? -1 : undefined}
+          {...rest}
+        >
+          {children}
+        </Link>
+      )
+    }
+
     return (
       <a
         href={href}

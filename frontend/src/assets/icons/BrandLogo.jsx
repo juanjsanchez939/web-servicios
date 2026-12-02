@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import styles from './BrandLogo.module.css'
 
 const SIZES = {
@@ -30,8 +31,8 @@ export default function BrandLogo({ variant = 'light', href = '/', size = 'md' }
   if (!href) return logo
 
   return (
-    <a href={href} className={styles.link} aria-label="Stack-Five, ir al inicio">
+    <Link to={href} className={styles.link} aria-label="Stack-Five, ir al inicio">
       {logo}
-    </a>
+    </Link>
   )
 }
