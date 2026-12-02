@@ -1,0 +1,65 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.isotipo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-primary-600);
+  letter-spacing: -0.04em;
+}
+
+.wordmark {
+  letter-spacing: -0.03em;
+}
+
+.dash {
+  color: var(--color-primary-600);
+}
+
+.logo[data-variant='dark'] .wordmark {
+  color: var(--color-surface-0);
+}
+
+.logo[data-variant='dark'] .isotipo,
+.logo[data-variant='dark'] .dash {
+  color: var(--color-primary-500);
+}
+
+.sm {
+  font-size: 16px;
+}
+
+.md {
+  font-size: 20px;
+}
+
+.lg {
+  font-size: 26px;
+}
+
+.isotipo.sm {
+  font-size: 16px;
+}
+
+.isotipo.md {
+  font-size: 20px;
+}
+
+.isotipo.lg {
+  font-size: 26px;
+}
