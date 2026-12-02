@@ -6,6 +6,8 @@ import ScrollToTop from './ScrollToTop'
 const HomePage = lazy(() => import('@/pages/HomePage/HomePage'))
 const ServicesPage = lazy(() => import('@/pages/ServicesPage/ServicesPage'))
 const ServiceDetailPage = lazy(() => import('@/pages/ServiceDetailPage/ServiceDetailPage'))
+const TeamPage = lazy(() => import('@/pages/TeamPage/TeamPage'))
+const RoleProfilePage = lazy(() => import('@/pages/RoleProfilePage/RoleProfilePage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage/NotFoundPage'))
 
 export default function AppRoutes() {
@@ -17,6 +19,8 @@ export default function AppRoutes() {
           <Route path="/" element={<HomePage />} />
           <Route path="/servicios" element={<ServicesPage />} />
           <Route path="/servicios/:slug" element={<ServiceDetailPage />} />
+          <Route path="/equipo" element={<TeamPage />} />
+          <Route path="/equipo/:rol" element={<RoleProfilePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
