@@ -10,6 +10,7 @@ export default function NotFoundPage() {
     <section className={styles.section}>
       <Container className={styles.inner}>
         <img className={styles.image} src="/images/lost.png" alt="" />
+        <p className={styles.log}>// sistema · ruta no encontrada</p>
         <p className={styles.code}>404</p>
         <h1 className={`type-h1 ${styles.title}`}>Esta página no existe</h1>
         <p className={styles.text}>

@@ -5,10 +5,11 @@ import styles from './Breadcrumbs.module.css'
  * Migas de pan.
  * @param {Object} props
  * @param {Array<{label:string, href?:string}>} props.items
+ * @param {'light'|'dark'} [props.tone='light']
  */
-export default function Breadcrumbs({ items }) {
+export default function Breadcrumbs({ items, tone = 'light' }) {
   return (
-    <nav aria-label="Migas de pan" className={styles.nav}>
+    <nav aria-label="Migas de pan" className={`${styles.nav} ${styles[tone]}`}>
       <ol className={styles.list}>
         {items.map((item, index) => {
           const isLast = index === items.length - 1

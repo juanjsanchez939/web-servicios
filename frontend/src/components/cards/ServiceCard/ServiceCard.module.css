@@ -137,8 +137,8 @@
 }
 
 .media {
-  margin: -22px -22px 0;
-  border-bottom: 1px solid var(--line-dark);
+  margin: 0 -22px 0;
+  border-block: 1px solid var(--line-dark);
   background: var(--ink-900);
 }
 

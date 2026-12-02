@@ -34,3 +34,20 @@
   color: var(--text-light-2);
   opacity: 0.6;
 }
+
+.dark .list,
+.dark .link {
+  color: var(--text-dark-3);
+}
+
+.dark .link:hover {
+  color: var(--cyan);
+}
+
+.dark .current {
+  color: var(--text-dark-1);
+}
+
+.dark .separator {
+  color: var(--text-dark-3);
+}

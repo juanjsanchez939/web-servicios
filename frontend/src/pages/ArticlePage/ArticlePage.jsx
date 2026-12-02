@@ -62,6 +62,7 @@ export default function ArticlePage() {
       <article>
         <header className={`container ${styles.header}`}>
           <Breadcrumbs
+            tone="dark"
             items={[
               { label: 'Inicio', href: '/' },
               { label: 'Blog', href: '/blog' },

@@ -36,6 +36,7 @@ export default function ServiceDetailPage() {
       <section className={styles.hero}>
         <div className="container">
           <Breadcrumbs
+            tone="dark"
             items={[
               { label: 'Inicio', href: '/' },
               { label: 'Servicios', href: '/servicios' },
@@ -50,7 +51,7 @@ export default function ServiceDetailPage() {
               <p className={styles.summary}>{service.summary}</p>
               <div className={styles.actions}>
                 <Button href="/contacto">Hablemos</Button>
-                <Button href="/servicios" variant="secondary">
+                <Button href="/servicios" variant="secondary" onDark>
                   Ver servicios
                 </Button>
               </div>

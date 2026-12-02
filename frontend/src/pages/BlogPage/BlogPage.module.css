@@ -2,8 +2,8 @@
   position: relative;
   overflow: hidden;
   padding-block: 64px 64px;
-  background: var(--color-ink-900);
-  color: var(--color-surface-0);
+  background: var(--ink-950);
+  color: var(--text-dark-1);
 }
 
 .glow {
@@ -25,12 +25,12 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-primary-on-dark);
+  color: var(--cyan);
 }
 
 .title {
   margin: 0;
-  color: var(--color-surface-0);
+  color: var(--text-dark-1);
 }
 
 .subtitle {
@@ -38,7 +38,7 @@
   margin: 16px 0 0;
   font-size: var(--text-body-l-size);
   line-height: var(--text-body-l-line);
-  color: var(--color-text-300);
+  color: var(--text-dark-2);
 }
 
 .filters {
@@ -51,12 +51,12 @@
 .filter {
   min-height: 40px;
   padding-inline: 16px;
-  border: 1px solid var(--color-white-12);
+  border: 1px solid var(--line-dark);
   border-radius: var(--radius-pill);
   background: transparent;
   font-size: var(--text-small-size);
   font-weight: 500;
-  color: var(--color-text-300);
+  color: var(--text-dark-2);
   transition:
     background-color 160ms ease,
     color 160ms ease,
@@ -64,18 +64,18 @@
 }
 
 .filter:hover {
-  color: var(--color-surface-0);
+  color: var(--text-dark-1);
   border-color: var(--color-primary-500);
 }
 
 .filterActive {
-  background: var(--color-primary-600);
-  border-color: var(--color-primary-600);
-  color: var(--color-surface-0);
+  background: var(--primary-strong);
+  border-color: var(--primary-strong);
+  color: var(--text-dark-1);
 }
 
 .featuredSection {
-  background: var(--color-surface-0);
+  background: var(--paper-raised);
   padding-block: 56px;
 }
 
@@ -85,22 +85,22 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-primary-600);
+  color: var(--primary-strong);
 }
 
 .featured {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
   overflow: hidden;
-  border: 1px solid var(--color-border-200);
+  border: 1px solid var(--line-light);
   border-radius: var(--radius-card);
-  background: var(--color-surface-50);
-  box-shadow: var(--shadow-card);
+  background: var(--paper);
+  
 }
 
 .featuredMedia {
   min-height: 320px;
-  background: var(--color-ink-900);
+  background: var(--ink-950);
 }
 
 .featuredMedia img {
@@ -124,7 +124,7 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-primary-600);
+  color: var(--primary-strong);
 }
 
 .featuredTitle {
@@ -138,7 +138,7 @@
 }
 
 .featuredTitle a:hover {
-  color: var(--color-primary-600);
+  color: var(--primary-strong);
 }
 
 .featuredExcerpt {
@@ -150,11 +150,11 @@
   margin-top: 6px;
   font-size: var(--text-small-size);
   font-weight: 600;
-  color: var(--color-primary-600);
+  color: var(--primary-strong);
 }
 
 .gridSection {
-  background: var(--color-surface-50);
+  background: var(--paper);
   padding-block: 56px 72px;
 }
 
@@ -171,8 +171,8 @@
 
 .newsletter {
   padding-block: 56px;
-  background: var(--color-ink-900);
-  color: var(--color-surface-0);
+  background: var(--ink-950);
+  color: var(--text-dark-1);
 }
 
 .newsletterInner {
@@ -185,13 +185,13 @@
 .newsletterTitle {
   margin: 0 0 8px;
   max-width: 420px;
-  color: var(--color-surface-0);
+  color: var(--text-dark-1);
 }
 
 .newsletterText {
   margin: 0;
   max-width: 460px;
-  color: var(--color-text-300);
+  color: var(--text-dark-2);
 }
 
 .newsletterForm {
@@ -204,15 +204,15 @@
 .newsletterInput {
   height: 52px;
   padding-inline: 16px;
-  border: 1px solid var(--color-white-12);
+  border: 1px solid var(--line-dark);
   border-radius: var(--radius-input);
   background: var(--color-ink-800);
-  color: var(--color-surface-0);
+  color: var(--text-dark-1);
   font-size: 15px;
 }
 
 .newsletterInput::placeholder {
-  color: var(--color-text-300);
+  color: var(--text-dark-2);
 }
 
 .newsletterInput:focus {
@@ -227,7 +227,7 @@
   border: 0;
   border-radius: var(--radius-button);
   background: var(--gradient-primary);
-  color: var(--color-surface-0);
+  color: var(--text-dark-1);
   font-weight: 600;
 }
 
