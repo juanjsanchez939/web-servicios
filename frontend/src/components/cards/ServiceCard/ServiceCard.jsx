@@ -14,16 +14,35 @@ const ICONS = {
 /**
  * Card de servicio. `variant="media"` muestra la ilustración del servicio.
  * @param {Object} props
- * @param {{slug:string, title:string, excerpt:string, icon?:string, image?:string}} props.service
+ * @param {{slug:string, title:string, excerpt:string, icon?:string, image?:string, stack?:string[]}} props.service
  * @param {'default'|'media'} [props.variant='default']
+ * @param {number} [props.index]
  */
-export default function ServiceCard({ service, variant = 'default' }) {
+export default function ServiceCard({ service, variant = 'default', index = 0 }) {
   const Icon = ICONS[service.icon] ?? ICONS.default
   const href = `/servicios/${service.slug}`
+  const code = String(index + 1).padStart(2, '0')
+
+  const header = (
+    <div className={styles.top} aria-hidden="true">
+      <span className={styles.index}>{code}</span>
+      <span className={styles.file}>{service.slug}.service</span>
+      <span className={styles.signal} />
+    </div>
+  )
+
+  const stack = service.stack?.length ? (
+    <ul className={styles.stack}>
+      {service.stack.slice(0, 3).map((tech) => (
+        <li key={tech}>{tech}</li>
+      ))}
+    </ul>
+  ) : null
 
   if (variant === 'media' && service.image) {
     return (
       <article className={`${styles.card} ${styles.mediaCard}`}>
+        {header}
         <div className={styles.media}>
           <img src={service.image} alt="" loading="lazy" />
         </div>
@@ -34,8 +53,9 @@ export default function ServiceCard({ service, variant = 'default' }) {
             </Link>
           </h3>
           <p className={styles.excerpt}>{service.excerpt}</p>
+          {stack}
           <span className={styles.more} aria-hidden="true">
-            Ver servicio
+            ver servicio
             <ArrowIcon size={16} />
           </span>
         </div>
@@ -45,6 +65,7 @@ export default function ServiceCard({ service, variant = 'default' }) {
 
   return (
     <article className={styles.card}>
+      {header}
       <span className={styles.icon} aria-hidden="true">
         <Icon size={22} />
       </span>
@@ -54,8 +75,9 @@ export default function ServiceCard({ service, variant = 'default' }) {
         </Link>
       </h3>
       <p className={styles.excerpt}>{service.excerpt}</p>
+      {stack}
       <span className={styles.more} aria-hidden="true">
-        Ver servicio
+        ver servicio
         <ArrowIcon size={16} />
       </span>
     </article>

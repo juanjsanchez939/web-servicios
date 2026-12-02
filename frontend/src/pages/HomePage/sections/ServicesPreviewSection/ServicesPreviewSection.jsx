@@ -11,20 +11,24 @@ export default function ServicesPreviewSection() {
         <Reveal>
           <div className={styles.head}>
             <SectionHeading
-              eyebrow="Servicios"
+              eyebrow="// servicios · 05 módulos"
               title="Lo que construimos, de punta a punta"
               description="Cinco disciplinas, un solo equipo. Cada servicio se conecta con el resto."
+              tone="dark"
             />
-            <Link className={styles.more} to="/servicios">
-              Ver todos los servicios
-            </Link>
+            <div className={styles.headMeta}>
+              <span className={styles.count}>sistema_activo</span>
+              <Link className={styles.more} to="/servicios">
+                Ver todos los servicios
+              </Link>
+            </div>
           </div>
         </Reveal>
 
         <div className={styles.grid}>
           {SERVICES.map((service, index) => (
             <Reveal key={service.slug} delay={index * 70} className={styles.cell}>
-              <ServiceCard service={service} />
+              <ServiceCard service={service} index={index} />
             </Reveal>
           ))}
         </div>

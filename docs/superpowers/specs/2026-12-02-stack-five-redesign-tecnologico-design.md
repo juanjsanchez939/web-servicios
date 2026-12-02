@@ -85,9 +85,9 @@ Secciones claras de respiro:
 
 | Token | Hex | Uso |
 |---|---|---|
-| `--paper` | `#F3F5FA` | Fondo de sección clara |
-| `--paper-raised` | `#FFFFFF` | Paneles |
-| `--line-light` | `#D9DEEA` | Bordes |
+| `--paper` | `#E8ECF4` | Fondo de sección clara |
+| `--paper-raised` | `#F5F7FB` | Paneles |
+| `--line-light` | `#D2D8E6` | Bordes |
 | `--text-light-1` | `#0A0F1E` | Titulares |
 | `--text-light-2` | `#4A5068` | Cuerpo |
 

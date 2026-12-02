@@ -1,26 +1,27 @@
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border: 1px solid var(--color-border-200);
+  border: 1px solid var(--line-light);
   border-radius: var(--radius-card);
-  background: var(--color-surface-0);
-  box-shadow: var(--shadow-card);
+  background: var(--paper-raised);
   transition:
-    transform 180ms ease,
-    box-shadow 180ms ease;
+    border-color 180ms ease,
+    background-color 180ms ease;
 }
 
 .card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(43, 77, 255, 0.4);
+  background: #ffffff;
 }
 
 .media {
   aspect-ratio: 4 / 4.4;
   overflow: hidden;
-  background: var(--color-ink-900);
+  background: var(--ink-900);
+  border-bottom: 1px solid var(--line-light);
 }
 
 .media img {
@@ -39,34 +40,32 @@
 
 .name {
   margin: 0;
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   font-size: 17px;
   line-height: 24px;
-  font-weight: 600;
-  color: var(--color-text-900);
+  font-weight: 500;
+  color: var(--text-light-1);
 }
 
 .link:hover {
-  color: var(--color-primary-600);
+  color: var(--primary-strong);
 }
 
 .role {
   margin: 0;
-  font-size: var(--text-small-size);
-  line-height: var(--text-small-line);
-  color: var(--color-text-500);
-}
-
-.card {
-  position: relative;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  color: var(--text-light-2);
 }
 
 .card::before {
   content: '';
   position: absolute;
   inset: 0 0 auto 0;
-  height: 2px;
-  background: linear-gradient(90deg, #2b4dff, #6e4bff, #22d3ee);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary-strong), transparent);
   opacity: 0;
   transition: opacity 220ms ease;
   pointer-events: none;
