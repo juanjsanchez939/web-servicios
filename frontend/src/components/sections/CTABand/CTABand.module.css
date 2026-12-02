@@ -1,23 +1,38 @@
 .wrap {
   padding-block: 24px 96px;
-  background: var(--color-surface-0);
+  background: var(--ink-950);
 }
 
 .band {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 40px;
   padding: 52px 56px;
-  border-radius: var(--radius-band);
+  border: 1px solid rgba(143, 162, 255, 0.22);
+  border-radius: var(--radius-card);
   background:
-    radial-gradient(circle at 82% 10%, rgba(168, 85, 247, 0.55), transparent 55%),
-    linear-gradient(135deg, #1f3bd6 0%, #2b4dff 45%, #6e4bff 100%);
-  color: var(--color-surface-0);
-  box-shadow: 0 24px 60px rgba(43, 77, 255, 0.28);
+    radial-gradient(circle at 82% 10%, rgba(139, 92, 246, 0.45), transparent 55%),
+    linear-gradient(135deg, #1e38bd 0%, #2b4dff 45%, #6e4bff 100%);
+  color: var(--text-dark-1);
+  overflow: hidden;
+}
+
+.band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(120deg, transparent 35%, #000 100%);
+  pointer-events: none;
 }
 
 .copy {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -26,17 +41,18 @@
 
 .title {
   margin: 0;
-  color: var(--color-surface-0);
+  color: var(--text-dark-1);
 }
 
 .description {
   margin: 0;
   font-size: var(--text-body-l-size);
   line-height: var(--text-body-l-line);
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(244, 246, 255, 0.82);
 }
 
 .cta {
+  position: relative;
   flex: none;
 }
 

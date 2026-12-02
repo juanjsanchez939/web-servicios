@@ -1,11 +1,13 @@
 .section {
-  background: var(--color-surface-50);
+  background: var(--paper);
+  border-top: 1px solid var(--line-light);
+  color: var(--text-light-1);
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  gap: 28px;
   margin-top: 44px;
   list-style: none;
   padding: 0;
@@ -22,12 +24,14 @@
 @media (max-width: 960px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
   }
 }
 
 @media (max-width: 600px) {
   .grid {
     grid-template-columns: 1fr;
+    gap: 0;
     margin-top: 32px;
   }
 }

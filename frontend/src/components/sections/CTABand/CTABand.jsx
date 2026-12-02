@@ -21,7 +21,7 @@ export default function CTABand({
             <h2 className={`type-h2 ${styles.title}`}>{title}</h2>
             <p className={styles.description}>{description}</p>
           </div>
-          <Button href={primary.href} variant="secondary" className={styles.cta}>
+          <Button href={primary.href} className={styles.cta}>
             {primary.label}
           </Button>
         </Reveal>

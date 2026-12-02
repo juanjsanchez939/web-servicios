@@ -13,6 +13,7 @@ export default function BlogPreviewSection() {
         <Reveal>
           <div className={styles.head}>
             <SectionHeading
+              tone="dark"
               eyebrow="Blog"
               title="Notas desde el código"
               description="Lo que aprendemos construyendo, sin recetas mágicas."

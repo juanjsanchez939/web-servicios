@@ -1,5 +1,6 @@
 .section {
-  background: var(--color-ink-900);
+  background: var(--ink-950);
+  border-top: 1px solid var(--line-dark);
 }
 
 .head {
@@ -12,38 +13,26 @@
 
 .note {
   flex: none;
-  padding: 7px 14px;
-  border: 1px solid var(--color-white-12);
+  padding: 5px 10px;
+  border: 1px solid var(--line-dark);
   border-radius: var(--radius-pill);
-  font-size: var(--text-caption-size);
-  font-weight: 600;
-  color: var(--color-text-300);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dark-3);
 }
 
 .grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-@media (max-width: 960px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .head {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-@media (max-width: 600px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
 }
 
 .cell {
+  width: calc((100% - 36px) / 3);
   display: flex;
 }
 
@@ -51,22 +40,14 @@
   width: 100%;
 }
 
-/* La última fila queda centrada, sin huecos a la izquierda. */
-.grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-}
-
-.cell {
-  width: calc((100% - 40px) / 3);
-  display: flex;
-}
-
 @media (max-width: 960px) {
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .cell {
-    width: calc((100% - 20px) / 2);
+    width: calc((100% - 18px) / 2);
   }
 }
 
