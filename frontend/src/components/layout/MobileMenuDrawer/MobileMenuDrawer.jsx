@@ -37,6 +37,12 @@ export default function MobileMenuDrawer({ open, onClose }) {
       const first = focusables[0]
       const last = focusables[focusables.length - 1]
 
+      if (!panel.contains(document.activeElement)) {
+        event.preventDefault()
+        ;(event.shiftKey ? last : first).focus()
+        return
+      }
+
       if (event.shiftKey && document.activeElement === first) {
         event.preventDefault()
         last.focus()
@@ -64,7 +70,7 @@ export default function MobileMenuDrawer({ open, onClose }) {
         onClick={(event) => event.stopPropagation()}
       >
         <div className={styles.head}>
-          <BrandLogo href="/" />
+          <BrandLogo href="/" onClick={onClose} />
           <button type="button" className={styles.close} aria-label="Cerrar menú" onClick={onClose}>
             ×
           </button>

@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import { Outlet } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
 import TopBar from '../TopBar/TopBar'
 import Navbar from '../Navbar/Navbar'
 import Footer from '../Footer/Footer'
@@ -14,13 +14,15 @@ function PageFallback() {
 }
 
 export default function MainLayout() {
+  const { pathname } = useLocation()
+
   return (
     <div className={styles.shell}>
       <a className={styles.skip} href="#contenido">
         Saltar al contenido
       </a>
       <TopBar />
-      <Navbar />
+      <Navbar key={pathname} />
       <main id="contenido" className={styles.main}>
         <Suspense fallback={<PageFallback />}>
           <Outlet />

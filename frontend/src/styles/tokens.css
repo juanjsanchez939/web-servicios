@@ -5,6 +5,7 @@
   --color-primary-700: #1f3bd6;
   --color-primary-600: #2b4dff;
   --color-primary-500: #4c6bff;
+  --color-primary-on-dark: #8fa2ff;
   --color-violet-500: #6e4bff;
   --color-violet-400: #a855f7;
   --color-surface-0: #ffffff;
@@ -83,7 +84,7 @@
   --shadow-card: 0 10px 26px rgba(11, 16, 32, 0.05);
   --shadow-card-hover: 0 16px 36px rgba(11, 16, 32, 0.09);
   --shadow-primary: 0 10px 24px rgba(43, 77, 255, 0.28);
-  --gradient-primary: linear-gradient(135deg, #2b4dff 0%, #4c6bff 100%);
+  --gradient-primary: linear-gradient(135deg, #1f3bd6 0%, #2b4dff 100%);
   --gradient-brand: linear-gradient(135deg, #2b4dff 0%, #6e4bff 100%);
   --glow-hero: radial-gradient(
     circle at 70% 20%,

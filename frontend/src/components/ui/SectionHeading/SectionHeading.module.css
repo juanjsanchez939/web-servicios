@@ -1,4 +1,4 @@
-﻿.wrap {
+.wrap {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -41,7 +41,7 @@
 }
 
 .dark .eyebrow {
-  color: var(--color-primary-500);
+  color: var(--color-primary-on-dark);
 }
 
 @media (max-width: 600px) {

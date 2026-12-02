@@ -29,7 +29,7 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-primary-500);
+  color: var(--color-primary-on-dark);
 }
 
 .title {

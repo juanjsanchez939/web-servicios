@@ -48,4 +48,13 @@ describe('HomePage', () => {
 
     expect(screen.getAllByText('Próximamente')).toHaveLength(5)
   })
+
+  it('incluye el mapa conectado con los cinco servicios', () => {
+    renderHome()
+
+    expect(
+      screen.getByRole('heading', { name: 'Cinco piezas, un solo sistema' }),
+    ).toBeInTheDocument()
+    expect(document.querySelectorAll('#mapa-servicios a[href^="/servicios/"]')).toHaveLength(5)
+  })
 })

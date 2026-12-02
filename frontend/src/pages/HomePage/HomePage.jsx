@@ -1,6 +1,7 @@
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import HeroSection from './sections/HeroSection/HeroSection'
 import ServicesPreviewSection from './sections/ServicesPreviewSection/ServicesPreviewSection'
+import ConnectedServicesMap from './sections/ConnectedServicesMap/ConnectedServicesMap'
 import WhyUsSection from './sections/WhyUsSection/WhyUsSection'
 import ProjectsSection from './sections/ProjectsSection/ProjectsSection'
 import TeamPreviewSection from './sections/TeamPreviewSection/TeamPreviewSection'
@@ -21,6 +22,7 @@ export default function HomePage() {
       <HeroSection />
       <StackBand />
       <ServicesPreviewSection />
+      <ConnectedServicesMap />
       <WhyUsSection />
       <ProcessSection steps={PROCESS_STEPS} />
       <ProjectsSection />

@@ -88,5 +88,5 @@
 }
 
 .button[data-on-dark='true'].ghost {
-  color: var(--color-primary-500);
+  color: var(--color-primary-on-dark);
 }

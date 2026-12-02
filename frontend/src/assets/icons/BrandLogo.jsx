@@ -14,7 +14,7 @@ const SIZES = {
  * @param {string|null} [props.href='/']
  * @param {'sm'|'md'|'lg'} [props.size='md']
  */
-export default function BrandLogo({ variant = 'light', href = '/', size = 'md' }) {
+export default function BrandLogo({ variant = 'light', href = '/', size = 'md', ...rest }) {
   const scale = SIZES[size] ?? SIZES.md
 
   const logo = (
@@ -31,7 +31,7 @@ export default function BrandLogo({ variant = 'light', href = '/', size = 'md' }
   if (!href) return logo
 
   return (
-    <Link to={href} className={styles.link} aria-label="Stack-Five, ir al inicio">
+    <Link to={href} className={styles.link} aria-label="Stack-Five, ir al inicio" {...rest}>
       {logo}
     </Link>
   )

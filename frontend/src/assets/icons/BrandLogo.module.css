@@ -37,7 +37,7 @@
 
 .logo[data-variant='dark'] .isotipo,
 .logo[data-variant='dark'] .dash {
-  color: var(--color-primary-500);
+  color: var(--color-primary-on-dark);
 }
 
 .sm {

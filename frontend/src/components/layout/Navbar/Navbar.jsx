@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { BrandLogo, MenuIcon } from '@/assets/icons'
 import { NAV_LINKS } from '@/data/navigation'
@@ -15,7 +15,13 @@ function isActive(pathname, href) {
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuButtonRef = useRef(null)
   const { pathname } = useLocation()
+
+  function closeMenu() {
+    setMenuOpen(false)
+    setTimeout(() => menuButtonRef.current?.focus(), 0)
+  }
 
   return (
     <>
@@ -44,6 +50,7 @@ export default function Navbar() {
             </Button>
             <button
               type="button"
+              ref={menuButtonRef}
               className={styles.menuButton}
               aria-label="Abrir menú"
               aria-expanded={menuOpen}
@@ -56,7 +63,7 @@ export default function Navbar() {
         </Container>
       </header>
 
-      <MobileMenuDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <MobileMenuDrawer open={menuOpen} onClose={closeMenu} />
     </>
   )
 }

@@ -1,9 +1,20 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { apiFetch } from '@/services/apiClient'
+import { apiFetch, shouldUseMocks } from '@/services/apiClient'
 import { submitContact } from '@/services/contactService'
 
 afterEach(() => {
   vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+})
+
+describe('shouldUseMocks', () => {
+  it('sólo activa mocks en desarrollo con el flag explícito', () => {
+    expect(shouldUseMocks('true', true)).toBe(true)
+    expect(shouldUseMocks('true', false)).toBe(false)
+    expect(shouldUseMocks(undefined, true)).toBe(false)
+    expect(shouldUseMocks('false', true)).toBe(false)
+    expect(shouldUseMocks('False', true)).toBe(false)
+  })
 })
 
 describe('apiFetch', () => {
@@ -38,6 +49,14 @@ describe('apiFetch', () => {
     )
 
     await expect(apiFetch('/contact', { method: 'POST' })).rejects.toThrow('El email no es válido.')
+  })
+
+  it('traduce un fallo de red a un mensaje legible en español', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')))
+
+    await expect(apiFetch('/contact', { method: 'POST' })).rejects.toThrow(
+      'No pudimos conectar con el servidor. Revisá tu conexión e intentá de nuevo.',
+    )
   })
 })
 
