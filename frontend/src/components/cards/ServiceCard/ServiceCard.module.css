@@ -26,7 +26,6 @@
 
 .card:hover {
   border-color: rgba(34, 211, 238, 0.42);
-  background: #081735;
 }
 
 .card:hover::before {
@@ -166,6 +165,10 @@
 @media (max-width: 600px) {
   .card {
     padding: 20px;
+  }
+
+  .media {
+    margin-inline: -20px;
   }
 
   .title {

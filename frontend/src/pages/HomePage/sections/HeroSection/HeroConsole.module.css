@@ -42,7 +42,7 @@
   font-family: var(--font-mono);
   font-size: 10px;
   line-height: 16px;
-  color: var(--text-dark-3);
+  color: var(--text-dark-2);
 }
 
 .live {
@@ -141,6 +141,10 @@
   .line {
     font-size: 11px;
     line-height: 20px;
+  }
+
+  .line:nth-child(n + 4) {
+    display: none;
   }
 }
 

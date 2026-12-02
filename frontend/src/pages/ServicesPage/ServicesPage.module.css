@@ -1,9 +1,22 @@
 .hero {
   position: relative;
   overflow: hidden;
-  padding-block: 64px 80px;
-  background: var(--color-ink-900);
-  color: var(--color-surface-0);
+  padding-block: 72px 88px;
+  background: var(--ink-950);
+  color: var(--text-dark-1);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(143, 162, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 162, 255, 0.05) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: linear-gradient(to bottom, #000, transparent 92%);
+  pointer-events: none;
 }
 
 .glow {
@@ -11,7 +24,7 @@
   inset: -40% 0 auto auto;
   width: 60%;
   height: 160%;
-  background: radial-gradient(circle at 55% 45%, rgba(110, 75, 255, 0.35), transparent 60%);
+  background: radial-gradient(circle at 55% 45%, rgba(139, 92, 246, 0.24), transparent 60%);
   pointer-events: none;
 }
 
@@ -25,17 +38,19 @@
 
 .eyebrow {
   margin: 0;
-  font-size: var(--text-caption-size);
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-primary-on-dark);
+  color: var(--cyan);
 }
 
 .title {
   max-width: 860px;
   margin: 0;
-  color: var(--color-surface-0);
+  color: var(--text-dark-1);
 }
 
 .subtitle {
@@ -43,7 +58,7 @@
   margin: 0;
   font-size: var(--text-body-l-size);
   line-height: var(--text-body-l-line);
-  color: var(--color-text-300);
+  color: var(--text-dark-2);
 }
 
 .actions {
@@ -54,19 +69,20 @@
 }
 
 .services {
-  background: var(--color-surface-0);
+  background: var(--paper);
+  color: var(--text-light-1);
 }
 
 .grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 20px;
+  gap: 18px;
   margin-top: 40px;
 }
 
 .gridItem {
-  width: calc((100% - 40px) / 3);
+  width: calc((100% - 36px) / 3);
   display: flex;
 }
 
@@ -75,13 +91,15 @@
 }
 
 .method {
-  background: var(--color-surface-50);
+  background: var(--paper);
+  border-top: 1px solid var(--line-light);
+  color: var(--text-light-1);
 }
 
 .methodGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 18px;
   margin-top: 40px;
 }
 
@@ -90,34 +108,39 @@
   flex-direction: column;
   gap: 6px;
   padding: 28px;
-  border: 1px solid var(--color-border-200);
+  border: 1px solid var(--line-light);
   border-radius: var(--radius-card);
-  background: var(--color-surface-0);
-  box-shadow: var(--shadow-card);
+  background: var(--paper-raised);
 }
 
 .methodNumber {
-  font-family: var(--font-heading);
-  font-size: 28px;
-  line-height: 34px;
-  font-weight: 700;
-  color: var(--color-primary-600);
+  font-family: var(--font-mono);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 500;
+  color: var(--primary-strong);
 }
 
 .methodTitle {
   margin: 6px 0 0;
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   font-size: 21px;
   line-height: 28px;
-  font-weight: 600;
-  color: var(--color-text-900);
+  font-weight: 500;
+  color: var(--text-light-1);
 }
 
 .methodText {
   margin: 0;
   font-size: var(--text-small-size);
   line-height: var(--text-body-line);
-  color: var(--color-text-500);
+  color: var(--text-light-2);
+}
+
+.faq {
+  background: var(--paper);
+  border-top: 1px solid var(--line-light);
+  color: var(--text-light-1);
 }
 
 .faqList {
@@ -127,7 +150,7 @@
 
 @media (max-width: 1040px) {
   .gridItem {
-    width: calc((100% - 20px) / 2);
+    width: calc((100% - 18px) / 2);
   }
 
   .methodGrid {

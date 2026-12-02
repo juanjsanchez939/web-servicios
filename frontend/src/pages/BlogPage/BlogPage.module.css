@@ -226,8 +226,8 @@
   padding-inline: 24px;
   border: 0;
   border-radius: var(--radius-button);
-  background: var(--gradient-primary);
-  color: var(--text-dark-1);
+  background: var(--cyan);
+  color: var(--ink-950);
   font-weight: 600;
 }
 

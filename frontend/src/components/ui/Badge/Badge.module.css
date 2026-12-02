@@ -23,6 +23,18 @@
   color: var(--primary-strong);
 }
 
+.primaryDark {
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  color: var(--cyan);
+}
+
+.neutralDark {
+  background: transparent;
+  border: 1px solid var(--line-dark);
+  color: var(--text-dark-2);
+}
+
 .success {
   background: rgba(59, 228, 155, 0.1);
   border: 1px solid rgba(59, 228, 155, 0.28);

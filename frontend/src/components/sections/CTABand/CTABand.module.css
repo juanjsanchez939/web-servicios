@@ -48,7 +48,7 @@
   margin: 0;
   font-size: var(--text-body-l-size);
   line-height: var(--text-body-l-line);
-  color: rgba(244, 246, 255, 0.82);
+  color: var(--text-dark-1);
 }
 
 .cta {

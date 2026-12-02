@@ -28,7 +28,7 @@ npm run dev          # http://localhost:5173
 Comprobación rápida:
 
 ```bash
-npm run test:run     # suite completa (60 tests)
+npm run test:run     # suite completa (61 tests)
 npm run build        # build de producción en frontend/dist
 npm run lint         # oxlint
 ```
@@ -215,7 +215,7 @@ contenido dinámico. El frontend ya está desacoplado.
 
 ```bash
 cd frontend
-npm run test:run    # 20 archivos / 60 tests
+npm run test:run    # 20 archivos / 61 tests
 npm run build
 npm run lint
 ```

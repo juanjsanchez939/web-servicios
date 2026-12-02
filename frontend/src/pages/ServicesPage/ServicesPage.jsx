@@ -40,7 +40,7 @@ export default function ServicesPage() {
           <div className={styles.grid}>
             {SERVICES.map((service, index) => (
               <Reveal key={service.slug} delay={index * 60} className={styles.gridItem}>
-                <ServiceCard service={service} variant="media" />
+                <ServiceCard service={service} variant="media" index={index} />
               </Reveal>
             ))}
           </div>

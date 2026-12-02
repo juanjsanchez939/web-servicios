@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Badge } from '@/components/ui'
 import styles from './PostCard.module.css'
 
@@ -14,7 +14,7 @@ export default function PostCard({ post }) {
       </div>
       <div className={styles.body}>
         <div className={styles.meta}>
-          <Badge tone="primary">{post.category}</Badge>
+          <Badge tone="primaryDark">{post.category}</Badge>
           <span className={styles.metaText}>
             {post.date} · {post.readTime}
           </span>

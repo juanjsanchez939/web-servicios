@@ -50,4 +50,8 @@ describe('contraste de tokens', () => {
   it('el texto secundario sobre paper cumple AA', () => {
     expect(contrast(token('--text-light-2'), token('--paper'))).toBeGreaterThanOrEqual(4.5)
   })
+
+  it('el anillo de foco se mantiene visible sobre dark', () => {
+    expect(contrast(token('--primary-strong'), token('--ink-950'))).toBeGreaterThanOrEqual(3)
+  })
 })

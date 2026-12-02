@@ -283,7 +283,7 @@
 
   .core {
     grid-column: 1 / -1;
-    position: static;
+    position: relative;
     transform: none;
     width: 88px;
     height: 88px;
