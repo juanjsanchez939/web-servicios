@@ -1,0 +1,167 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: 64px 80px;
+  background: var(--color-ink-900);
+  color: var(--color-surface-0);
+}
+
+.glow {
+  position: absolute;
+  inset: -40% 0 auto auto;
+  width: 60%;
+  height: 160%;
+  background: radial-gradient(circle at 55% 45%, rgba(110, 75, 255, 0.35), transparent 60%);
+  pointer-events: none;
+}
+
+.heroInner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: var(--text-caption-size);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary-500);
+}
+
+.title {
+  max-width: 860px;
+  margin: 0;
+  color: var(--color-surface-0);
+}
+
+.subtitle {
+  max-width: 560px;
+  margin: 0;
+  font-size: var(--text-body-l-size);
+  line-height: var(--text-body-l-line);
+  color: var(--color-text-300);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.services {
+  background: var(--color-surface-0);
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.gridItem {
+  width: calc((100% - 40px) / 3);
+  display: flex;
+}
+
+.gridItem > * {
+  width: 100%;
+}
+
+.method {
+  background: var(--color-surface-50);
+}
+
+.methodGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.methodCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 28px;
+  border: 1px solid var(--color-border-200);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-0);
+  box-shadow: var(--shadow-card);
+}
+
+.methodNumber {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  color: var(--color-primary-600);
+}
+
+.methodTitle {
+  margin: 6px 0 0;
+  font-family: var(--font-heading);
+  font-size: 21px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--color-text-900);
+}
+
+.methodText {
+  margin: 0;
+  font-size: var(--text-small-size);
+  line-height: var(--text-body-line);
+  color: var(--color-text-500);
+}
+
+.faqList {
+  max-width: 760px;
+  margin-top: 32px;
+}
+
+@media (max-width: 1040px) {
+  .gridItem {
+    width: calc((100% - 20px) / 2);
+  }
+
+  .methodGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .title {
+    font-size: 42px;
+    line-height: 50px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-block: 48px 56px;
+  }
+
+  .title {
+    font-size: 34px;
+    line-height: 42px;
+  }
+
+  .actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .actions a {
+    width: 100%;
+  }
+
+  .gridItem {
+    width: 100%;
+  }
+}
