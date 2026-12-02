@@ -27,6 +27,10 @@ export const POSTS = [
         text: 'Un componente que mezcla obtención de datos, formato y presentación es difícil de probar. Preferimos componentes de presentación pequeños y contenedores explícitos.',
       },
       {
+        type: 'code',
+        text: 'export function ServiceCard({ service }) {\n  return <Card title={service.title} href={service.href} />\n}',
+      },
+      {
         type: 'ul',
         items: [
           'Servicios aislados para cada recurso',
