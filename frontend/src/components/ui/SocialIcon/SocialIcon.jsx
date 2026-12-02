@@ -12,7 +12,7 @@ const NETWORK_PATHS = {
   ),
 }
 
-export const NETWORKS = {
+const NETWORKS = {
   linkedin: 'LinkedIn',
   github: 'GitHub',
   x: 'X',

@@ -29,7 +29,7 @@
 }
 
 .control::placeholder {
-  color: var(--color-text-300);
+  color: #6b7285;
 }
 
 .control:hover {

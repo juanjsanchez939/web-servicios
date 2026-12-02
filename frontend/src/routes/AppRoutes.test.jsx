@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import AppRoutes from '@/routes/AppRoutes'
 
@@ -29,5 +29,22 @@ describe('rutas', () => {
 
     expect(await screen.findByRole('heading', { name: /Esta página no existe/ })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Volver al inicio/ })).toHaveAttribute('href', '/')
+  })
+
+  it('abre el menú móvil y lo cierra con Escape', async () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    )
+
+    await screen.findByRole('heading', { level: 1 })
+    fireEvent.click(container.querySelector('[aria-label="Abrir menú"]'))
+
+    expect(screen.getByRole('dialog', { name: 'Menú de navegación' })).toBeInTheDocument()
+
+    fireEvent.keyDown(document, { key: 'Escape' })
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 })

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { BrandLogo, MenuIcon } from '@/assets/icons'
 import { NAV_LINKS } from '@/data/navigation'
@@ -17,48 +17,46 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const { pathname } = useLocation()
 
-  useEffect(() => {
-    setMenuOpen(false)
-  }, [pathname])
-
   return (
-    <header className={styles.header}>
-      <Container className={styles.inner}>
-        <BrandLogo href="/" />
+    <>
+      <header className={styles.header}>
+        <Container className={styles.inner}>
+          <BrandLogo href="/" />
 
-        <nav aria-label="Navegación principal" className={styles.nav}>
-          <ul className={styles.list}>
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <Link
-                  to={link.href}
-                  className={`${styles.link} ${isActive(pathname, link.href) ? styles.active : ''}`}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+          <nav aria-label="Navegación principal" className={styles.nav}>
+            <ul className={styles.list}>
+              {NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    to={link.href}
+                    className={`${styles.link} ${isActive(pathname, link.href) ? styles.active : ''}`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-        <div className={styles.actions}>
-          <Button href="/contacto" size="sm" className={styles.cta}>
-            Hablemos
-          </Button>
-          <button
-            type="button"
-            className={styles.menuButton}
-            aria-label="Abrir menú"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            onClick={() => setMenuOpen(true)}
-          >
-            <MenuIcon />
-          </button>
-        </div>
-      </Container>
+          <div className={styles.actions}>
+            <Button href="/contacto" size="sm" className={styles.cta}>
+              Hablemos
+            </Button>
+            <button
+              type="button"
+              className={styles.menuButton}
+              aria-label="Abrir menú"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMenuOpen(true)}
+            >
+              <MenuIcon />
+            </button>
+          </div>
+        </Container>
+      </header>
 
       <MobileMenuDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />
-    </header>
+    </>
   )
 }

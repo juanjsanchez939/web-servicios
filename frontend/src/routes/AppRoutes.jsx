@@ -11,6 +11,8 @@ const RoleProfilePage = lazy(() => import('@/pages/RoleProfilePage/RoleProfilePa
 const BlogPage = lazy(() => import('@/pages/BlogPage/BlogPage'))
 const ArticlePage = lazy(() => import('@/pages/ArticlePage/ArticlePage'))
 const ContactPage = lazy(() => import('@/pages/ContactPage/ContactPage'))
+const PrivacyPage = lazy(() => import('@/pages/LegalPages/PrivacyPage'))
+const TermsPage = lazy(() => import('@/pages/LegalPages/TermsPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage/NotFoundPage'))
 
 export default function AppRoutes() {
@@ -27,6 +29,8 @@ export default function AppRoutes() {
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<ArticlePage />} />
           <Route path="/contacto" element={<ContactPage />} />
+          <Route path="/privacidad" element={<PrivacyPage />} />
+          <Route path="/terminos" element={<TermsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
