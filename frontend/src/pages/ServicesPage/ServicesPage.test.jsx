@@ -27,8 +27,8 @@ describe('ServicesPage', () => {
       </MemoryRouter>,
     )
 
-    expect(screen.getByText(/¿Trabajáis con proyectos ya empezados\?/)).toBeInTheDocument()
-    expect(screen.getByText(/¿Cómo fijáis el precio\?/)).toBeInTheDocument()
+    expect(screen.getByText(/¿Trabajas con proyectos ya empezados\?/)).toBeInTheDocument()
+    expect(screen.getByText(/¿Cómo fijas el precio\?/)).toBeInTheDocument()
     expect(screen.getByText(/¿Quién es mi interlocutor\?/)).toBeInTheDocument()
     expect(screen.getByText(/¿Qué pasa después del lanzamiento\?/)).toBeInTheDocument()
   })

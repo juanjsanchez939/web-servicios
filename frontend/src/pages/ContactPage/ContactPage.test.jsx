@@ -19,10 +19,10 @@ describe('ContactPage', () => {
 
     await user.click(screen.getByRole('button', { name: 'Enviar mensaje' }))
 
-    expect(screen.getByText('Escribí tu nombre.')).toBeInTheDocument()
-    expect(screen.getByText('Escribí tu email.')).toBeInTheDocument()
-    expect(screen.getByText('Elegí un servicio.')).toBeInTheDocument()
-    expect(screen.getByText('Contanos qué necesitás.')).toBeInTheDocument()
+    expect(screen.getByText('Escribe tu nombre.')).toBeInTheDocument()
+    expect(screen.getByText('Escribe tu email.')).toBeInTheDocument()
+    expect(screen.getByText('Elige un servicio.')).toBeInTheDocument()
+    expect(screen.getByText('Cuéntanos qué necesitas.')).toBeInTheDocument()
     expect(screen.getByText(/Necesitamos tu consentimiento/)).toBeInTheDocument()
   })
 

@@ -5,8 +5,9 @@ const HERO_CHIPS = ['React', 'TypeScript', '.NET', 'Docker', 'PostgreSQL', 'IA']
 
 export default function HeroSection() {
   return (
-    <section className={styles.hero}>
+    <section className={`${styles.hero} noise`}>
       <span className={styles.glow} aria-hidden="true" />
+      <span className={styles.aurora} aria-hidden="true" />
       <span className={styles.dots} aria-hidden="true" />
 
       <div className={`container ${styles.inner}`}>
@@ -23,8 +24,8 @@ export default function HeroSection() {
           </h1>
 
           <p className={styles.subtitle}>
-            Somos cinco especialistas en React, .NET, DevOps e IA. Diseñamos, construimos y
-            desplegamos productos digitales que aguantan producción.
+            Cinco especialistas en React, .NET, DevOps e IA. Diseñamos, construimos y desplegamos
+            software que aguanta producción.
           </p>
 
           <div className={styles.actions}>

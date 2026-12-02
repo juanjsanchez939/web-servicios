@@ -9,23 +9,23 @@ export function validateContact(values) {
   const errors = {}
 
   if (!values.name?.trim()) {
-    errors.name = 'Escribí tu nombre.'
+    errors.name = 'Escribe tu nombre.'
   }
 
   if (!values.email?.trim()) {
-    errors.email = 'Escribí tu email.'
+    errors.email = 'Escribe tu email.'
   } else if (!EMAIL_PATTERN.test(values.email.trim())) {
-    errors.email = 'Ingresá un email válido.'
+    errors.email = 'Introduce un email válido.'
   }
 
   if (!values.service) {
-    errors.service = 'Elegí un servicio.'
+    errors.service = 'Elige un servicio.'
   }
 
   if (!values.message?.trim()) {
-    errors.message = 'Contanos qué necesitás.'
+    errors.message = 'Cuéntanos qué necesitas.'
   } else if (values.message.trim().length < 20) {
-    errors.message = 'Sumá un poco más de contexto (mínimo 20 caracteres).'
+    errors.message = 'Añade un poco más de contexto (mínimo 20 caracteres).'
   }
 
   if (!values.consent) {

@@ -1,0 +1,45 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding-inline: 14px;
+  border: 1px solid var(--color-border-200);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-0);
+  font-family: var(--font-body);
+  font-size: var(--text-small-size);
+  font-weight: 500;
+  color: var(--color-text-900);
+  white-space: nowrap;
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.pill:hover {
+  border-color: rgba(43, 77, 255, 0.35);
+  box-shadow: 0 6px 18px rgba(11, 16, 32, 0.06);
+  transform: translateY(-1px);
+}
+
+.pill[data-size='sm'] {
+  height: 34px;
+  padding-inline: 12px;
+  gap: 7px;
+  font-size: var(--text-caption-size);
+}
+
+.pill svg {
+  flex: none;
+}
+
+@media (max-width: 600px) {
+  .pill {
+    height: 34px;
+    padding-inline: 12px;
+    gap: 7px;
+    font-size: var(--text-caption-size);
+  }
+}

@@ -9,12 +9,12 @@ import styles from './Step.module.css'
  */
 export default function Step({ number, title, description }) {
   return (
-    <li className={styles.step}>
+    <div className={styles.step}>
       <span className={styles.number}>{number}</span>
       <div className={styles.body}>
         <h3 className={styles.title}>{title}</h3>
         {description && <p className={styles.description}>{description}</p>}
       </div>
-    </li>
+    </div>
   )
 }

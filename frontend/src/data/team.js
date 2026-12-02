@@ -5,7 +5,7 @@ export const TEAM = [
     role: 'BA/PM · Analista y Project Manager',
     shortRole: 'BA/PM',
     image: '/images/role-pm.png',
-    bio: 'Traduce el negocio a alcance ejecutable y mantiene el proyecto ordenado de punta a punta.',
+    bio: 'Convierte el negocio en alcance ejecutable y coordina el proyecto.',
     skills: ['Relevamiento', 'Alcance y roadmap', 'Priorización', 'Documentación'],
     tools: ['Google Workspace', 'Notion', 'Figma', 'Miro'],
     contributions: [
@@ -35,7 +35,7 @@ export const TEAM = [
     role: 'Frontend Engineer · React/TS',
     shortRole: 'Frontend',
     image: '/images/role-frontend.png',
-    bio: 'Construye interfaces rápidas y accesibles, con componentes que el equipo puede reutilizar.',
+    bio: 'Construye interfaces rápidas y accesibles con componentes reutilizables.',
     skills: ['React', 'TypeScript', 'Accesibilidad', 'Rendimiento'],
     tools: ['React', 'Vite', 'CSS Modules', 'Storybook', 'Playwright'],
     contributions: [
@@ -50,7 +50,7 @@ export const TEAM = [
     role: 'Full-stack & IA',
     shortRole: 'Full-stack e IA',
     image: '/images/role-fullstack.png',
-    bio: 'Conecta frontend, backend y automatizaciones para quitar trabajo manual del medio.',
+    bio: 'Conecta frontend, backend y automatizaciones para eliminar trabajo manual.',
     skills: ['Integraciones', 'Automatización', 'IA aplicada', 'Full-stack'],
     tools: ['TypeScript', '.NET', 'Google Workspace', 'OpenAI', 'n8n'],
     contributions: [

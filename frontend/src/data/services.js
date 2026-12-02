@@ -1,4 +1,4 @@
-﻿export const SERVICES = [
+export const SERVICES = [
   {
     slug: 'frontend',
     title: 'Desarrollo Frontend',
@@ -9,7 +9,7 @@
     idealFor: 'Productos con interfaz compleja',
     duration: '4–8 semanas',
     summary:
-      'Interfaces rápidas, accesibles y mantenibles con React y TypeScript. Construimos el frontend como un sistema, no como una suma de pantallas.',
+      'Interfaces rápidas, accesibles y mantenibles con React y TypeScript. El frontend como sistema, no como suma de pantallas.',
     features: [
       'Componentes reutilizables con React y TypeScript',
       'Estado y datos sin sobrecargar la interfaz',
@@ -35,7 +35,7 @@
     idealFor: 'Productos con reglas de negocio y datos sensibles',
     duration: '4–8 semanas',
     summary:
-      'Servicios robustos en .NET, con datos y seguridad bien resueltos. Contratos claros y decisiones documentadas antes de exponer un endpoint.',
+      'Servicios en .NET con datos y seguridad resueltos. Contratos claros y decisiones documentadas antes de exponer un endpoint.',
     features: [
       'APIs HTTP con contratos documentados',
       'Modelo de datos y migraciones controladas',
@@ -61,7 +61,7 @@
     idealFor: 'Equipos que necesitan entregar sin fricción',
     duration: '3–6 semanas',
     summary:
-      'Docker, CI/CD y bases de datos para desplegar sin sorpresas. Automatizamos la entrega y dejamos la infraestructura observable.',
+      'Docker, CI/CD y bases de datos. Automatizamos la entrega y dejamos la infraestructura observable y reproducible.',
     features: [
       'Contenedores Docker para desarrollo y producción',
       'Pipelines de integración y despliegue continuo',
@@ -87,7 +87,7 @@
     idealFor: 'Procesos manuales que se pueden automatizar',
     duration: '3–6 semanas',
     summary:
-      'Automatizaciones, asistentes e integración con Google Workspace. Sumamos IA donde aporta trazabilidad, no donde decora.',
+      'Automatizaciones, asistentes e integración con Google Workspace. IA con trazabilidad, no de adorno.',
     features: [
       'Automatizaciones entre formularios, correo y hojas de cálculo',
       'Integración con Google Workspace y APIs internas',
@@ -107,13 +107,13 @@
     slug: 'analisis',
     title: 'Análisis y gestión',
     shortTitle: 'Análisis',
-    excerpt: 'Alcance, roadmap y seguimiento con un BA/PM dentro del equipo.',
+    excerpt: 'Alcance, roadmap y seguimiento con un BA/PM en el equipo.',
     icon: 'analysis',
     image: '/images/analysis.png',
     idealFor: 'Productos que necesitan orden antes de escalar',
     duration: '2–4 semanas',
     summary:
-      'Alcance, roadmap y seguimiento con un BA/PM dentro del equipo. Traducimos el negocio a un plan ejecutable y lo acompañamos hasta el final.',
+      'Alcance, roadmap y seguimiento con un BA/PM en el equipo. Del negocio a un plan ejecutable.',
     features: [
       'Relevamiento de procesos y requisitos',
       'Alcance por incrementos y criterios de aceptación',
@@ -175,15 +175,15 @@ export const METHOD_STEPS = [
 export const SERVICE_FAQ = [
   {
     id: 'empezados',
-    question: '¿Trabajáis con proyectos ya empezados?',
+    question: '¿Trabajas con proyectos ya empezados?',
     answer:
       'Sí. Revisamos el estado, documentamos lo que hay y proponemos un plan para continuar sin romper lo que funciona.',
   },
   {
     id: 'precio',
-    question: '¿Cómo fijáis el precio?',
+    question: '¿Cómo fijas el precio?',
     answer:
-      'Por alcance y fases. Empezamos con una discovery corta y un presupuesto cerrado por entrega.',
+      'Por alcance y fases: una discovery corta y un presupuesto cerrado por entrega.',
   },
   {
     id: 'interlocutor',

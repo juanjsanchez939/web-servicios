@@ -18,7 +18,7 @@ export default function RoleProfilePage() {
         <div className="container">
           <h1 className="type-h1">Perfil no encontrado</h1>
           <p className={styles.notFoundText}>
-            La persona que buscás no está en el equipo o cambió de enlace.
+            La persona que buscas no está en el equipo o cambió de enlace.
           </p>
           <Button href="/equipo">Ver equipo</Button>
         </div>
@@ -105,8 +105,8 @@ export default function RoleProfilePage() {
       </section>
 
       <CTABand
-        title={`¿Trabajamos con ${member.name.split(' ')[0]}?`}
-        description="Contanos qué necesitás y te conectamos con el perfil adecuado."
+        title={`¿Sumamos a ${member.name.split(' ')[0]} a tu equipo?`}
+        description="Cuéntanos qué necesitas y te conectamos con el perfil adecuado."
       />
     </>
   )

@@ -159,11 +159,7 @@
 }
 
 .stackPill {
-  padding: 7px 14px;
-  border: 1px solid var(--color-border-200);
-  border-radius: var(--radius-pill);
-  font-size: var(--text-small-size);
-  color: var(--color-text-900);
+  display: flex;
 }
 
 .ctaWrap {
@@ -205,5 +201,28 @@
 
   .grid {
     grid-template-columns: 1fr;
+  }
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+.grid > * {
+  width: calc((100% - 72px) / 5);
+}
+
+@media (max-width: 1040px) {
+  .grid > * {
+    width: calc((100% - 36px) / 3);
+  }
+}
+
+@media (max-width: 600px) {
+  .grid > * {
+    width: 100%;
   }
 }

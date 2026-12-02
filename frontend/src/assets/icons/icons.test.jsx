@@ -43,6 +43,6 @@ describe('iconos', () => {
 
     expect(getByRole('link', { name: /stack-five/i })).toHaveAttribute('href', '/')
     expect(container.querySelector('[data-testid="wordmark"]')).toHaveTextContent('Stack-Five')
-    expect(container.querySelector('[data-testid="isotipo"]')).toHaveTextContent('[5]')
+    expect(container.querySelector('[data-testid="isotipo"]')).toBeNull()
   })
 })

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowIcon, CodeIcon, DatabaseIcon, ShieldIcon, SparkIcon } from '@/assets/icons'
+import { ArrowIcon, ChartIcon, CodeIcon, DatabaseIcon, ShieldIcon, SparkIcon } from '@/assets/icons'
 import styles from './ServiceCard.module.css'
 
 const ICONS = {
@@ -7,7 +7,7 @@ const ICONS = {
   database: DatabaseIcon,
   shield: ShieldIcon,
   spark: SparkIcon,
-  analysis: SparkIcon,
+  analysis: ChartIcon,
   default: CodeIcon,
 }
 

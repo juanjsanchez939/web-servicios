@@ -42,3 +42,36 @@
     grid-template-columns: 1fr;
   }
 }
+
+.cell {
+  display: flex;
+}
+
+.cell > * {
+  width: 100%;
+}
+
+/* La última fila queda centrada, sin huecos a la izquierda. */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.cell {
+  width: calc((100% - 40px) / 3);
+  display: flex;
+}
+
+@media (max-width: 960px) {
+  .cell {
+    width: calc((100% - 20px) / 2);
+  }
+}
+
+@media (max-width: 600px) {
+  .cell {
+    width: 100%;
+  }
+}

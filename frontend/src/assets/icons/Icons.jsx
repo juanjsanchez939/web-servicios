@@ -99,3 +99,36 @@ export function DatabaseIcon({ size = 20, className }) {
     </svg>
   )
 }
+
+/** @param {IconProps} props */
+export function LockIcon({ size = 20, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <rect x="4" y="10" width="16" height="11" rx="2.5" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+      <path d="M12 15v2" />
+    </svg>
+  )
+}
+
+/** @param {IconProps} props */
+export function ServerIcon({ size = 20, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <rect x="3" y="4" width="18" height="7" rx="2" />
+      <rect x="3" y="13" width="18" height="7" rx="2" />
+      <path d="M7 7.5h.01M7 16.5h.01" />
+      <path d="M11 7.5h6M11 16.5h6" />
+    </svg>
+  )
+}
+
+/** @param {IconProps} props */
+export function ChartIcon({ size = 20, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M4 20h16" />
+      <path d="M7 20v-6M12 20V7M17 20v-9" />
+    </svg>
+  )
+}

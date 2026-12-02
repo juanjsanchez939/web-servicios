@@ -45,3 +45,35 @@
     grid-template-columns: 1fr;
   }
 }
+
+.cell {
+  display: flex;
+}
+
+.cell > * {
+  width: 100%;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+.cell {
+  width: calc((100% - 72px) / 5);
+  display: flex;
+}
+
+@media (max-width: 1040px) {
+  .cell {
+    width: calc((100% - 36px) / 3);
+  }
+}
+
+@media (max-width: 600px) {
+  .cell {
+    width: 100%;
+  }
+}

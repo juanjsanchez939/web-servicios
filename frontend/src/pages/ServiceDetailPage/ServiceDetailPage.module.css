@@ -208,12 +208,7 @@
 }
 
 .stackPill {
-  padding: 7px 14px;
-  border: 1px solid var(--color-border-200);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-0);
-  font-size: var(--text-small-size);
-  color: var(--color-text-900);
+  display: flex;
 }
 
 .related {

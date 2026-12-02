@@ -307,3 +307,27 @@
     width: 100%;
   }
 }
+
+/* La última fila del grid queda centrada. */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.grid > * {
+  width: calc((100% - 40px) / 3);
+}
+
+@media (max-width: 960px) {
+  .grid > * {
+    width: calc((100% - 20px) / 2);
+  }
+}
+
+@media (max-width: 600px) {
+  .grid > * {
+    width: 100%;
+  }
+}

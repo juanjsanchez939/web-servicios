@@ -12,6 +12,6 @@ describe('App', () => {
     )
 
     expect(screen.getByRole('main')).toBeInTheDocument()
-    expect(screen.getByText(/Stack-Five/)).toBeInTheDocument()
+    expect(screen.getAllByText(/Stack-Five/).length).toBeGreaterThan(0)
   })
 })

@@ -1,8 +1,9 @@
-import { SectionHeading } from '@/components/ui'
+import { SectionHeading, TechPill } from '@/components/ui'
 import TeamCard from '@/components/cards/TeamCard/TeamCard'
 import CTABand from '@/components/sections/CTABand/CTABand'
 import { CheckIcon } from '@/assets/icons'
 import { TEAM } from '@/data/team'
+import { TECH_STACK } from '@/data/stack'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import styles from './TeamPage.module.css'
 
@@ -19,18 +20,6 @@ const PRINCIPLES = [
     title: 'Continuidad',
     text: 'El conocimiento queda en el equipo y documentado, no en una sola persona.',
   },
-]
-
-const TEAM_STACK = [
-  'React',
-  'TypeScript',
-  '.NET',
-  'C#',
-  'Docker',
-  'PostgreSQL',
-  'Azure',
-  'OpenAI',
-  'Google Workspace',
 ]
 
 export default function TeamPage() {
@@ -62,11 +51,11 @@ export default function TeamPage() {
             <SectionHeading
               eyebrow="Cómo trabajamos"
               title="Un equipo pequeño, con criterio y sin capas"
-              description="Stack-Five nace de la idea de que un producto digital no necesita una estructura enorme: necesita cinco personas que sepan qué hacen y hablen entre ellas."
+              description="Un producto digital no necesita una estructura enorme: necesita cinco personas que sepan qué hacen y hablen entre ellas."
             />
             <p className={styles.paragraph}>
-              Trabajamos con alcance claro, entregas semanales y decisiones documentadas. Si algo no
-              encaja, lo decimos antes de facturarlo.
+              Alcance claro, entregas semanales y decisiones documentadas. Si algo no encaja, lo
+              decimos antes de facturarlo.
             </p>
           </div>
 
@@ -101,9 +90,9 @@ export default function TeamPage() {
         <div className="container">
           <p className={styles.stackLabel}>Stack del equipo</p>
           <ul className={styles.stackList}>
-            {TEAM_STACK.map((tech) => (
-              <li key={tech} className={styles.stackPill}>
-                {tech}
+            {TECH_STACK.map((tech) => (
+              <li key={tech.name} className={styles.stackPill}>
+                <TechPill name={tech.name} icon={tech.icon} size="sm" />
               </li>
             ))}
           </ul>
@@ -113,7 +102,7 @@ export default function TeamPage() {
       <div className={styles.ctaWrap}>
         <CTABand
           title="Tu producto en manos de cinco personas"
-          description="Un equipo senior, sin capas intermedias. Contanos qué necesitás."
+          description="Un equipo senior, sin capas intermedias. Cuéntanos qué necesitas."
           primary={{ label: 'Hablemos', href: '/contacto' }}
         />
       </div>

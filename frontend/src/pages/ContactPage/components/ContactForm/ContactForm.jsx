@@ -39,7 +39,7 @@ export default function ContactForm() {
     if (!result.valid) {
       showToast({
         tone: 'error',
-        title: 'Revisá los campos marcados',
+        title: 'Revisa los campos marcados',
         message: 'Faltan datos para poder responderte.',
       })
       return
@@ -114,7 +114,7 @@ export default function ContactForm() {
         <Textarea
           label="Mensaje"
           name="message"
-          placeholder="Contanos el contexto, el alcance y los plazos."
+          placeholder="Cuéntanos el contexto, el alcance y los plazos."
           value={values.message}
           onChange={update('message')}
           error={errors.message}

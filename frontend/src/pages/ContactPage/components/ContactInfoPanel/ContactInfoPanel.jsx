@@ -32,7 +32,7 @@ export default function ContactInfoPanel() {
       </dl>
 
       <div className={styles.callBox}>
-        <p className={styles.callTitle}>¿Preferís una llamada?</p>
+        <p className={styles.callTitle}>¿Prefieres una llamada?</p>
         <a
           className={styles.callLink}
           href={`mailto:${CONTACT.email}?subject=Quiero%20agendar%2030%20minutos`}

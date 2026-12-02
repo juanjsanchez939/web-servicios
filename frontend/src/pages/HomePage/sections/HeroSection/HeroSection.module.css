@@ -1,4 +1,4 @@
-﻿.hero {
+.hero {
   position: relative;
   overflow: hidden;
   padding-block: 80px 92px;
@@ -14,6 +14,24 @@
   background: radial-gradient(circle at 60% 35%, rgba(168, 85, 247, 0.28), transparent 62%);
   filter: blur(10px);
   pointer-events: none;
+}
+
+.aurora {
+  position: absolute;
+  inset: -25%;
+  background: var(--gradient-aurora);
+  filter: blur(48px);
+  animation: aurora-drift 22s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes aurora-drift {
+  from {
+    transform: translate3d(-2%, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, -2%, 0) scale(1.08);
+  }
 }
 
 .dots {
@@ -153,3 +171,63 @@
   }
 }
 
+
+/* Entrada orquestada del hero: un solo momento, no efectos dispersos. */
+.eyebrow,
+.title,
+.subtitle,
+.actions,
+.chips,
+.visual {
+  animation: hero-rise 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.eyebrow {
+  animation-delay: 40ms;
+}
+
+.title {
+  animation-delay: 110ms;
+}
+
+.subtitle {
+  animation-delay: 190ms;
+}
+
+.actions {
+  animation-delay: 270ms;
+}
+
+.chips {
+  animation-delay: 340ms;
+}
+
+.visual {
+  animation-delay: 220ms;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora {
+    animation: none;
+  }
+
+  .eyebrow,
+  .title,
+  .subtitle,
+  .actions,
+  .chips,
+  .visual {
+    animation: none;
+  }
+}

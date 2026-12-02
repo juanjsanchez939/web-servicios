@@ -86,6 +86,10 @@
   --shadow-primary: 0 10px 24px rgba(43, 77, 255, 0.28);
   --gradient-primary: linear-gradient(135deg, #1f3bd6 0%, #2b4dff 100%);
   --gradient-brand: linear-gradient(135deg, #2b4dff 0%, #6e4bff 100%);
+  --gradient-aurora:
+    radial-gradient(55% 55% at 78% 18%, rgba(34, 211, 238, 0.24) 0%, rgba(34, 211, 238, 0) 62%),
+    radial-gradient(52% 52% at 24% 82%, rgba(168, 85, 247, 0.3) 0%, rgba(168, 85, 247, 0) 64%);
+  --shadow-cyan: 0 14px 38px rgba(34, 211, 238, 0.22);
   --glow-hero: radial-gradient(
     circle at 70% 20%,
     rgba(168, 85, 247, 0.22) 0%,

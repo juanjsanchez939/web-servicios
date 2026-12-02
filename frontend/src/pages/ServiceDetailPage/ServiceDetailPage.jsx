@@ -1,9 +1,10 @@
 import { Link, useParams } from 'react-router-dom'
-import { Button, Breadcrumbs, SectionHeading } from '@/components/ui'
+import { Button, Breadcrumbs, SectionHeading, TechPill } from '@/components/ui'
 import CTABand from '@/components/sections/CTABand/CTABand'
 import ProcessSection from '@/components/sections/ProcessSection/ProcessSection'
 import { CheckIcon } from '@/assets/icons'
 import { getServiceBySlug, PROCESS_STEPS } from '@/data/services'
+import { iconForName } from '@/data/stack'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import styles from './ServiceDetailPage.module.css'
 
@@ -22,7 +23,7 @@ export default function ServiceDetailPage() {
         <div className="container">
           <h1 className="type-h1">Servicio no encontrado</h1>
           <p className={styles.notFoundText}>
-            El servicio que buscás no existe o cambió de nombre. Podés ver el listado completo.
+            El servicio que buscas no existe o cambió de nombre. Puedes ver el listado completo.
           </p>
           <Button href="/servicios">Ver servicios</Button>
         </div>
@@ -116,7 +117,7 @@ export default function ServiceDetailPage() {
             <ul className={styles.stackList}>
               {service.stack.map((tech) => (
                 <li key={tech} className={styles.stackPill}>
-                  {tech}
+                  <TechPill name={tech} icon={iconForName(tech)} size="sm" />
                 </li>
               ))}
             </ul>
@@ -136,8 +137,8 @@ export default function ServiceDetailPage() {
           <p className={styles.relatedLabel}>Caso relacionado</p>
           <h2 className={`type-h2 ${styles.relatedTitle}`}>El primer caso está en preparación</h2>
           <p className={styles.relatedText}>
-            Publicamos casos solo con autorización del cliente y datos verificables. Mientras tanto,
-            podemos mostrarte el proceso en una llamada.
+            Solo publicamos casos con autorización y datos verificables. Mientras tanto, podemos
+            mostrarte el proceso en una llamada.
           </p>
           <Link className={styles.relatedLink} to="/#proyectos">
             Ver proyectos
@@ -146,8 +147,8 @@ export default function ServiceDetailPage() {
       </section>
 
       <CTABand
-        title={`¿Necesitás ${service.shortTitle.toLowerCase()}?`}
-        description="Contanos el contexto y te respondemos con un siguiente paso concreto."
+        title={`¿Necesitas ${service.shortTitle.toLowerCase()}?`}
+        description="Cuéntanos el contexto y te proponemos un siguiente paso concreto."
       />
     </>
   )

@@ -67,3 +67,23 @@
   font-size: var(--text-small-size);
   line-height: var(--text-small-line);
 }
+
+.card {
+  position: relative;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, #2b4dff, #6e4bff, #22d3ee);
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.card:hover::before {
+  opacity: 0.9;
+}

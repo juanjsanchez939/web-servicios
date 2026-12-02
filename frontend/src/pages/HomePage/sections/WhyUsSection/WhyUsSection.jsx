@@ -1,11 +1,11 @@
 import { CheckIcon } from '@/assets/icons'
-import { SectionHeading } from '@/components/ui'
+import { Reveal, SectionHeading } from '@/components/ui'
 import styles from './WhyUsSection.module.css'
 
 const REASONS = [
   {
     title: 'Trato directo',
-    text: 'Hablás siempre con quien está en el código.',
+    text: 'Hablas siempre con quien está en el código.',
   },
   {
     title: 'Perfil híbrido',
@@ -28,11 +28,11 @@ export default function WhyUsSection() {
   return (
     <section className={`section ${styles.section}`} id="por-que">
       <div className={`container ${styles.inner}`}>
-        <div className={styles.copy}>
+        <Reveal variant="left" className={styles.copy}>
           <SectionHeading
             eyebrow="Por qué Stack-Five"
             title="Un equipo pequeño que responde por lo que construye"
-            description="Sin capas de gestión ni traspasos: las cinco personas que diseñan tu producto son las que lo programan y lo despliegan."
+            description="Sin capas ni traspasos: las cinco personas que diseñan tu producto son las que lo programan y lo despliegan."
           />
 
           <ul className={styles.reasons}>
@@ -48,9 +48,9 @@ export default function WhyUsSection() {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
 
-        <div className={styles.panel}>
+        <Reveal variant="right" delay={120} className={styles.panel}>
           <p className={styles.panelLabel}>Stack-Five / Equipo</p>
           <dl className={styles.stats}>
             {STATS.map((stat) => (
@@ -60,7 +60,7 @@ export default function WhyUsSection() {
               </div>
             ))}
           </dl>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

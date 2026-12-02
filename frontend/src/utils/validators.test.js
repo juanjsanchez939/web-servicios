@@ -18,7 +18,7 @@ describe('validateContact', () => {
   it('marca un email inválido', () => {
     const { valid, errors } = validateContact({ ...VALID, email: 'ana@' })
     expect(valid).toBe(false)
-    expect(errors.email).toBe('Ingresá un email válido.')
+    expect(errors.email).toBe('Introduce un email válido.')
   })
 
   it('exige un mensaje con contexto suficiente', () => {

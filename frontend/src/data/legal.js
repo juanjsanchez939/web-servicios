@@ -4,18 +4,18 @@ export const PRIVACY = {
   eyebrow: 'Legal',
   title: 'Política de privacidad',
   intro:
-    'Este documento explica qué datos recogemos cuando nos escribís, para qué los usamos y cómo podés ejercer tus derechos. Es un texto de trabajo pendiente de revisión legal.',
+    'Este documento explica qué datos recogemos cuando nos escribes, para qué los usamos y cómo puedes ejercer tus derechos. Es un texto de trabajo pendiente de revisión legal.',
   sections: [
     {
       heading: '1. Responsable del tratamiento',
       paragraphs: [
-        'Stack-Five es el responsable de los datos que envías a través de este sitio. Podés contactarnos en hola@stack-five.dev para cualquier consulta relacionada con privacidad.',
+        'Stack-Five es el responsable de los datos que envías a través de este sitio. Puedes contactarnos en hola@stack-five.dev para cualquier consulta relacionada con privacidad.',
       ],
     },
     {
       heading: '2. Datos que recogemos',
       paragraphs: [
-        'Recogemos los datos que completás en el formulario de contacto: nombre, email, empresa, servicio de interés y mensaje. También el email que ingresás en el newsletter, si decidís suscribirte.',
+        'Recogemos los datos que completas en el formulario de contacto: nombre, email, empresa, servicio de interés y mensaje. También el email que ingresas en el newsletter, si decides suscribirte.',
         'No usamos cookies de seguimiento ni herramientas de publicidad en este sitio.',
       ],
     },
@@ -28,13 +28,13 @@ export const PRIVACY = {
     {
       heading: '4. Conservación',
       paragraphs: [
-        'Conservamos los mensajes el tiempo necesario para atender la consulta y la relación comercial posterior. Podés pedir su eliminación en cualquier momento.',
+        'Conservamos los mensajes el tiempo necesario para atender la consulta y la relación comercial posterior. Puedes pedir su eliminación en cualquier momento.',
       ],
     },
     {
       heading: '5. Tus derechos',
       paragraphs: [
-        'Podés solicitar acceso, rectificación, eliminación, limitación u oposición al tratamiento escribiendo a hola@stack-five.dev. También podés reclamar ante la autoridad de protección de datos de tu país.',
+        'Puedes solicitar acceso, rectificación, eliminación, limitación u oposición al tratamiento escribiendo a hola@stack-five.dev. También puedes reclamar ante la autoridad de protección de datos de tu país.',
       ],
     },
   ],

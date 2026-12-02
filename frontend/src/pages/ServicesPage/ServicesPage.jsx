@@ -1,4 +1,4 @@
-import { Accordion, Button, SectionHeading } from '@/components/ui'
+import { Accordion, Button, Reveal, SectionHeading } from '@/components/ui'
 import ServiceCard from '@/components/cards/ServiceCard/ServiceCard'
 import CTABand from '@/components/sections/CTABand/CTABand'
 import { METHOD_STEPS, SERVICES, SERVICE_FAQ } from '@/data/services'
@@ -15,14 +15,13 @@ export default function ServicesPage() {
     <>
       <section className={styles.hero}>
         <span className={styles.glow} aria-hidden="true" />
-        <div className={`container ${styles.heroInner}`}>
+        <Reveal className={`container ${styles.heroInner}`}>
           <p className={styles.eyebrow}>Servicios</p>
           <h1 className={`type-display ${styles.title}`}>
             Ingeniería de producto, de la idea al despliegue
           </h1>
           <p className={styles.subtitle}>
-            Cubrimos las cuatro disciplinas que necesita un producto digital, con un BA/PM que
-            coordina el conjunto.
+            Cuatro disciplinas y un BA/PM que coordina el conjunto.
           </p>
           <div className={styles.actions}>
             <Button href="/contacto">Hablemos de tu proyecto</Button>
@@ -30,17 +29,19 @@ export default function ServicesPage() {
               Ver proceso
             </Button>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section className={`section ${styles.services}`}>
         <div className="container">
-          <SectionHeading eyebrow="Qué hacemos" title="Cinco formas de trabajar con nosotros" />
+          <Reveal>
+            <SectionHeading eyebrow="Qué hacemos" title="Cinco formas de trabajar con nosotros" />
+          </Reveal>
           <div className={styles.grid}>
-            {SERVICES.map((service) => (
-              <div key={service.slug} className={styles.gridItem}>
+            {SERVICES.map((service, index) => (
+              <Reveal key={service.slug} delay={index * 60} className={styles.gridItem}>
                 <ServiceCard service={service} variant="media" />
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -48,14 +49,18 @@ export default function ServicesPage() {
 
       <section className={`section ${styles.method}`}>
         <div className="container">
-          <SectionHeading eyebrow="Metodología" title="Tres pasos, cero sorpresas" />
+          <Reveal>
+            <SectionHeading eyebrow="Metodología" title="Tres pasos, cero sorpresas" />
+          </Reveal>
           <div className={styles.methodGrid}>
-            {METHOD_STEPS.map((step) => (
-              <article key={step.number} className={styles.methodCard}>
-                <span className={styles.methodNumber}>{step.number}</span>
-                <h3 className={styles.methodTitle}>{step.title}</h3>
-                <p className={styles.methodText}>{step.description}</p>
-              </article>
+            {METHOD_STEPS.map((step, index) => (
+              <Reveal key={step.number} delay={index * 80}>
+                <article className={styles.methodCard}>
+                  <span className={styles.methodNumber}>{step.number}</span>
+                  <h3 className={styles.methodTitle}>{step.title}</h3>
+                  <p className={styles.methodText}>{step.description}</p>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -63,10 +68,12 @@ export default function ServicesPage() {
 
       <section className={`section ${styles.faq}`}>
         <div className="container">
-          <SectionHeading eyebrow="Preguntas frecuentes" title="Lo que suelen preguntarnos" />
-          <div className={styles.faqList}>
+          <Reveal>
+            <SectionHeading eyebrow="Preguntas frecuentes" title="Lo que suelen preguntarnos" />
+          </Reveal>
+          <Reveal delay={80} className={styles.faqList}>
             <Accordion items={SERVICE_FAQ} />
-          </div>
+          </Reveal>
         </div>
       </section>
 

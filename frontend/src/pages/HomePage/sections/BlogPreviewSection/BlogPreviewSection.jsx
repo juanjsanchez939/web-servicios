@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { SectionHeading } from '@/components/ui'
+import { Reveal, SectionHeading } from '@/components/ui'
 import PostCard from '@/components/cards/PostCard/PostCard'
 import { POSTS } from '@/data/posts'
 import styles from './BlogPreviewSection.module.css'
@@ -10,20 +10,24 @@ export default function BlogPreviewSection() {
   return (
     <section className={`section ${styles.section}`} id="blog">
       <div className="container">
-        <div className={styles.head}>
-          <SectionHeading
-            eyebrow="Blog"
-            title="Notas desde el código"
-            description="Lo que aprendemos construyendo, sin recetas mágicas ni titulares vacíos."
-          />
-          <Link className={styles.more} to="/blog">
-            Ver blog
-          </Link>
-        </div>
+        <Reveal>
+          <div className={styles.head}>
+            <SectionHeading
+              eyebrow="Blog"
+              title="Notas desde el código"
+              description="Lo que aprendemos construyendo, sin recetas mágicas."
+            />
+            <Link className={styles.more} to="/blog">
+              Ver blog
+            </Link>
+          </div>
+        </Reveal>
 
         <div className={styles.grid}>
-          {latest.map((post) => (
-            <PostCard key={post.slug} post={post} />
+          {latest.map((post, index) => (
+            <Reveal key={post.slug} delay={index * 70} className={styles.cell}>
+              <PostCard post={post} />
+            </Reveal>
           ))}
         </div>
       </div>

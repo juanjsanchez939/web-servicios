@@ -25,7 +25,7 @@ const NEXT_STEPS = [
 export default function ContactPage() {
   useDocumentTitle(
     'Contacto',
-    'Contanos qué querés construir. Respondemos en menos de 24 horas laborables.',
+    'Cuéntanos qué quieres construir. Respondemos en menos de 24 horas laborables.',
   )
 
   return (
@@ -36,7 +36,7 @@ export default function ContactPage() {
           <p className={styles.eyebrow}>Contacto</p>
           <h1 className={`type-display ${styles.title}`}>Cuéntanos qué quieres construir</h1>
           <p className={styles.subtitle}>
-            Responde el formulario o escríbenos directamente. Te contestamos en menos de 24 horas
+            Completa el formulario o escríbenos directamente. Respondemos en menos de 24 horas
             laborables.
           </p>
         </div>

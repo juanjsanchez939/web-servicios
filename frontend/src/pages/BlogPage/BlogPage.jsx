@@ -38,7 +38,7 @@ function Newsletter() {
     setError('')
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      setError('Ingresá un email válido.')
+      setError('Introduce un email válido.')
       return
     }
 

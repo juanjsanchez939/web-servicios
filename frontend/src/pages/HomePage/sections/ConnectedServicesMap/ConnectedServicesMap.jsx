@@ -13,7 +13,7 @@ const NODES = [
 
 export default function ConnectedServicesMap() {
   return (
-    <section className={`section ${styles.section}`} id="mapa-servicios">
+    <section className={`section ${styles.section} noise`} id="mapa-servicios">
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
           <SectionHeading

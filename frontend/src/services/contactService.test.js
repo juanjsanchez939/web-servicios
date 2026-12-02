@@ -55,7 +55,7 @@ describe('apiFetch', () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')))
 
     await expect(apiFetch('/contact', { method: 'POST' })).rejects.toThrow(
-      'No pudimos conectar con el servidor. Revisá tu conexión e intentá de nuevo.',
+      'No pudimos conectar con el servidor. Revisa tu conexión e intenta de nuevo.',
     )
   })
 })

@@ -33,7 +33,7 @@ export async function apiFetch(path, options = {}) {
       ...options,
     })
   } catch {
-    throw new Error('No pudimos conectar con el servidor. Revisá tu conexión e intentá de nuevo.')
+    throw new Error('No pudimos conectar con el servidor. Revisa tu conexión e intenta de nuevo.')
   }
 
   if (!response.ok) {

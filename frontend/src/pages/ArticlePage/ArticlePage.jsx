@@ -47,7 +47,7 @@ export default function ArticlePage() {
         <div className="container">
           <h1 className="type-h1">Artículo no encontrado</h1>
           <p className={styles.notFoundText}>
-            El artículo que buscás no existe o cambió de enlace.
+            El artículo que buscas no existe o cambió de enlace.
           </p>
           <Button href="/blog">Ver blog</Button>
         </div>
@@ -118,7 +118,7 @@ export default function ArticlePage() {
 
       <CTABand
         title="¿Estás construyendo algo parecido?"
-        description="Contanos el problema y te decimos cómo lo encararíamos."
+        description="Cuéntanos el problema y te decimos cómo lo encararíamos."
       />
     </>
   )
