@@ -1,29 +1,30 @@
 import { Button } from '@/components/ui'
+import HeroConsole from './HeroConsole'
 import styles from './HeroSection.module.css'
 
 export default function HeroSection() {
   return (
     <section className={`${styles.hero} noise`}>
+      <span className={styles.grid} aria-hidden="true" />
       <span className={styles.glow} aria-hidden="true" />
       <span className={styles.aurora} aria-hidden="true" />
-      <span className={styles.dots} aria-hidden="true" />
 
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
           <p className={styles.eyebrow}>
             <span className={styles.status} aria-hidden="true" />
-            Estudio de producto · 5 especialistas
+            ~/stack-five $ estado: disponible
           </p>
 
           <h1 className={`type-display ${styles.title}`}>
-            Software a medida,
+            Software que{' '}
             <br />
-            del frontend al despliegue.
+            aguanta producción.
           </h1>
 
           <p className={styles.subtitle}>
-            Cinco especialistas en React, .NET, DevOps e IA. Diseñamos, construimos y desplegamos
-            software que aguanta producción.
+            Cinco especialistas en producto, frontend, backend, DevOps e IA. Construimos y
+            desplegamos software que no se cae.
           </p>
 
           <div className={styles.actions}>
@@ -32,15 +33,18 @@ export default function HeroSection() {
               Ver servicios
             </Button>
           </div>
+
+          <p className={styles.stack}>
+            <span className={styles.stackLabel}>stack</span>
+            React · TypeScript · .NET · Docker · PostgreSQL · IA
+          </p>
         </div>
 
-        <div className={styles.visual}>
-          <img
-            src="/images/hero-studio.png"
-            alt="Ilustración isométrica de un estudio de software con servicios conectados"
-            width="1024"
-            height="768"
-          />
+        <div className={styles.consoleWrap}>
+          <span className={styles.consoleLabel} aria-hidden="true">
+            production / deploy
+          </span>
+          <HeroConsole />
         </div>
       </div>
     </section>

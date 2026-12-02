@@ -16,7 +16,7 @@ describe('HomePage', () => {
     renderHome()
 
     expect(
-      screen.getByRole('heading', { level: 1, name: /Software a medida/ }),
+      screen.getByRole('heading', { level: 1, name: /Software que aguanta producción/ }),
     ).toBeInTheDocument()
     expect(screen.getAllByText(/Hablemos de tu proyecto/).length).toBeGreaterThan(0)
   })

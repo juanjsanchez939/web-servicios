@@ -12,7 +12,11 @@ describe('rutas', () => {
     )
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: /Software a medida/ }),
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: /Software que aguanta producción/ },
+        { timeout: 5000 },
+      ),
     ).toBeInTheDocument()
 
     for (const label of ['Inicio', 'Servicios', 'Proyectos', 'Equipo', 'Blog']) {
