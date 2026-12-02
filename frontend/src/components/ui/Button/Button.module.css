@@ -5,15 +5,14 @@
   gap: 8px;
   border: 1px solid transparent;
   border-radius: var(--radius-button);
-  font-family: var(--font-body);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 500;
   font-size: 15px;
   line-height: 1;
   text-align: center;
   white-space: nowrap;
   cursor: pointer;
   transition:
-    transform 160ms ease,
     filter 160ms ease,
     background-color 160ms ease,
     border-color 160ms ease,
@@ -36,30 +35,29 @@
 }
 
 .primary {
-  background: var(--gradient-primary);
-  color: var(--color-white);
-  box-shadow: var(--shadow-primary);
+  background: var(--cyan);
+  color: var(--ink-950);
+  border-color: var(--cyan);
 }
 
 .primary:hover {
-  filter: brightness(1.07);
-  transform: translateY(-1px);
+  filter: brightness(1.08);
 }
 
 .secondary {
-  background: var(--color-surface-0);
-  border-color: var(--color-border-200);
-  color: var(--color-text-900);
+  background: transparent;
+  border-color: var(--line-light);
+  color: var(--text-light-1);
 }
 
 .secondary:hover {
-  border-color: var(--color-primary-500);
-  color: var(--color-primary-600);
+  border-color: var(--primary-strong);
+  color: var(--primary-strong);
 }
 
 .ghost {
   background: transparent;
-  color: var(--color-primary-600);
+  color: var(--primary-strong);
   padding-inline: 10px;
 }
 
@@ -71,22 +69,20 @@
 .button[aria-disabled='true'] {
   opacity: 0.45;
   pointer-events: none;
-  box-shadow: none;
-  transform: none;
 }
 
 .button[data-on-dark='true'].secondary {
   background: transparent;
-  border-color: var(--color-white-12);
-  color: var(--color-surface-0);
+  border-color: var(--line-dark);
+  color: var(--text-dark-1);
 }
 
 .button[data-on-dark='true'].secondary:hover {
-  border-color: var(--color-primary-500);
-  color: var(--color-surface-0);
-  background: rgba(76, 107, 255, 0.12);
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: rgba(34, 211, 238, 0.06);
 }
 
 .button[data-on-dark='true'].ghost {
-  color: var(--color-primary-on-dark);
+  color: var(--cyan);
 }

@@ -4,9 +4,10 @@
   align-items: center;
   gap: 8px;
   list-style: none;
-  font-size: var(--text-small-size);
-  line-height: var(--text-small-line);
-  color: var(--color-text-500);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line);
+  color: var(--text-light-2);
 }
 
 .item {
@@ -16,19 +17,20 @@
 }
 
 .link {
-  color: var(--color-text-500);
+  color: var(--text-light-2);
   transition: color 160ms ease;
 }
 
 .link:hover {
-  color: var(--color-primary-600);
+  color: var(--primary-strong);
 }
 
 .current {
-  color: var(--color-text-900);
+  color: var(--text-light-1);
   font-weight: 500;
 }
 
 .separator {
-  color: var(--color-text-300);
+  color: var(--text-light-2);
+  opacity: 0.6;
 }

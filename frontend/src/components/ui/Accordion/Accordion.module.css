@@ -1,9 +1,9 @@
 .list {
-  border-top: 1px solid var(--color-border-200);
+  border-top: 1px solid var(--line-light);
 }
 
 .item {
-  border-bottom: 1px solid var(--color-border-200);
+  border-bottom: 1px solid var(--line-light);
 }
 
 .trigger {
@@ -16,21 +16,21 @@
   border: 0;
   background: none;
   text-align: left;
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   font-size: 18px;
   line-height: 28px;
-  font-weight: 600;
-  color: var(--color-text-900);
+  font-weight: 500;
+  color: var(--text-light-1);
   transition: color 160ms ease;
 }
 
 .trigger:hover {
-  color: var(--color-primary-600);
+  color: var(--primary-strong);
 }
 
 .icon {
   flex: none;
-  color: var(--color-primary-600);
+  color: var(--primary-strong);
   transition: transform 180ms ease;
 }
 
@@ -41,7 +41,7 @@
 .panel {
   padding-bottom: 20px;
   max-width: 72ch;
-  color: var(--color-text-500);
+  color: var(--text-light-2);
   font-size: var(--text-body-size);
   line-height: var(--text-body-line);
 }
@@ -51,5 +51,11 @@
     font-size: 16px;
     line-height: 24px;
     min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon {
+    transition: none;
   }
 }

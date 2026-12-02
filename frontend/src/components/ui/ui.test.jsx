@@ -5,6 +5,7 @@ import {
   Accordion,
   Button,
   Input,
+  TechPill,
   Toast,
 } from '@/components/ui'
 
@@ -30,6 +31,13 @@ describe('Input', () => {
     expect(input).toHaveAttribute('aria-invalid', 'true')
     expect(input).toHaveAttribute('aria-describedby', 'email-error')
     expect(screen.getByText('Email inválido')).toBeInTheDocument()
+  })
+})
+
+describe('TechPill', () => {
+  it('usa la variante mono oscura cuando tone es dark', () => {
+    render(<TechPill name="React" tone="dark" />)
+    expect(screen.getByText('React').parentElement.className).toMatch(/dark/)
   })
 })
 
