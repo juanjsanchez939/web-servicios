@@ -10,6 +10,7 @@ const TeamPage = lazy(() => import('@/pages/TeamPage/TeamPage'))
 const RoleProfilePage = lazy(() => import('@/pages/RoleProfilePage/RoleProfilePage'))
 const BlogPage = lazy(() => import('@/pages/BlogPage/BlogPage'))
 const ArticlePage = lazy(() => import('@/pages/ArticlePage/ArticlePage'))
+const ContactPage = lazy(() => import('@/pages/ContactPage/ContactPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage/NotFoundPage'))
 
 export default function AppRoutes() {
@@ -25,6 +26,7 @@ export default function AppRoutes() {
           <Route path="/equipo/:rol" element={<RoleProfilePage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<ArticlePage />} />
+          <Route path="/contacto" element={<ContactPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
