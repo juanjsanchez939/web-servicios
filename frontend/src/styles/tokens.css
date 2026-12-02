@@ -1,0 +1,93 @@
+:root {
+  /* Color */
+  --color-ink-900: #040d43;
+  --color-ink-800: #0a165e;
+  --color-primary-700: #1f3bd6;
+  --color-primary-600: #2b4dff;
+  --color-primary-500: #4c6bff;
+  --color-violet-500: #6e4bff;
+  --color-violet-400: #a855f7;
+  --color-surface-0: #ffffff;
+  --color-surface-50: #f5f6fa;
+  --color-border-200: #e4e7f0;
+  --color-text-900: #0b1020;
+  --color-text-500: #585b6f;
+  --color-text-300: #9aa0b5;
+  --color-success-500: #22c55e;
+  --color-danger-500: #dc2626;
+  --color-white: #ffffff;
+  --color-white-08: rgba(255, 255, 255, 0.08);
+  --color-white-12: rgba(255, 255, 255, 0.12);
+
+  /* Tipografía */
+  --font-heading: 'Sora', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+
+  --text-display-size: 64px;
+  --text-display-line: 68px;
+  --text-display-weight: 700;
+  --text-display-tracking: -0.02em;
+
+  --text-h1-size: 48px;
+  --text-h1-line: 56px;
+  --text-h1-weight: 700;
+  --text-h1-tracking: -0.015em;
+
+  --text-h2-size: 36px;
+  --text-h2-line: 44px;
+  --text-h2-weight: 600;
+  --text-h2-tracking: -0.01em;
+
+  --text-h3-size: 24px;
+  --text-h3-line: 32px;
+  --text-h3-weight: 600;
+  --text-h3-tracking: -0.005em;
+
+  --text-body-l-size: 18px;
+  --text-body-l-line: 30px;
+  --text-body-size: 16px;
+  --text-body-line: 26px;
+  --text-small-size: 14px;
+  --text-small-line: 22px;
+  --text-caption-size: 12px;
+  --text-caption-line: 18px;
+  --text-label-size: 13px;
+  --text-label-line: 18px;
+
+  /* Forma */
+  --radius-card: 16px;
+  --radius-input: 10px;
+  --radius-button: 10px;
+  --radius-pill: 999px;
+  --radius-band: 24px;
+
+  /* Espacio */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Contenedores */
+  --container-desktop: 1200px;
+  --container-tablet: 688px;
+  --container-mobile: 342px;
+  --page-desktop: 1440px;
+
+  /* Sombras y degradados */
+  --shadow-card: 0 10px 26px rgba(11, 16, 32, 0.05);
+  --shadow-card-hover: 0 16px 36px rgba(11, 16, 32, 0.09);
+  --shadow-primary: 0 10px 24px rgba(43, 77, 255, 0.28);
+  --gradient-primary: linear-gradient(135deg, #2b4dff 0%, #4c6bff 100%);
+  --gradient-brand: linear-gradient(135deg, #2b4dff 0%, #6e4bff 100%);
+  --glow-hero: radial-gradient(
+    circle at 70% 20%,
+    rgba(168, 85, 247, 0.22) 0%,
+    rgba(168, 85, 247, 0) 60%
+  );
+}
