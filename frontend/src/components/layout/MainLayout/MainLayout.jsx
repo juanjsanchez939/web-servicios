@@ -1,6 +1,5 @@
 import { Suspense } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
-import TopBar from '../TopBar/TopBar'
 import Navbar from '../Navbar/Navbar'
 import Footer from '../Footer/Footer'
 import styles from './MainLayout.module.css'
@@ -21,7 +20,6 @@ export default function MainLayout() {
       <a className={styles.skip} href="#contenido">
         Saltar al contenido
       </a>
-      <TopBar />
       <Navbar key={pathname} />
       <main id="contenido" className={styles.main}>
         <Suspense fallback={<PageFallback />}>

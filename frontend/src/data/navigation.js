@@ -15,9 +15,9 @@ export const SERVICE_LINKS = [
 ]
 
 export const CONTACT = {
-  email: 'hola@stack-five.dev',
+  email: 'stackfive26@gmail.com',
   phone: '+34 600 000 000',
   phoneHref: '+34600000000',
-  location: 'Madrid · Remoto',
+  location: 'San Juan · Argentina',
   schedule: 'Lun–Vie · 9:00–18:00',
 }

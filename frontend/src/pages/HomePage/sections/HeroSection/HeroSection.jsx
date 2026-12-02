@@ -1,8 +1,6 @@
 import { Button } from '@/components/ui'
 import styles from './HeroSection.module.css'
 
-const HERO_CHIPS = ['React', 'TypeScript', '.NET', 'Docker', 'PostgreSQL', 'IA']
-
 export default function HeroSection() {
   return (
     <section className={`${styles.hero} noise`}>
@@ -34,14 +32,6 @@ export default function HeroSection() {
               Ver servicios
             </Button>
           </div>
-
-          <ul className={styles.chips} aria-label="Tecnologías principales">
-            {HERO_CHIPS.map((chip) => (
-              <li key={chip} className={styles.chip}>
-                {chip}
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div className={styles.visual}>
