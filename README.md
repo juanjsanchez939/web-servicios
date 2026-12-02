@@ -28,7 +28,7 @@ npm run dev          # http://localhost:5173
 Comprobación rápida:
 
 ```bash
-npm run test:run     # suite completa (56 tests)
+npm run test:run     # suite completa (60 tests)
 npm run build        # build de producción en frontend/dist
 npm run lint         # oxlint
 ```
@@ -57,12 +57,12 @@ npm run lint         # oxlint
 | Ruteo | react-router-dom 7 |
 | Estilos | CSS Modules + variables CSS (sin Tailwind, sin librerías de UI) |
 | Lenguaje | JavaScript + JSDoc (no TypeScript, ver `implementation_plan.md` §3) |
-| Tipografía | Sora (títulos) y Figtree (cuerpo), self-hosted con `@fontsource` |
+| Tipografía | Space Grotesk (títulos y cuerpo) y JetBrains Mono (datos/código), self-hosted con `@fontsource` |
 | Iconos | SVG propios + [Simple Icons](https://simpleicons.org) (CC0) para marcas |
 | Tests | Vitest + Testing Library + jsdom |
 | Lint | oxlint |
 
-Dependencias destacadas: `react-router-dom`, `@fontsource/sora`, `@fontsource/figtree`, `simple-icons`.
+Dependencias destacadas: `react-router-dom`, `@fontsource/space-grotesk`, `@fontsource/jetbrains-mono`, `simple-icons`.
 Dev: `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`.
 
 ---
@@ -100,15 +100,15 @@ frontend/
 │  ├─ App.jsx                  # renderiza AppRoutes
 │  ├─ styles/
 │  │  ├─ tokens.css            # color, tipografía, radios, espacios, sombras
-│  │  ├─ fonts.css             # @fontsource (Sora 600/700/800, Figtree 400/500/600)
+│  │  ├─ fonts.css             # @fontsource (Space Grotesk 400/500/700, JetBrains Mono 400/500)
 │  │  └─ globals.css           # reset, foco, tipografía, .noise, reduced-motion
-│  ├─ assets/icons/            # iconos SVG + BrandLogo (wordmark SVG)
+│  ├─ assets/icons/            # iconos SVG + BrandLogo (wordmark con punto de estado)
 │  ├─ components/
 │  │  ├─ ui/                   # Button, Badge, Input, Select, Checkbox,
 │  │  │                        # Accordion, Breadcrumbs, SectionHeading, Step,
 │  │  │                        # SocialIcon, Toast, Reveal, TechIcon, TechPill
 │  │  ├─ cards/                # Service, Post, Team, Project
-│  │  ├─ layout/               # TopBar, Navbar, MobileMenuDrawer, Footer,
+│  │  ├─ layout/               # Navbar, MobileMenuDrawer, Footer,
 │  │  │                        # MainLayout, Container
 │  │  └─ sections/             # StackBand, ProcessSection, CTABand,
 │  │                           # LegalDocumentLayout
@@ -130,34 +130,37 @@ Fuente de verdad: `design/tokens.json` y `frontend/src/styles/tokens.css`.
 
 ### Color
 
-Base: `#040D43` (ink/900), `#0A165E` (ink/800), `#2B4DFF` (primary/600),
-`#4C6BFF` (primary/500), `#6E4BFF` (violet/500), `#A855F7` (violet/400),
-`#F5F6FA` (surface/50), `#E4E7F0` (border/200), textos `#0B1020` / `#585B6F` / `#9AA0B5`.
+Base oscura: `#03070F` (ink/950), `#050A1F` (ink/900), `#07112E` (ink/800),
+`#1E2C57` (line-dark), textos `#F4F6FF` / `#A9B4D8` / `#6F7DA6`.
 
-Acentos añadidos:
+Acentos: `#4D7CFE` (primary), `#2B4DFF` (primary-strong, texto sobre claro),
+`#22D3EE` (cyan, señal de estado), `#8B5CF6` (violet), `#3BE49B` (success),
+`#FFC24B` (warning), `#FF5D6C` (danger).
 
-- `--color-primary-on-dark: #8FA2FF` — texto/acento accesible sobre navy (AA).
-- `--color-cyan-400: #22D3EE` — **acento eléctrico**. Solo glows, aurora, hairlines,
-  detalles y selección. Nunca texto de cuerpo.
-- `--color-cyan-600: #0E7490` — reserva para texto sobre claro si hiciera falta.
+Superficies claras: `#E8ECF4` (paper), `#F5F7FB` (paper-raised),
+`#D2D8E6` (line-light), textos `#0A0F1E` / `#4A5068`.
+
+Regla: el cyan no se usa como texto de cuerpo; el azul de texto sobre claro es
+`--primary-strong` para cumplir AA.
 
 ### Tipografía
 
-Sora 600/700/800 para titulares; Figtree 400/500/600 para cuerpo y UI.
-Escala: Display 64/68, H1 48/56, H2 36/44, H3 24/32, Body L 18/30, Body 16/26,
-Small 14/22, Caption 12/18, Label 13/18.
+Space Grotesk 400/500/700 para titulares y cuerpo; JetBrains Mono 400/500 para
+labels, datos, código y metadatos. Escala: Display 72/76, H1 56/60, H2 40/46,
+H3 26/34, Body L 18/30, Body 16/26, Small 14/22, Caption 12/18, Mono 12/18.
 
 ### Forma
 
-Radios: card 16, input 10, button 10, pill 999, band 24.
-Contenedor 1200, grid 12, gutter 24. Tablet 688, móvil 342.
+Radios: card 12, input 8, button 8, pill 999. Contenedor 1200, grid 12, gutter 24.
+Tablet 688, móvil 342.
 
 ### Logo
 
-`src/assets/icons/BrandLogo.jsx` es un **wordmark SVG “Stack-Five”** (sin isotipo `[5]`),
-inclinado −6°, con gradiente azul→violeta y eco. Variantes `light`/`dark` y tamaños
+`src/assets/icons/BrandLogo.jsx` es un **wordmark de texto “Stack-Five”** con punto
+de estado cyan (sin inclinación ni eco). Variantes `light`/`dark` y tamaños
 `sm`/`md`/`lg`. Se usa en nav y footer.
 
+- Rediseño 2026 en Figma: `https://www.figma.com/design/04bcpHTFEZXTLmrksBbkkf`
 - Propuesta de logo en Figma: `https://www.figma.com/design/HGuo5fqQ8dyPW3ynHxbcTg`
 - Diseño original del sitio: `https://www.figma.com/design/jXkYnTFpSbe7zIQSxEYDY7`
 
@@ -172,11 +175,11 @@ Los iconos de marca salen de `simple-icons`; VPS, SSH y GPT usan iconos propios.
 
 ### Movimiento
 
-- `Reveal` (IntersectionObserver, sin librerías): `up`, `fade`, `left`, `right`, `scale`,
-  con `delay` para escalonar. Si no hay IO o el usuario prefiere menos movimiento,
-  muestra el contenido de inmediato.
-- Hero: entrada orquestada por CSS (eyebrow → título → subtítulo → CTAs → visual).
-- Hover: lift de cards, zoom de imagen, flecha de “Ver servicio”, glow cyan del botón.
+- Hero: una entrada orquestada por CSS (eyebrow → título → subtítulo → CTAs → consola).
+- Consola: las líneas de deploy aparecen escalonadas con `animation-delay`; todas viven
+  en el DOM desde el primer render.
+- `Reveal` (IntersectionObserver, sin librerías) solo en encabezados de sección.
+- Hover: borde/color y glow contenido; sin lifts de cards.
 - Todo respeta `prefers-reduced-motion: reduce` (global y por componente).
 
 ---
@@ -186,7 +189,7 @@ Los iconos de marca salen de `simple-icons`; VPS, SSH y GPT usan iconos propios.
 - Foco visible (outline 2 px), targets ≥44 px en móvil.
 - Formularios con `aria-invalid`, `aria-describedby`, errores inline y Toast.
 - Menú móvil: foco atrapado, cierre con Escape, retorno de foco al botón y scroll lock.
-- Contraste AA: token `--color-primary-on-dark` para acentos sobre oscuro; test
+- Contraste AA: tokens `--text-dark-2`, `--cyan`, `--primary-strong`; test
   `src/styles/contrast.test.js`.
 - Skip link, jerarquía de headings, `aria-label` en iconos sociales.
 
@@ -212,7 +215,7 @@ contenido dinámico. El frontend ya está desacoplado.
 
 ```bash
 cd frontend
-npm run test:run    # 19 archivos / 56 tests
+npm run test:run    # 20 archivos / 60 tests
 npm run build
 npm run lint
 ```
@@ -228,20 +231,20 @@ QA visual hecha con Playwright a **1440 / 768 / 390** sin overflow horizontal.
 
 Hecho:
 
-- 11 rutas completas + 404, layout, nav sticky y menú móvil.
-- Sistema de diseño, tokens, logo SVG, iconos de stack, motion y acento cyan.
+- 11 rutas completas + 404, layout dark, nav sticky y menú móvil.
+- Rediseño 2026 “Blueprint terminal”: Space Grotesk + JetBrains Mono, tokens nuevos,
+  hero con consola de deploy, servicios como módulos, mapa de servicios animado.
+- Sistema de diseño, logo de texto, iconos de stack, motion contenido y acento cyan.
 - Formulario de contacto y newsletter con mocks y estados de error.
-- Copy en español neutro (tú), grids 3+2 centradas y contenido sin datos inventados.
+- Copy en español neutro (tú) y contenido sin datos inventados.
 
 Pendiente:
 
-1. Aplicar `Reveal` a las pantallas internas que aún no lo tienen
-   (Equipo, Blog, Artículo, Contacto, Detalle, Legales) y revisar pantalla por pantalla.
-2. Backend .NET 10 e integración real (`VITE_USE_MOCKS=false`).
-3. Optimizar los PNG de `public/images/` (WebP/AVIF + `srcset`).
-4. Revisar copy comercial (duraciones de servicio y casos) con el equipo.
-5. Revisión legal de Privacidad y Términos.
-6. Deferred minors del review: toast de error con icono/role, filtro del destacado,
+1. Backend .NET 10 e integración real (`VITE_USE_MOCKS=false`).
+2. Optimizar los PNG de `public/images/` (WebP/AVIF + `srcset`).
+3. Revisar copy comercial (duraciones de servicio y casos) con el equipo.
+4. Revisión legal de Privacidad y Términos.
+5. Deferred minors del review: toast de error con icono/role, filtro del destacado,
    targets <44 px en filtros, links sociales reales, FAQ breve en Contacto.
 
 ---
@@ -260,4 +263,6 @@ Documentación de referencia:
 - `implementation_plan.md` — arquitectura, rutas y estructura del monorepo.
 - `docs/handoff-stack-five.md` — handoff visual, estados, equipo e ilustraciones.
 - `docs/superpowers/specs/2026-11-29-stack-five-mockups-design.md` — spec de diseño.
-- `docs/superpowers/plans/2026-12-02-stack-five-frontend.md` — plan ejecutado.
+- `docs/superpowers/specs/2026-12-02-stack-five-redesign-tecnologico-design.md` — spec del rediseño 2026.
+- `docs/superpowers/plans/2026-12-02-stack-five-redesign-tecnologico.md` — plan ejecutado del rediseño.
+- `docs/superpowers/plans/2026-12-02-stack-five-frontend.md` — plan del primer bloque de frontend.
