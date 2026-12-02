@@ -1,0 +1,54 @@
+import styles from './Button.module.css'
+
+/**
+ * Botón del sistema de diseño. Renderiza <button> o <a> según `as`/`href`.
+ * @param {Object} props
+ * @param {'primary'|'secondary'|'ghost'} [props.variant='primary']
+ * @param {'md'|'sm'} [props.size='md']
+ * @param {'button'|'a'} [props.as='button']
+ * @param {string} [props.href]
+ * @param {boolean} [props.fullWidth]
+ * @param {boolean} [props.disabled]
+ * @param {string} [props.className]
+ */
+export default function Button({
+  variant = 'primary',
+  size = 'md',
+  as = 'button',
+  href,
+  fullWidth = false,
+  disabled = false,
+  className = '',
+  children,
+  ...rest
+}) {
+  const classes = [
+    styles.button,
+    styles[variant],
+    styles[size],
+    fullWidth ? styles.fullWidth : '',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ')
+
+  if (as === 'a' || href) {
+    return (
+      <a
+        href={href}
+        className={classes}
+        aria-disabled={disabled || undefined}
+        tabIndex={disabled ? -1 : undefined}
+        {...rest}
+      >
+        {children}
+      </a>
+    )
+  }
+
+  return (
+    <button type="button" className={classes} disabled={disabled} {...rest}>
+      {children}
+    </button>
+  )
+}

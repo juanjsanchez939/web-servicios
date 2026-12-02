@@ -1,0 +1,46 @@
+.step {
+  display: flex;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid var(--color-border-200);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-0);
+  box-shadow: var(--shadow-card);
+  list-style: none;
+}
+
+.number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  background: rgba(43, 77, 255, 0.1);
+  color: var(--color-primary-600);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-h3-size);
+  line-height: var(--text-h3-line);
+  font-weight: 600;
+  color: var(--color-text-900);
+}
+
+.description {
+  font-size: var(--text-small-size);
+  line-height: var(--text-body-line);
+  color: var(--color-text-500);
+}
