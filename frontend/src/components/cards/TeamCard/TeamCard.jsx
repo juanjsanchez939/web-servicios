@@ -9,7 +9,7 @@ export default function TeamCard({ member }) {
   return (
     <article className={styles.card}>
       <div className={styles.media}>
-        <img src={member.image} alt={`IlustraciÃ³n de ${member.name}`} loading="lazy" />
+        <img src={member.image} alt={`Ilustración de ${member.name}`} loading="lazy" />
       </div>
       <div className={styles.body}>
         <h3 className={styles.name}>
@@ -22,4 +22,3 @@ export default function TeamCard({ member }) {
     </article>
   )
 }
-

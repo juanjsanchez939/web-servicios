@@ -1,0 +1,129 @@
+.section {
+  background: var(--color-surface-50);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 0.92fr;
+  align-items: center;
+  gap: 64px;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  list-style: none;
+}
+
+.reason {
+  display: flex;
+  gap: 12px;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.12);
+  color: var(--color-success-500);
+}
+
+.reasonTitle {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--color-text-900);
+}
+
+.reasonText {
+  margin: 2px 0 0;
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-line);
+  color: var(--color-text-500);
+}
+
+.panel {
+  padding: 28px;
+  border-radius: var(--radius-band);
+  background:
+    radial-gradient(circle at 85% 0%, rgba(110, 75, 255, 0.35), transparent 55%),
+    var(--color-ink-900);
+  color: var(--color-surface-0);
+  box-shadow: 0 24px 60px rgba(4, 13, 67, 0.28);
+}
+
+.panelLabel {
+  margin: 0 0 18px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-300);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  padding: 18px 20px;
+  border: 1px solid var(--color-white-08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.statValue {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 42px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-surface-0);
+}
+
+.statLabel {
+  font-size: var(--text-caption-size);
+  color: var(--color-text-300);
+}
+
+@media (max-width: 1040px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .panel {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 600px) {
+  .panel {
+    padding: 22px;
+  }
+
+  .statValue {
+    font-size: 34px;
+  }
+}

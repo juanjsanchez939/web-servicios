@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui'
 import styles from './PostCard.module.css'
 
 /**
- * Card de artÃ­culo del blog.
+ * Card de artículo del blog.
  * @param {{post: {slug:string, title:string, excerpt:string, category:string, date:string, readTime:string, image:string}}} props
  */
 export default function PostCard({ post }) {
@@ -16,7 +16,7 @@ export default function PostCard({ post }) {
         <div className={styles.meta}>
           <Badge tone="primary">{post.category}</Badge>
           <span className={styles.metaText}>
-            {post.date} Â· {post.readTime}
+            {post.date} · {post.readTime}
           </span>
         </div>
         <h3 className={styles.title}>
@@ -29,4 +29,3 @@ export default function PostCard({ post }) {
     </article>
   )
 }
-

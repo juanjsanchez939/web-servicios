@@ -1,8 +1,8 @@
-.wrap {
+﻿.wrap {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-width: 640px;
+  max-width: 760px;
 }
 
 .center {
@@ -26,6 +26,7 @@
 }
 
 .description {
+  max-width: 600px;
   font-size: var(--text-body-l-size);
   line-height: var(--text-body-l-line);
   color: var(--color-text-500);
@@ -49,3 +50,4 @@
     line-height: var(--text-body-line);
   }
 }
+

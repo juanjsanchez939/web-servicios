@@ -1,8 +1,8 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 import styles from './Button.module.css'
 
 /**
- * Botón del sistema de diseño. Renderiza <button> o <a> según `as`/`href`.
+ * Botón del sistema de diseño. Renderiza <button> o un enlace según `as`/`href`.
  * @param {Object} props
  * @param {'primary'|'secondary'|'ghost'} [props.variant='primary']
  * @param {'md'|'sm'} [props.size='md']
@@ -10,6 +10,7 @@ import styles from './Button.module.css'
  * @param {string} [props.href]
  * @param {boolean} [props.fullWidth]
  * @param {boolean} [props.disabled]
+ * @param {boolean} [props.onDark]
  * @param {string} [props.className]
  */
 export default function Button({
@@ -20,6 +21,7 @@ export default function Button({
   fullWidth = false,
   disabled = false,
   className = '',
+  onDark = false,
   children,
   ...rest
 }) {
@@ -35,36 +37,31 @@ export default function Button({
 
   if (as === 'a' || href) {
     const isInternal = typeof href === 'string' && href.startsWith('/') && !href.startsWith('//')
+    const shared = {
+      className: classes,
+      'aria-disabled': disabled || undefined,
+      tabIndex: disabled ? -1 : undefined,
+      'data-on-dark': onDark ? 'true' : undefined,
+      ...rest,
+    }
 
     if (isInternal) {
       return (
-        <Link
-          to={href}
-          className={classes}
-          aria-disabled={disabled || undefined}
-          tabIndex={disabled ? -1 : undefined}
-          {...rest}
-        >
+        <Link to={href} {...shared}>
           {children}
         </Link>
       )
     }
 
     return (
-      <a
-        href={href}
-        className={classes}
-        aria-disabled={disabled || undefined}
-        tabIndex={disabled ? -1 : undefined}
-        {...rest}
-      >
+      <a href={href} {...shared}>
         {children}
       </a>
     )
   }
 
   return (
-    <button type="button" className={classes} disabled={disabled} {...rest}>
+    <button type="button" className={classes} disabled={disabled} data-on-dark={onDark ? 'true' : undefined} {...rest}>
       {children}
     </button>
   )

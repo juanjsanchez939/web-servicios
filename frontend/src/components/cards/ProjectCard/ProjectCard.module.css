@@ -63,3 +63,34 @@
   line-height: var(--text-small-line);
   color: var(--color-text-500);
 }
+
+.dark {
+  border-color: var(--color-white-08);
+  background: var(--color-ink-800);
+  box-shadow: none;
+}
+
+.dark .thumb {
+  border-bottom-color: var(--color-white-08);
+}
+
+.dark .title {
+  color: var(--color-surface-0);
+}
+
+.dark .description {
+  color: var(--color-text-300);
+}
+
+.badgeDark {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border: 1px solid var(--color-white-12);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text-300);
+}
