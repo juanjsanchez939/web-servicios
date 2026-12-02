@@ -28,6 +28,7 @@ export default function Footer() {
               <SocialIcon network="github" href="https://github.com/juanjsanchez939" />
               <SocialIcon network="x" href="https://x.com" />
             </div>
+            <span className={styles.status}>estado: operativo</span>
           </div>
 
           <nav aria-label="Servicios" className={styles.column}>

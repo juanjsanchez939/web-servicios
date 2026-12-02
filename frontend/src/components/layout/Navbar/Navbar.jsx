@@ -27,7 +27,7 @@ export default function Navbar() {
     <>
       <header className={styles.header}>
         <Container className={styles.inner}>
-          <BrandLogo href="/" />
+          <BrandLogo href="/" variant="dark" />
 
           <nav aria-label="Navegación principal" className={styles.nav}>
             <ul className={styles.list}>

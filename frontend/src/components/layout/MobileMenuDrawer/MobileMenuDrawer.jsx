@@ -70,7 +70,7 @@ export default function MobileMenuDrawer({ open, onClose }) {
         onClick={(event) => event.stopPropagation()}
       >
         <div className={styles.head}>
-          <BrandLogo href="/" onClick={onClose} />
+          <BrandLogo href="/" variant="dark" onClick={onClose} />
           <button type="button" className={styles.close} aria-label="Cerrar menú" onClick={onClose}>
             ×
           </button>
