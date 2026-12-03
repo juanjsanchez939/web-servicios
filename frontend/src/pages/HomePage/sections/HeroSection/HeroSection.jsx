@@ -33,11 +33,6 @@ export default function HeroSection() {
               Ver servicios
             </Button>
           </div>
-
-          <p className={styles.stack}>
-            <span className={styles.stackLabel}>stack</span>
-            React · TypeScript · .NET · Docker · PostgreSQL · IA
-          </p>
         </div>
 
         <div className={styles.consoleWrap}>

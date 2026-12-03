@@ -10,7 +10,6 @@ export default function StackBand({ items = TECH_STACK }) {
   return (
     <section className={styles.band} aria-label="Stack tecnológico">
       <div className={`container ${styles.inner}`}>
-        <span className={styles.label}>stack / herramientas</span>
         <Reveal as="ul" className={styles.list}>
           {items.map((item) => (
             <li key={item.name} className={styles.item}>

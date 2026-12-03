@@ -102,30 +102,6 @@
   margin-top: 32px;
 }
 
-.stack {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: 38px 0 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 18px;
-  letter-spacing: 0.02em;
-  color: var(--text-dark-3);
-}
-
-.stackLabel {
-  margin-right: 4px;
-  padding: 3px 8px;
-  border: 1px solid var(--line-dark);
-  border-radius: var(--radius-pill);
-  color: var(--cyan);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 9px;
-}
-
 .consoleWrap {
   position: relative;
   min-width: 0;
@@ -183,17 +159,13 @@
     line-height: var(--text-body-line);
   }
 
-  .stack {
-    margin-top: 28px;
   }
-}
 
 /* Entrada orquestada del hero: un solo momento, no efectos dispersos. */
 .eyebrow,
 .title,
 .subtitle,
 .actions,
-.stack,
 .consoleWrap {
   animation: hero-rise 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -212,10 +184,6 @@
 
 .actions {
   animation-delay: 270ms;
-}
-
-.stack {
-  animation-delay: 330ms;
 }
 
 .consoleWrap {
@@ -242,7 +210,6 @@
   .title,
   .subtitle,
   .actions,
-  .stack,
   .consoleWrap {
     animation: none;
   }
