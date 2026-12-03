@@ -8,54 +8,60 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
 }
 
-.dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: var(--cyan);
-  box-shadow: 0 0 10px rgba(34, 211, 238, 0.75);
-  flex: none;
+.mark {
+  display: block;
+  width: auto;
+  overflow: visible;
+  transition: transform 200ms ease;
 }
 
-.word {
-  font-family: var(--font-display);
+.text {
+  font-family: var(--font-heading);
+  font-size: 40px;
   font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  color: var(--text-light-1);
+  letter-spacing: -0.045em;
 }
 
-.logo[data-variant='dark'] .word {
-  color: var(--text-dark-1);
+.echo {
+  font-family: var(--font-heading);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  fill: rgba(34, 211, 238, 0.32);
 }
 
-.link:hover .dot {
-  box-shadow: 0 0 16px rgba(34, 211, 238, 0.95);
+.logo[data-variant='light'] .echo {
+  fill: rgba(139, 92, 246, 0.32);
+}
+
+.link:hover .mark {
+  transform: translateY(-1px) rotate(-1deg);
 }
 
 .sm {
-  font-size: 18px;
+  height: 24px;
 }
 
 .md {
-  font-size: 22px;
+  height: 30px;
 }
 
 .lg {
-  font-size: 30px;
+  height: 40px;
 }
 
 @media (max-width: 600px) {
   .md {
-    font-size: 20px;
+    height: 26px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dot {
+  .mark,
+  .link:hover .mark {
     transition: none;
+    transform: none;
   }
 }
