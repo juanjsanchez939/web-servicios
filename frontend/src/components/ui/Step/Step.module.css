@@ -1,10 +1,30 @@
 .step {
+  position: relative;
   display: flex;
   gap: 18px;
-  padding: 28px 0;
-  border-top: 1px solid var(--line-light);
+  padding: 24px 0;
+  border-top: 1px solid rgba(43, 77, 255, 0.22);
   background: transparent;
   list-style: none;
+  transition: border-color 200ms ease;
+}
+
+.step::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(43, 77, 255, 0.06), transparent 72%);
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+
+.step:hover {
+  border-top-color: var(--cyan);
+}
+
+.step:hover::before {
+  opacity: 1;
 }
 
 .number {
@@ -21,9 +41,20 @@
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 500;
+  transition:
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.step:hover .number {
+  border-color: rgba(34, 211, 238, 0.55);
+  color: var(--cyan);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.14);
 }
 
 .body {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 6px;

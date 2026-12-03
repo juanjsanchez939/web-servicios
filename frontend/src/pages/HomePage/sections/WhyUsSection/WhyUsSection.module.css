@@ -1,9 +1,25 @@
 .section {
-  background: var(--paper);
+  position: relative;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(30, 44, 87, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 44, 87, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
   color: var(--text-light-1);
 }
 
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #2b4dff, #8b5cf6, #22d3ee, transparent);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
 .inner {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 0.92fr;
   align-items: center;
@@ -61,13 +77,17 @@
 .panel {
   position: relative;
   padding: 28px;
-  border: 1px solid var(--line-dark);
+  border: 1px solid rgba(34, 211, 238, 0.28);
   border-radius: var(--radius-card);
   background:
     radial-gradient(circle at 85% 0%, rgba(139, 92, 246, 0.22), transparent 55%),
     var(--ink-900);
   color: var(--text-dark-1);
   overflow: hidden;
+  box-shadow:
+    0 24px 60px rgba(3, 7, 15, 0.25),
+    0 0 0 1px rgba(34, 211, 238, 0.06),
+    0 0 48px rgba(34, 211, 238, 0.08);
 }
 
 .panel::before {
@@ -108,6 +128,14 @@
   border: 1px solid var(--line-dark);
   border-radius: var(--radius-button);
   background: rgba(255, 255, 255, 0.02);
+}
+
+.stat:first-child {
+  border-color: rgba(34, 211, 238, 0.3);
+}
+
+.stat:first-child .statValue {
+  color: var(--cyan);
 }
 
 .statValue {

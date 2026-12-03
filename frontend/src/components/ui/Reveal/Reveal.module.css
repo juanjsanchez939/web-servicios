@@ -8,7 +8,7 @@
   will-change: opacity, transform;
 }
 
-.visible {
+.reveal.visible {
   opacity: 1;
   transform: none;
   will-change: auto;
