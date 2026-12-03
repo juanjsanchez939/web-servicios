@@ -75,7 +75,7 @@
 }
 
 .featuredSection {
-  background: var(--paper-raised);
+  background-color: var(--paper-raised);
   padding-block: 56px;
 }
 
@@ -94,7 +94,7 @@
   overflow: hidden;
   border: 1px solid var(--line-light);
   border-radius: var(--radius-card);
-  background: var(--paper);
+  background-color: var(--paper);
   
 }
 
@@ -154,7 +154,7 @@
 }
 
 .gridSection {
-  background: var(--paper);
+  background-color: var(--paper);
   padding-block: 56px 72px;
 }
 

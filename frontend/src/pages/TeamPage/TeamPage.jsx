@@ -45,7 +45,7 @@ export default function TeamPage() {
         <img src="/images/team.png" alt="Ilustración del equipo trabajando en un producto digital" />
       </div>
 
-      <section className={`section ${styles.method}`}>
+      <section className={`section blueprint-grid ${styles.method}`}>
         <div className={`container ${styles.methodGrid}`}>
           <div className={styles.copy}>
             <SectionHeading
@@ -75,7 +75,7 @@ export default function TeamPage() {
         </div>
       </section>
 
-      <section className={`section ${styles.people}`}>
+      <section className={`section blueprint-grid ${styles.people}`}>
         <div className="container">
           <SectionHeading eyebrow="Personas" title="Quién está detrás" />
           <div className={styles.grid}>
@@ -86,7 +86,7 @@ export default function TeamPage() {
         </div>
       </section>
 
-      <section className={styles.stackSection}>
+      <section className={`blueprint-grid ${styles.stackSection}`}>
         <div className="container">
           <p className={styles.stackLabel}>Stack del equipo</p>
           <ul className={styles.stackList}>
@@ -99,7 +99,7 @@ export default function TeamPage() {
         </div>
       </section>
 
-      <div className={styles.ctaWrap}>
+      <div className={`blueprint-grid ${styles.ctaWrap}`}>
         <CTABand
           title="Tu producto en manos de cinco personas"
           description="Un equipo senior, sin capas intermedias. Cuéntanos qué necesitas."

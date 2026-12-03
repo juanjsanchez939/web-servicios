@@ -135,14 +135,14 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <section className={`section ${styles.featuredSection}`}>
+      <section className={`section blueprint-grid ${styles.featuredSection}`}>
         <div className="container">
           <p className={styles.sectionLabel}>Destacado</p>
           <FeaturedPost post={FEATURED_POST} />
         </div>
       </section>
 
-      <section className={`section ${styles.gridSection}`}>
+      <section className={`section blueprint-grid ${styles.gridSection}`}>
         <div className="container">
           <p className={styles.sectionLabel}>Últimos artículos</p>
           {visible.length ? (

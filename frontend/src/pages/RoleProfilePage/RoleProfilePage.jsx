@@ -28,7 +28,7 @@ export default function RoleProfilePage() {
 
   return (
     <>
-      <section className={styles.hero}>
+      <section className={`blueprint-grid ${styles.hero}`}>
         <div className="container">
           <Breadcrumbs
             items={[
@@ -59,7 +59,7 @@ export default function RoleProfilePage() {
         </div>
       </section>
 
-      <section className={`section ${styles.details}`}>
+      <section className={`section blueprint-grid ${styles.details}`}>
         <div className="container">
           <SectionHeading eyebrow="Perfil" title="Qué aporta al equipo" />
           <div className={styles.detailsGrid}>

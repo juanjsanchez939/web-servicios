@@ -85,7 +85,7 @@ export default function ServiceDetailPage() {
         </div>
       </div>
 
-      <section className={`section ${styles.includes}`}>
+      <section className={`section blueprint-grid ${styles.includes}`}>
         <div className="container">
           <SectionHeading eyebrow="Alcance" title="Qué incluye" />
           <ul className={styles.checklist}>
@@ -101,7 +101,7 @@ export default function ServiceDetailPage() {
         </div>
       </section>
 
-      <section className={`section ${styles.deliverables}`}>
+      <section className={`section blueprint-grid ${styles.deliverables}`}>
         <div className="container">
           <SectionHeading eyebrow="Entregables" title="Lo que queda en tus manos" />
           <div className={styles.deliverablesGrid}>

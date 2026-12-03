@@ -32,7 +32,7 @@ export default function ServicesPage() {
         </Reveal>
       </section>
 
-      <section className={`section ${styles.services}`}>
+      <section className={`section blueprint-grid ${styles.services}`}>
         <div className="container">
           <Reveal>
             <SectionHeading eyebrow="Qué hacemos" title="Cinco formas de trabajar con nosotros" />
@@ -47,7 +47,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className={`section ${styles.method}`}>
+      <section className={`section blueprint-grid ${styles.method}`}>
         <div className="container">
           <Reveal>
             <SectionHeading eyebrow="Metodología" title="Tres pasos, cero sorpresas" />
@@ -66,7 +66,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className={`section ${styles.faq}`}>
+      <section className={`section blueprint-grid ${styles.faq}`}>
         <div className="container">
           <Reveal>
             <SectionHeading eyebrow="Preguntas frecuentes" title="Lo que suelen preguntarnos" />

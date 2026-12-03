@@ -93,7 +93,7 @@ export default function ArticlePage() {
           </div>
         </div>
 
-        <div className={`container ${styles.bodyWrap}`}>
+        <div className={`container blueprint-grid ${styles.bodyWrap}`}>
           <div className={styles.body}>
             {post.body.map((block, index) => (
               <Block key={`${block.type}-${index}`} block={block} />
@@ -106,7 +106,7 @@ export default function ArticlePage() {
         </div>
       </article>
 
-      <section className={`section ${styles.related}`}>
+      <section className={`section blueprint-grid ${styles.related}`}>
         <div className="container">
           <SectionHeading eyebrow="Seguí leyendo" title="Artículos relacionados" />
           <div className={styles.relatedGrid}>

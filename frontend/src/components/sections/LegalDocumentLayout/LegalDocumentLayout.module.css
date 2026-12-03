@@ -1,6 +1,6 @@
 .page {
   padding-block: 32px 96px;
-  background: var(--paper);
+  background-color: var(--paper);
   color: var(--text-light-1);
 }
 

@@ -74,7 +74,7 @@
 }
 
 .method {
-  background: var(--paper);
+  background-color: var(--paper);
 }
 
 .methodGrid {
@@ -109,7 +109,7 @@
   padding: 18px 20px;
   border: 1px solid var(--line-light);
   border-radius: var(--radius-card);
-  background: var(--paper-raised);
+  background-color: var(--paper-raised);
 }
 
 .check {
@@ -142,7 +142,7 @@
 }
 
 .people {
-  background: var(--paper-raised);
+  background-color: var(--paper-raised);
 }
 
 .grid {
@@ -154,7 +154,7 @@
 
 .stackSection {
   padding-block: 40px 56px;
-  background: var(--paper);
+  background-color: var(--paper);
 }
 
 .stackLabel {
@@ -178,7 +178,7 @@
 }
 
 .ctaWrap {
-  background: var(--paper);
+  background-color: var(--paper);
 }
 
 @media (max-width: 1040px) {

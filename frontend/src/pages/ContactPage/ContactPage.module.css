@@ -57,7 +57,7 @@
 }
 
 .formSection {
-  background: var(--paper);
+  background-color: var(--paper);
   color: var(--text-light-1);
 }
 
@@ -69,7 +69,7 @@
 }
 
 .next {
-  background: var(--paper);
+  background-color: var(--paper);
   border-top: 1px solid var(--line-light);
   color: var(--text-light-1);
 }
@@ -88,7 +88,7 @@
   padding: 26px;
   border: 1px solid var(--line-light);
   border-radius: var(--radius-card);
-  background: var(--paper-raised);
+  background-color: var(--paper-raised);
 }
 
 .stepNumber {

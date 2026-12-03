@@ -4,7 +4,7 @@
   background-image:
     linear-gradient(rgba(30, 44, 87, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(30, 44, 87, 0.03) 1px, transparent 1px);
-  background-size: 64px 64px;
+  background-size: 72px 72px;
   color: var(--text-light-1);
 }
 

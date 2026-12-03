@@ -1,6 +1,6 @@
 .hero {
   padding-block: 32px 64px;
-  background: var(--paper);
+  background-color: var(--paper);
   color: var(--text-light-1);
   border-bottom: 1px solid var(--line-light);
 }
@@ -75,7 +75,7 @@
 }
 
 .details {
-  background: var(--paper);
+  background-color: var(--paper);
   color: var(--text-light-1);
   border-top: 1px solid var(--line-light);
 }
@@ -119,7 +119,7 @@
   padding: 7px 14px;
   border: 1px solid var(--line-light);
   border-radius: var(--radius-pill);
-  background: var(--paper-raised);
+  background-color: var(--paper-raised);
   font-family: var(--font-mono);
   font-size: var(--text-caption-size);
   color: var(--text-light-1);

@@ -11,7 +11,7 @@ export default function LegalDocumentLayout({ doc }) {
   useDocumentTitle(doc.title, doc.intro)
 
   return (
-    <article className={styles.page}>
+    <article className={`blueprint-grid ${styles.page}`}>
       <div className="container">
         <Breadcrumbs
           items={[

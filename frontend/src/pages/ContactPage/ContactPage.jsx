@@ -42,14 +42,14 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className={`section ${styles.formSection}`}>
+      <section className={`section blueprint-grid ${styles.formSection}`}>
         <div className={`container ${styles.grid}`}>
           <ContactForm />
           <ContactInfoPanel />
         </div>
       </section>
 
-      <section className={`section ${styles.next}`}>
+      <section className={`section blueprint-grid ${styles.next}`}>
         <div className="container">
           <SectionHeading eyebrow="Qué pasa después" title="Tres pasos, sin letra pequeña" />
           <div className={styles.steps}>

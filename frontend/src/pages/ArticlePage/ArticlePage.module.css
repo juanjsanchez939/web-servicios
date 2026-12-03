@@ -75,7 +75,7 @@
 
 .bodyWrap {
   padding-block: 48px 72px;
-  background: var(--paper);
+  background-color: var(--paper);
   color: var(--text-light-1);
   border-bottom: 1px solid var(--line-light);
 }
@@ -128,7 +128,7 @@
   padding: 18px 22px;
   border-left: 3px solid var(--primary-strong);
   border-radius: 4px;
-  background: var(--paper-raised);
+  background-color: var(--paper-raised);
   font-size: 20px;
   line-height: 30px;
   font-weight: 500;
@@ -159,7 +159,7 @@
 }
 
 .related {
-  background: var(--paper);
+  background-color: var(--paper);
   border-top: 1px solid var(--line-light);
   color: var(--text-light-1);
 }

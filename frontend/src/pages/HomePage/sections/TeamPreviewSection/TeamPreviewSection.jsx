@@ -6,7 +6,7 @@ import styles from './TeamPreviewSection.module.css'
 
 export default function TeamPreviewSection() {
   return (
-    <section className={`section ${styles.section}`} id="equipo">
+    <section className={`section blueprint-grid ${styles.section}`} id="equipo">
       <div className="container">
         <Reveal>
           <div className={styles.head}>
