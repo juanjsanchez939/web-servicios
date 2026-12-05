@@ -1,0 +1,123 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-card);
+  background: var(--paper-raised);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.card:hover {
+  border-color: rgba(43, 77, 255, 0.4);
+}
+
+.thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 78% 18%, rgba(139, 92, 246, 0.34), transparent 55%),
+    linear-gradient(135deg, var(--ink-800), var(--ink-950));
+  border-bottom: 1px solid var(--line-light);
+}
+
+.glare {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 16px 16px;
+  opacity: 0.24;
+}
+
+.code {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.24);
+  letter-spacing: 0.08em;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+  color: var(--text-light-1);
+}
+
+.description {
+  margin: 0;
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-line);
+  color: var(--text-light-2);
+}
+
+.dark {
+  border-color: var(--line-dark);
+  background: var(--ink-800);
+}
+
+.dark:hover {
+  border-color: rgba(34, 211, 238, 0.42);
+}
+
+.dark .thumb {
+  border-bottom-color: var(--line-dark);
+}
+
+.dark .title {
+  color: var(--text-dark-1);
+}
+
+.dark .description {
+  color: var(--text-dark-2);
+}
+
+.badgeDark {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dark-3);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.card:hover::before {
+  opacity: 0.9;
+}

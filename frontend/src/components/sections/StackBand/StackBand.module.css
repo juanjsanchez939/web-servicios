@@ -1,0 +1,33 @@
+.band {
+  padding-block: 22px;
+  background: var(--ink-950);
+  border-block: 1px solid var(--line-dark);
+}
+
+.inner {
+  display: flex;
+  justify-content: center;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+}
+
+@media (max-width: 600px) {
+  .band {
+    padding-block: 18px;
+  }
+
+  .list {
+    gap: 7px;
+  }
+}

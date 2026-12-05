@@ -1,0 +1,130 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink-950);
+  border-top: 1px solid var(--line-dark);
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(143, 162, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 162, 255, 0.055) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 92%);
+  pointer-events: none;
+}
+
+.section::after {
+  content: '';
+  position: absolute;
+  top: -220px;
+  right: -120px;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.09), transparent 66%);
+  pointer-events: none;
+}
+
+.head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+.headMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  flex: none;
+}
+
+.count {
+  padding: 4px 10px;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dark-3);
+}
+
+.count::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 7px;
+  border-radius: 999px;
+  background: var(--success);
+  box-shadow: 0 0 8px rgba(59, 228, 155, 0.8);
+  vertical-align: 1px;
+}
+
+.more {
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(34, 211, 238, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.more:hover {
+  border-color: var(--cyan);
+}
+
+.grid {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+.cell {
+  width: calc((100% - 36px) / 3);
+  display: flex;
+}
+
+.cell > * {
+  width: 100%;
+}
+
+@media (max-width: 960px) {
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .headMeta {
+    align-items: flex-start;
+  }
+
+  .cell {
+    width: calc((100% - 18px) / 2);
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    gap: 14px;
+  }
+
+  .cell {
+    width: 100%;
+  }
+}

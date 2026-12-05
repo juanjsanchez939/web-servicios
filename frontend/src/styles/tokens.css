@@ -1,0 +1,128 @@
+:root {
+  /* Base oscura */
+  --ink-950: #03070f;
+  --ink-900: #050a1f;
+  --ink-800: #07112e;
+  --ink-700: #0b1b42;
+  --line-dark: #1e2c57;
+  --text-dark-1: #f4f6ff;
+  --text-dark-2: #a9b4d8;
+  --text-dark-3: #6f7da6;
+
+  /* Acentos */
+  --primary: #4d7cfe;
+  --primary-strong: #2b4dff;
+  --cyan: #22d3ee;
+  --violet: #8b5cf6;
+  --success: #3be49b;
+  --warning: #ffc24b;
+  --danger: #ff5d6c;
+
+  /* Superficies claras */
+  --paper: #e8ecf4;
+  --paper-raised: #f5f7fb;
+  --line-light: #d2d8e6;
+  --text-light-1: #0a0f1e;
+  --text-light-2: #4a5068;
+
+  /* Tipografía */
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+  --font-heading: var(--font-display);
+
+  --text-display-size: 72px;
+  --text-display-line: 76px;
+  --text-display-weight: 700;
+  --text-display-tracking: -0.03em;
+
+  --text-h1-size: 56px;
+  --text-h1-line: 60px;
+  --text-h1-weight: 700;
+  --text-h1-tracking: -0.025em;
+
+  --text-h2-size: 40px;
+  --text-h2-line: 46px;
+  --text-h2-weight: 700;
+  --text-h2-tracking: -0.02em;
+
+  --text-h3-size: 26px;
+  --text-h3-line: 34px;
+  --text-h3-weight: 500;
+  --text-h3-tracking: -0.01em;
+
+  --text-body-l-size: 18px;
+  --text-body-l-line: 30px;
+  --text-body-size: 16px;
+  --text-body-line: 26px;
+  --text-small-size: 14px;
+  --text-small-line: 22px;
+  --text-caption-size: 12px;
+  --text-caption-line: 18px;
+  --text-label-size: 11px;
+  --text-label-line: 16px;
+  --text-mono-size: 12px;
+  --text-mono-line: 18px;
+
+  /* Forma */
+  --radius-card: 12px;
+  --radius-input: 8px;
+  --radius-button: 8px;
+  --radius-pill: 999px;
+  --radius-band: 20px;
+
+  /* Espacio */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Contenedores */
+  --container-desktop: 1200px;
+  --container-tablet: 688px;
+  --container-mobile: 342px;
+  --page-desktop: 1440px;
+
+  /* Sombras y degradados */
+  --shadow-card: 0 1px 0 rgba(3, 7, 15, 0.04);
+  --shadow-card-hover: 0 1px 0 rgba(3, 7, 15, 0.06);
+  --shadow-primary: 0 10px 30px rgba(34, 211, 238, 0.16);
+  --gradient-primary: linear-gradient(135deg, #2b4dff 0%, #4d7cfe 100%);
+  --gradient-brand: linear-gradient(135deg, #2b4dff 0%, #8b5cf6 100%);
+  --gradient-aurora:
+    radial-gradient(55% 55% at 78% 18%, rgba(34, 211, 238, 0.14) 0%, rgba(34, 211, 238, 0) 62%),
+    radial-gradient(52% 52% at 24% 82%, rgba(139, 92, 246, 0.16) 0%, rgba(139, 92, 246, 0) 64%);
+  --shadow-cyan: 0 14px 38px rgba(34, 211, 238, 0.18);
+  --glow-hero: radial-gradient(
+    circle at 70% 20%,
+    rgba(139, 92, 246, 0.16) 0%,
+    rgba(139, 92, 246, 0) 60%
+  );
+
+  /* Alias de compatibilidad — migración incremental */
+  --color-ink-900: var(--ink-950);
+  --color-ink-800: var(--ink-800);
+  --color-primary-700: #1e38bd;
+  --color-primary-600: var(--primary-strong);
+  --color-primary-500: var(--primary);
+  --color-primary-on-dark: var(--cyan);
+  --color-violet-500: var(--violet);
+  --color-violet-400: #a855f7;
+  --color-surface-0: var(--paper-raised);
+  --color-surface-50: var(--paper);
+  --color-border-200: var(--line-light);
+  --color-text-900: var(--text-light-1);
+  --color-text-500: var(--text-light-2);
+  --color-text-300: var(--text-dark-3);
+  --color-success-500: #22c55e;
+  --color-danger-500: #dc2626;
+  --color-white: #ffffff;
+  --color-white-08: rgba(255, 255, 255, 0.08);
+  --color-white-12: rgba(255, 255, 255, 0.12);
+}

@@ -1,0 +1,26 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: var(--radius-button);
+  background: var(--color-ink-900);
+  color: var(--color-surface-0);
+  font-weight: 600;
+  transition: top 160ms ease;
+}
+
+.skip:focus {
+  top: 16px;
+}
