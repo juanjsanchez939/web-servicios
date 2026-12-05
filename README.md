@@ -255,8 +255,16 @@ Pendiente:
 - `main`: integración; tiene el merge del primer bloque de frontend.
 - `back-end` y `mobile`: reservadas.
 
-Para publicar el frontend en un hosting estático hace falta configurar fallback SPA
-(rewrite de todas las rutas a `index.html`), porque el ruteo es del lado del cliente.
+Para publicar el frontend en Vercel:
+
+1. Importar el repositorio en Vercel.
+2. Configurar **Root Directory = `frontend`**.
+3. Framework preset: **Vite**.
+4. Build command: `npm run build`; Output Directory: `dist`.
+
+`frontend/vercel.json` ya incluye el rewrite de SPA para que las rutas internas
+funcionen al refrescar o entrar directo. Para otros hostings estáticos hace falta
+el mismo fallback (todas las rutas a `index.html`).
 
 Documentación de referencia:
 
