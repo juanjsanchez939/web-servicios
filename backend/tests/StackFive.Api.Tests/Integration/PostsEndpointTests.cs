@@ -161,5 +161,25 @@ public sealed class PostsEndpointTests : IClassFixture<PostsEndpointTests.BlogAp
             IReadOnlyList<BlogPost> rel = _posts.Where(p => p.Id != current.Id).Take(limit).ToArray();
             return Task.FromResult(rel);
         }
+
+        public Task<(IReadOnlyList<BlogPost> Items, int TotalCount)> GetAllPagedAsync(
+            int page,
+            int pageSize,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult<(IReadOnlyList<BlogPost>, int)>((_posts, _posts.Count));
+
+        public Task<BlogPost?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
+            Task.FromResult(_posts.FirstOrDefault(p => p.Id == id));
+
+        public Task<bool> ExistsBySlugAsync(Slug slug, Guid? excludeId = null, CancellationToken cancellationToken = default) =>
+            Task.FromResult(_posts.Any(p => p.Slug == slug && (!excludeId.HasValue || p.Id != excludeId.Value)));
+
+        public Task AddAsync(BlogPost post, CancellationToken cancellationToken = default)
+        {
+            _posts.Add(post);
+            return Task.CompletedTask;
+        }
+
+        public void Remove(BlogPost post) => _posts.Remove(post);
     }
 }

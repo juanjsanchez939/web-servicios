@@ -17,6 +17,16 @@ public sealed class SubmitContactTests
             Saved.Add(message);
             return Task.CompletedTask;
         }
+
+        public Task<ContactMessage?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
+            Task.FromResult(Saved.FirstOrDefault(c => c.Id == id));
+
+        public Task<(IReadOnlyList<ContactMessage> Items, int TotalCount)> GetPagedAsync(
+            StackFive.Domain.Enums.ContactStatus? status,
+            int page,
+            int pageSize,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult<(IReadOnlyList<ContactMessage>, int)>((Saved, Saved.Count));
     }
 
     private sealed class FakeUnitOfWork : IUnitOfWork

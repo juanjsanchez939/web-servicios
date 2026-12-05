@@ -139,6 +139,16 @@ public sealed class ContactEndpointTests
             Items.Add(message);
             return Task.CompletedTask;
         }
+
+        public Task<ContactMessage?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
+            Task.FromResult(Items.FirstOrDefault(c => c.Id == id));
+
+        public Task<(IReadOnlyList<ContactMessage> Items, int TotalCount)> GetPagedAsync(
+            StackFive.Domain.Enums.ContactStatus? status,
+            int page,
+            int pageSize,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult<(IReadOnlyList<ContactMessage>, int)>((Items, Items.Count));
     }
 
     private sealed class NoOpUnitOfWork : IUnitOfWork

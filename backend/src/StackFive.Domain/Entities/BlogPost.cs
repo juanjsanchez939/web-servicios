@@ -108,6 +108,51 @@ public sealed class BlogPost : Entity
         Touch();
     }
 
+    public void Update(
+        string slug,
+        string title,
+        string excerpt,
+        string category,
+        DateOnly publishedAt,
+        int readTimeMinutes,
+        string authorSlug,
+        string imageUrl,
+        IEnumerable<PostBlock> body,
+        bool isFeatured,
+        bool isPublished)
+    {
+        var slugVo = Slug.Create(slug);
+        var authorVo = Slug.Create(authorSlug);
+        var trimmedTitle = ValidateRequiredText(title, MaxTitleLength, "El título es obligatorio.");
+        var trimmedExcerpt = ValidateRequiredText(excerpt, MaxExcerptLength, "El resumen es obligatorio.");
+        var trimmedCategory = ValidateRequiredText(category, MaxCategoryLength, "La categoría es obligatoria.");
+        var trimmedImage = ValidateRequiredText(imageUrl, MaxImageUrlLength, "La imagen de portada es obligatoria.");
+
+        if (readTimeMinutes < 1 || readTimeMinutes > 120)
+        {
+            throw new DomainException("El tiempo de lectura debe estar entre 1 y 120 minutos.");
+        }
+
+        var blocks = body?.ToList() ?? [];
+        if (blocks.Count == 0)
+        {
+            throw new DomainException("El artículo debe contener al menos un bloque de contenido.");
+        }
+
+        Slug = slugVo;
+        Title = trimmedTitle;
+        Excerpt = trimmedExcerpt;
+        Category = trimmedCategory;
+        PublishedAt = publishedAt;
+        ReadTimeMinutes = readTimeMinutes;
+        AuthorSlug = authorVo;
+        ImageUrl = trimmedImage;
+        Body = blocks;
+        IsFeatured = isFeatured;
+        IsPublished = isPublished;
+        Touch();
+    }
+
     private static string ValidateRequiredText(string value, int maxLength, string requiredMessage)
     {
         var trimmed = value?.Trim() ?? string.Empty;

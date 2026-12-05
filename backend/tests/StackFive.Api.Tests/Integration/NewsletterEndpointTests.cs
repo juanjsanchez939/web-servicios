@@ -139,6 +139,13 @@ public sealed class NewsletterEndpointTests
             Items.Add(subscriber);
             return Task.CompletedTask;
         }
+
+        public Task<(IReadOnlyList<NewsletterSubscriber> Items, int TotalCount)> GetPagedAsync(
+            bool? activeOnly,
+            int page,
+            int pageSize,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult<(IReadOnlyList<NewsletterSubscriber>, int)>((Items, Items.Count));
     }
 
     private sealed class NoOpUnitOfWork : IUnitOfWork

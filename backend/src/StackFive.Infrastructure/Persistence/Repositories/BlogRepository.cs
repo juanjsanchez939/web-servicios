@@ -87,4 +87,44 @@ public sealed class BlogRepository(AppDbContext dbContext) : IBlogRepository
 
         return [.. sameCategory, .. others];
     }
+
+    public async Task<(IReadOnlyList<BlogPost> Items, int TotalCount)> GetAllPagedAsync(
+        int page,
+        int pageSize,
+        CancellationToken cancellationToken = default)
+    {
+        var query = dbContext.BlogPosts.AsNoTracking();
+        var total = await query.CountAsync(cancellationToken);
+        var items = await query
+            .OrderByDescending(p => p.PublishedAt)
+            .ThenByDescending(p => p.CreatedAtUtc)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync(cancellationToken);
+
+        return (items, total);
+    }
+
+    public Task<BlogPost?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
+        dbContext.BlogPosts.FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
+
+    public Task<bool> ExistsBySlugAsync(
+        Slug slug,
+        Guid? excludeId = null,
+        CancellationToken cancellationToken = default) =>
+        dbContext.BlogPosts
+            .AsNoTracking()
+            .AnyAsync(
+                p => p.Slug == slug && (!excludeId.HasValue || p.Id != excludeId.Value),
+                cancellationToken);
+
+    public async Task AddAsync(BlogPost post, CancellationToken cancellationToken = default)
+    {
+        await dbContext.BlogPosts.AddAsync(post, cancellationToken);
+    }
+
+    public void Remove(BlogPost post)
+    {
+        dbContext.BlogPosts.Remove(post);
+    }
 }

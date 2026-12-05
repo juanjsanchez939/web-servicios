@@ -68,6 +68,26 @@ public sealed class BlogQueriesTests
             IReadOnlyList<BlogPost> related = sameCategory.Concat(others).Take(limit).ToArray();
             return Task.FromResult(related);
         }
+
+        public Task<(IReadOnlyList<BlogPost> Items, int TotalCount)> GetAllPagedAsync(
+            int page,
+            int pageSize,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult<(IReadOnlyList<BlogPost>, int)>((_posts.Skip((page - 1) * pageSize).Take(pageSize).ToArray(), _posts.Count));
+
+        public Task<BlogPost?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
+            Task.FromResult(_posts.FirstOrDefault(p => p.Id == id));
+
+        public Task<bool> ExistsBySlugAsync(Slug slug, Guid? excludeId = null, CancellationToken cancellationToken = default) =>
+            Task.FromResult(_posts.Any(p => p.Slug == slug && (!excludeId.HasValue || p.Id != excludeId.Value)));
+
+        public Task AddAsync(BlogPost post, CancellationToken cancellationToken = default)
+        {
+            _posts.Add(post);
+            return Task.CompletedTask;
+        }
+
+        public void Remove(BlogPost post) => _posts.Remove(post);
     }
 
     private static BlogPost MakePost(
