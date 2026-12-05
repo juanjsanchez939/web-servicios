@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Capa 1: Dominio puro. Sin referencias a otras capas ni frameworks externos. -->
+</Project>
