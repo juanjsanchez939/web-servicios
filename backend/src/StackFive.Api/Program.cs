@@ -113,6 +113,7 @@ app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {
+    await app.Services.SeedDevelopmentDataAsync();
     app.MapOpenApi();
     app.UseSwaggerUI(options =>
     {
