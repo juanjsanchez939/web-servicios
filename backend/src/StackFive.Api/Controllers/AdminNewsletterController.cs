@@ -2,7 +2,8 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StackFive.Application.Common.Models;
-using StackFive.Application.Features.Admin.Newsletter;
+using StackFive.Application.Features.Newsletter.Dtos;
+using StackFive.Application.Features.Newsletter.Queries.GetAdminSubscribers;
 
 namespace StackFive.Api.Controllers;
 

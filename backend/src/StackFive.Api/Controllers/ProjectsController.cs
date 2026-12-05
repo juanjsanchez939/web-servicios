@@ -2,7 +2,7 @@ using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using StackFive.Application.Features.Projects.Dtos;
-using StackFive.Application.Features.Projects.GetProjects;
+using StackFive.Application.Features.Projects.Queries.GetProjects;
 
 namespace StackFive.Api.Controllers;
 

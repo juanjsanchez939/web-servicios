@@ -7,7 +7,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using StackFive.Application.Common.Interfaces;
-using StackFive.Application.Features.Contact.SubmitContact;
+using StackFive.Application.Features.Contact.Commands.SubmitContact;
 using StackFive.Domain.Entities;
 using Xunit;
 

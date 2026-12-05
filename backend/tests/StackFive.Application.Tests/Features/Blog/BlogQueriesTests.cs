@@ -1,8 +1,8 @@
 using StackFive.Application.Common.Exceptions;
 using StackFive.Application.Common.Interfaces;
 using StackFive.Application.Features.Blog.Dtos;
-using StackFive.Application.Features.Blog.GetPostBySlug;
-using StackFive.Application.Features.Blog.GetPosts;
+using StackFive.Application.Features.Blog.Queries.GetPostBySlug;
+using StackFive.Application.Features.Blog.Queries.GetPosts;
 using StackFive.Domain.Entities;
 using StackFive.Domain.ValueObjects;
 using Xunit;

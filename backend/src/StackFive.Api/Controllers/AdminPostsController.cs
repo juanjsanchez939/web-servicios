@@ -2,8 +2,11 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StackFive.Application.Common.Models;
-using StackFive.Application.Features.Admin.Posts;
+using StackFive.Application.Features.Blog.Commands.CreatePost;
+using StackFive.Application.Features.Blog.Commands.DeletePost;
+using StackFive.Application.Features.Blog.Commands.UpdatePost;
 using StackFive.Application.Features.Blog.Dtos;
+using StackFive.Application.Features.Blog.Queries.GetAdminPosts;
 
 namespace StackFive.Api.Controllers;
 

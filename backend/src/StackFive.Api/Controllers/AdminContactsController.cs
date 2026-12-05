@@ -2,7 +2,9 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StackFive.Application.Common.Models;
-using StackFive.Application.Features.Admin.Contacts;
+using StackFive.Application.Features.Contact.Commands.UpdateContactStatus;
+using StackFive.Application.Features.Contact.Dtos;
+using StackFive.Application.Features.Contact.Queries.GetAdminContacts;
 
 namespace StackFive.Api.Controllers;
 

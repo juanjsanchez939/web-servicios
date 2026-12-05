@@ -2,7 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using StackFive.Application.Common.Interfaces;
 using StackFive.Application.Features.Blog.Dtos;
-using StackFive.Application.Features.Blog.GetPosts;
+using StackFive.Application.Features.Blog.Queries.GetPosts;
 using StackFive.Domain.Entities;
 using StackFive.Domain.ValueObjects;
 using Microsoft.AspNetCore.Hosting;
