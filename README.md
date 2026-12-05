@@ -56,7 +56,7 @@ npm run lint         # oxlint
 | Build | Vite 8 |
 | Ruteo | react-router-dom 7 |
 | Estilos | CSS Modules + variables CSS (sin Tailwind, sin librerías de UI) |
-| Lenguaje | JavaScript + JSDoc (no TypeScript, ver `implementation_plan.md` §3) |
+| Lenguaje | JavaScript + JSDoc (no TypeScript) |
 | Tipografía | Space Grotesk (títulos y cuerpo) y JetBrains Mono (datos/código), self-hosted con `@fontsource` |
 | Iconos | SVG propios + [Simple Icons](https://simpleicons.org) (CC0) para marcas |
 | Tests | Vitest + Testing Library + jsdom |
@@ -252,7 +252,7 @@ Pendiente:
 ## 10. Ramas y despliegue
 
 - `front-end`: desarrollo activo (pusheado).
-- `main`: integración; tiene el merge del primer bloque de frontend.
+- `main`: producción, deploy en Vercel.
 - `back-end` y `mobile`: reservadas.
 
 Para publicar el frontend en Vercel:
@@ -265,12 +265,3 @@ Para publicar el frontend en Vercel:
 `frontend/vercel.json` ya incluye el rewrite de SPA para que las rutas internas
 funcionen al refrescar o entrar directo. Para otros hostings estáticos hace falta
 el mismo fallback (todas las rutas a `index.html`).
-
-Documentación de referencia:
-
-- `implementation_plan.md` — arquitectura, rutas y estructura del monorepo.
-- `docs/handoff-stack-five.md` — handoff visual, estados, equipo e ilustraciones.
-- `docs/superpowers/specs/2026-11-29-stack-five-mockups-design.md` — spec de diseño.
-- `docs/superpowers/specs/2026-12-02-stack-five-redesign-tecnologico-design.md` — spec del rediseño 2026.
-- `docs/superpowers/plans/2026-12-02-stack-five-redesign-tecnologico.md` — plan ejecutado del rediseño.
-- `docs/superpowers/plans/2026-12-02-stack-five-frontend.md` — plan del primer bloque de frontend.
