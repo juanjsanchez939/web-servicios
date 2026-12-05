@@ -30,7 +30,11 @@ public static partial class DependencyInjection
         services.AddScoped<IContactRepository, ContactRepository>();
         services.AddScoped<INewsletterRepository, NewsletterRepository>();
         services.AddScoped<IBlogRepository, BlogRepository>();
+        services.AddScoped<IServiceCatalogRepository, ServiceCatalogRepository>();
+        services.AddScoped<ITeamRepository, TeamRepository>();
+        services.AddScoped<IProjectRepository, ProjectRepository>();
         services.AddScoped<BlogSeeder>();
+        services.AddScoped<CatalogSeeder>();
 
         var emailSection = configuration.GetSection(EmailOptions.SectionName);
         var emailOptions = new EmailOptions
@@ -65,6 +69,9 @@ public static partial class DependencyInjection
         {
             var blogSeeder = scope.ServiceProvider.GetRequiredService<BlogSeeder>();
             await blogSeeder.SeedAsync(cancellationToken);
+
+            var catalogSeeder = scope.ServiceProvider.GetRequiredService<CatalogSeeder>();
+            await catalogSeeder.SeedAsync(cancellationToken);
         }
         catch (Exception ex)
         {
