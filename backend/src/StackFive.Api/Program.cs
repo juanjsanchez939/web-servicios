@@ -89,6 +89,22 @@ builder.Services.AddRateLimiter(options =>
                 QueueLimit = 0,
             });
     });
+
+    options.AddPolicy("newsletter", httpContext =>
+    {
+        var config = httpContext.RequestServices.GetRequiredService<IConfiguration>();
+        var limit = config.GetValue("RateLimiting:NewsletterPermitLimit", 10);
+        var window = config.GetValue("RateLimiting:NewsletterWindowSeconds", 60);
+
+        return RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            factory: _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = limit,
+                Window = TimeSpan.FromSeconds(window),
+                QueueLimit = 0,
+            });
+    });
 });
 
 var app = builder.Build();

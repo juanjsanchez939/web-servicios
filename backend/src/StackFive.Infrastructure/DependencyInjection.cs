@@ -26,6 +26,7 @@ public static class DependencyInjection
 
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<AppDbContext>());
         services.AddScoped<IContactRepository, ContactRepository>();
+        services.AddScoped<INewsletterRepository, NewsletterRepository>();
 
         var emailSection = configuration.GetSection(EmailOptions.SectionName);
         var emailOptions = new EmailOptions
