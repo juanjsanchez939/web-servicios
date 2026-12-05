@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.development
+!.env.test
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.vs/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+
+# Local private docs
+.docs/
+
+# Playwright MCP captures
+.playwright-mcp/
+
+# Superpowers scratch
+.superpowers/
+
+# .NET
+bin/
+obj/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
