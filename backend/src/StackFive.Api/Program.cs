@@ -36,9 +36,6 @@ builder.Services.AddCors(options =>
     });
 });
 
-var permitLimit = builder.Configuration.GetValue("RateLimiting:PublicPermitLimit", 30);
-var windowSeconds = builder.Configuration.GetValue("RateLimiting:PublicWindowSeconds", 60);
-
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
@@ -54,19 +51,44 @@ builder.Services.AddRateLimiter(options =>
         };
 
         context.HttpContext.Response.StatusCode = StatusCodes.Status429TooManyRequests;
-        context.HttpContext.Response.ContentType = "application/problem+json; charset=utf-8";
-        await context.HttpContext.Response.WriteAsJsonAsync(problem, cancellationToken);
+        await context.HttpContext.Response.WriteAsJsonAsync(
+            problem,
+            options: null,
+            contentType: "application/problem+json; charset=utf-8",
+            cancellationToken: cancellationToken);
     };
 
     options.AddPolicy("public", httpContext =>
-        RateLimitPartition.GetFixedWindowLimiter(
+    {
+        var config = httpContext.RequestServices.GetRequiredService<IConfiguration>();
+        var limit = config.GetValue("RateLimiting:PublicPermitLimit", 30);
+        var window = config.GetValue("RateLimiting:PublicWindowSeconds", 60);
+
+        return RateLimitPartition.GetFixedWindowLimiter(
             partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
             factory: _ => new FixedWindowRateLimiterOptions
             {
-                PermitLimit = permitLimit,
-                Window = TimeSpan.FromSeconds(windowSeconds),
+                PermitLimit = limit,
+                Window = TimeSpan.FromSeconds(window),
                 QueueLimit = 0,
-            }));
+            });
+    });
+
+    options.AddPolicy("contact", httpContext =>
+    {
+        var config = httpContext.RequestServices.GetRequiredService<IConfiguration>();
+        var limit = config.GetValue("RateLimiting:ContactPermitLimit", 5);
+        var window = config.GetValue("RateLimiting:ContactWindowSeconds", 60);
+
+        return RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            factory: _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = limit,
+                Window = TimeSpan.FromSeconds(window),
+                QueueLimit = 0,
+            });
+    });
 });
 
 var app = builder.Build();
