@@ -1,7 +1,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
-using StackFive.Application.Features.Contact.SubmitContact;
+using StackFive.Application.Features.Contact.Commands.SubmitContact;
 
 namespace StackFive.Api.Controllers;
 

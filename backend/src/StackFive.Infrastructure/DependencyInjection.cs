@@ -8,6 +8,7 @@ using StackFive.Infrastructure.Email;
 using StackFive.Infrastructure.Persistence;
 using StackFive.Infrastructure.Persistence.Repositories;
 using StackFive.Infrastructure.Persistence.Seed;
+using StackFive.Infrastructure.Security;
 
 namespace StackFive.Infrastructure;
 
@@ -30,7 +31,13 @@ public static partial class DependencyInjection
         services.AddScoped<IContactRepository, ContactRepository>();
         services.AddScoped<INewsletterRepository, NewsletterRepository>();
         services.AddScoped<IBlogRepository, BlogRepository>();
+        services.AddScoped<IServiceCatalogRepository, ServiceCatalogRepository>();
+        services.AddScoped<ITeamRepository, TeamRepository>();
+        services.AddScoped<IProjectRepository, ProjectRepository>();
+        services.AddScoped<IAdminUserRepository, AdminUserRepository>();
         services.AddScoped<BlogSeeder>();
+        services.AddScoped<CatalogSeeder>();
+        services.AddScoped<AdminUserSeeder>();
 
         var emailSection = configuration.GetSection(EmailOptions.SectionName);
         var emailOptions = new EmailOptions
@@ -48,6 +55,18 @@ public static partial class DependencyInjection
         services.AddSingleton(Options.Create(emailOptions));
         services.AddScoped<IEmailService, SmtpEmailService>();
 
+        var jwtSection = configuration.GetSection(JwtOptions.SectionName);
+        var jwtOptions = new JwtOptions
+        {
+            Issuer = jwtSection["Issuer"] ?? "StackFive.Api",
+            Audience = jwtSection["Audience"] ?? "StackFive.Admin",
+            SecretKey = jwtSection["SecretKey"] ?? string.Empty,
+            ExpirationMinutes = int.TryParse(jwtSection["ExpirationMinutes"], out var mins) ? mins : 60,
+        };
+        services.AddSingleton(Options.Create(jwtOptions));
+        services.AddSingleton<IPasswordHasher, Pbkdf2PasswordHasher>();
+        services.AddSingleton<IJwtTokenGenerator, JwtTokenGenerator>();
+
         services.AddHealthChecks()
             .AddDbContextCheck<AppDbContext>("postgresql");
 
@@ -63,8 +82,9 @@ public static partial class DependencyInjection
 
         try
         {
-            var blogSeeder = scope.ServiceProvider.GetRequiredService<BlogSeeder>();
-            await blogSeeder.SeedAsync(cancellationToken);
+            await scope.ServiceProvider.GetRequiredService<BlogSeeder>().SeedAsync(cancellationToken);
+            await scope.ServiceProvider.GetRequiredService<CatalogSeeder>().SeedAsync(cancellationToken);
+            await scope.ServiceProvider.GetRequiredService<AdminUserSeeder>().SeedAsync(cancellationToken);
         }
         catch (Exception ex)
         {

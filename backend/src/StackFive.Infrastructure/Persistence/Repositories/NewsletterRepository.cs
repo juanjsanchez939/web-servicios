@@ -25,4 +25,27 @@ public sealed class NewsletterRepository(AppDbContext dbContext) : INewsletterRe
     {
         await dbContext.NewsletterSubscribers.AddAsync(subscriber, cancellationToken);
     }
+
+    public async Task<(IReadOnlyList<NewsletterSubscriber> Items, int TotalCount)> GetPagedAsync(
+        bool? activeOnly,
+        int page,
+        int pageSize,
+        CancellationToken cancellationToken = default)
+    {
+        var query = dbContext.NewsletterSubscribers.AsNoTracking();
+
+        if (activeOnly.HasValue)
+        {
+            query = query.Where(x => x.IsActive == activeOnly.Value);
+        }
+
+        var total = await query.CountAsync(cancellationToken);
+        var items = await query
+            .OrderByDescending(x => x.SubscribedAtUtc)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync(cancellationToken);
+
+        return (items, total);
+    }
 }
