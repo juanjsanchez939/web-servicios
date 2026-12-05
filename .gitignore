@@ -19,8 +19,14 @@ npm-debug.log*
 # Editors / OS
 .vscode/*
 !.vscode/extensions.json
+.vs/
+*.user
+*.suo
 .DS_Store
 Thumbs.db
+
+# Local private docs
+.docs/
 
 # Playwright MCP captures
 .playwright-mcp/
@@ -31,3 +37,7 @@ Thumbs.db
 # .NET
 bin/
 obj/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
