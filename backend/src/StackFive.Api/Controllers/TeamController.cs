@@ -2,8 +2,8 @@ using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using StackFive.Application.Features.Team.Dtos;
-using StackFive.Application.Features.Team.GetTeam;
-using StackFive.Application.Features.Team.GetTeamMemberBySlug;
+using StackFive.Application.Features.Team.Queries.GetTeam;
+using StackFive.Application.Features.Team.Queries.GetTeamMemberBySlug;
 
 namespace StackFive.Api.Controllers;
 

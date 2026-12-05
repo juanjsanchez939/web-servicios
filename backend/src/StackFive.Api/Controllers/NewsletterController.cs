@@ -1,8 +1,8 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
-using StackFive.Application.Features.Newsletter.SubscribeNewsletter;
-using StackFive.Application.Features.Newsletter.UnsubscribeNewsletter;
+using StackFive.Application.Features.Newsletter.Commands.SubscribeNewsletter;
+using StackFive.Application.Features.Newsletter.Commands.UnsubscribeNewsletter;
 
 namespace StackFive.Api.Controllers;
 

@@ -2,9 +2,9 @@ using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using StackFive.Application.Features.Services.Dtos;
-using StackFive.Application.Features.Services.GetServiceBySlug;
-using StackFive.Application.Features.Services.GetServiceFaqs;
-using StackFive.Application.Features.Services.GetServices;
+using StackFive.Application.Features.Services.Queries.GetServiceBySlug;
+using StackFive.Application.Features.Services.Queries.GetServiceFaqs;
+using StackFive.Application.Features.Services.Queries.GetServices;
 
 namespace StackFive.Api.Controllers;
 

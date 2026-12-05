@@ -1,11 +1,11 @@
 using StackFive.Application.Common.Exceptions;
 using StackFive.Application.Common.Interfaces;
-using StackFive.Application.Features.Projects.GetProjects;
-using StackFive.Application.Features.Services.GetServiceBySlug;
-using StackFive.Application.Features.Services.GetServiceFaqs;
-using StackFive.Application.Features.Services.GetServices;
-using StackFive.Application.Features.Team.GetTeam;
-using StackFive.Application.Features.Team.GetTeamMemberBySlug;
+using StackFive.Application.Features.Projects.Queries.GetProjects;
+using StackFive.Application.Features.Services.Queries.GetServiceBySlug;
+using StackFive.Application.Features.Services.Queries.GetServiceFaqs;
+using StackFive.Application.Features.Services.Queries.GetServices;
+using StackFive.Application.Features.Team.Queries.GetTeam;
+using StackFive.Application.Features.Team.Queries.GetTeamMemberBySlug;
 using StackFive.Domain.Entities;
 using StackFive.Domain.ValueObjects;
 using Xunit;

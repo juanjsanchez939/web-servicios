@@ -28,6 +28,11 @@ public sealed partial class ExceptionHandlingMiddleware(
             LogDomainRejected(logger, context.Request.Path, ex.Message);
             await WriteProblemAsync(context, StatusCodes.Status400BadRequest, ex.Message);
         }
+        catch (UnauthorizedException ex)
+        {
+            LogUnauthorized(logger, context.Request.Path, ex.Message);
+            await WriteProblemAsync(context, StatusCodes.Status401Unauthorized, ex.Message);
+        }
         catch (NotFoundException ex)
         {
             LogNotFound(logger, context.Request.Path, ex.Message);
@@ -99,6 +104,9 @@ public sealed partial class ExceptionHandlingMiddleware(
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Regla de dominio rechazada en {Path}: {Message}")]
     private static partial void LogDomainRejected(ILogger logger, PathString path, string message);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Acceso no autorizado en {Path}: {Message}")]
+    private static partial void LogUnauthorized(ILogger logger, PathString path, string message);
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Recurso no encontrado en {Path}: {Message}")]
     private static partial void LogNotFound(ILogger logger, PathString path, string message);
