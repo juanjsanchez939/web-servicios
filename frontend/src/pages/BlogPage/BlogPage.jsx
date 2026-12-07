@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PostCard } from '@/components/cards'
 import { BLOG_CATEGORIES, FEATURED_POST, POSTS } from '@/data/posts'
+import { ApiError } from '@/services/apiClient'
 import { subscribeNewsletter } from '@/services/newsletterService'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
+import { EMAIL_PATTERN } from '@/utils/validators'
 import styles from './BlogPage.module.css'
 
 function FeaturedPost({ post }) {
@@ -31,26 +33,43 @@ function FeaturedPost({ post }) {
 function Newsletter() {
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState('idle')
-  const [error, setError] = useState('')
+  const [error, setError] = useState(null)
+  const isSubmitting = status === 'loading'
+
+  function onEmailChange(event) {
+    setEmail(event.target.value)
+    setStatus('idle')
+    setError(null)
+  }
 
   async function onSubmit(event) {
     event.preventDefault()
-    setError('')
+    if (isSubmitting) return
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      setError('Introduce un email válido.')
+    const address = email.trim()
+
+    if (!EMAIL_PATTERN.test(address)) {
+      setStatus('error')
+      setError({ message: 'Introduce un email válido.', isFieldError: true })
       return
     }
 
+    setError(null)
     setStatus('loading')
 
     try {
-      await subscribeNewsletter(email)
+      await subscribeNewsletter(address)
       setStatus('success')
       setEmail('')
     } catch (requestError) {
+      const emailErrors = requestError instanceof ApiError && requestError.status === 400
+        ? requestError.fieldErrors?.email
+        : undefined
+      const fieldMessage = Array.isArray(emailErrors)
+        ? emailErrors.find((message) => typeof message === 'string' && message.trim())
+        : undefined
       setStatus('error')
-      setError(requestError.message)
+      setError({ message: fieldMessage ?? requestError.message, isFieldError: Boolean(fieldMessage) })
     }
   }
 
@@ -64,7 +83,7 @@ function Newsletter() {
           </p>
         </div>
 
-        <form className={styles.newsletterForm} onSubmit={onSubmit} noValidate>
+        <form className={styles.newsletterForm} method="post" onSubmit={onSubmit} noValidate>
           <label className="sr-only" htmlFor="newsletter-email">
             Email
           </label>
@@ -72,26 +91,25 @@ function Newsletter() {
             id="newsletter-email"
             type="email"
             name="email"
+            autoComplete="email"
             placeholder="tu@email.com"
             value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            aria-invalid={error ? 'true' : undefined}
-            aria-describedby={error ? 'newsletter-error' : undefined}
+            onChange={onEmailChange}
+            required
+            disabled={isSubmitting}
+            aria-invalid={error?.isFieldError ? 'true' : undefined}
+            aria-describedby={error?.isFieldError ? 'newsletter-error' : undefined}
             className={styles.newsletterInput}
           />
-          <button type="submit" className={styles.newsletterButton} disabled={status === 'loading'}>
-            {status === 'loading' ? 'Enviando…' : 'Suscribirme'}
+          <button type="submit" className={styles.newsletterButton} disabled={isSubmitting}>
+            {isSubmitting ? 'Enviando…' : 'Suscribirme'}
           </button>
-          {error && (
-            <p id="newsletter-error" className={styles.newsletterError} role="alert">
-              {error}
-            </p>
-          )}
-          {status === 'success' && (
-            <p className={styles.newsletterSuccess} role="status">
-              Listo. Vas a recibir la próxima nota.
-            </p>
-          )}
+          <p id="newsletter-error" className={error ? styles.newsletterError : 'sr-only'} role="alert">
+            {error?.message}
+          </p>
+          <p className={status === 'success' ? styles.newsletterSuccess : 'sr-only'} role="status">
+            {status === 'success' && 'Listo. Tu suscripción está registrada.'}
+          </p>
         </form>
       </div>
     </section>
