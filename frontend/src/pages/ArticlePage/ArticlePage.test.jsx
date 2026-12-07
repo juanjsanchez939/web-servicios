@@ -1,10 +1,20 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import AppRoutes from '@/routes/AppRoutes'
+import { POSTS } from '@/data/posts'
+
+vi.mock(import('@/services/apiClient'), async (importOriginal) => ({
+  ...(await importOriginal()),
+  USE_MOCKS: false,
+}))
+
+afterEach(() => vi.unstubAllGlobals())
 
 describe('ArticlePage', () => {
-  it('muestra el artículo con autor y cuerpo', async () => {
+  it('muestra autor, cuerpo y relacionados de la API', async () => {
+    const fetchPost = vi.fn().mockResolvedValue(Response.json({ ...POSTS[0], related: [POSTS[1]] }))
+    vi.stubGlobal('fetch', fetchPost)
     render(
       <MemoryRouter initialEntries={['/blog/react-que-va-a-crecer']}>
         <AppRoutes />
@@ -21,9 +31,12 @@ describe('ArticlePage', () => {
     expect(
       screen.getByRole('heading', { level: 2, name: 'Separar datos, vista y navegación' }),
     ).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: POSTS[1].title })).toHaveAttribute('href', `/blog/${POSTS[1].slug}`)
+    expect(fetchPost).toHaveBeenCalledWith('/api/posts/react-que-va-a-crecer', expect.any(Object))
   })
 
   it('muestra un estado de no encontrado para un slug inválido', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ title: 'Artículo no encontrado.' }, { status: 404 })))
     render(
       <MemoryRouter initialEntries={['/blog/no-existe']}>
         <AppRoutes />
@@ -34,5 +47,18 @@ describe('ArticlePage', () => {
       await screen.findByRole('heading', { name: 'Artículo no encontrado' }),
     ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Ver blog' })).toHaveAttribute('href', '/blog')
+  })
+
+  it('muestra un error de carga cuando la API falla', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({}, { status: 503 })))
+    render(
+      <MemoryRouter initialEntries={['/blog/react-que-va-a-crecer']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    )
+
+    expect(await screen.findByText('No pudimos cargar el artículo. Intenta de nuevo más tarde.'))
+      .toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Artículo del blog')
   })
 })
