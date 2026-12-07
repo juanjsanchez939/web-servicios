@@ -1,5 +1,14 @@
 const API_URL = import.meta.env.VITE_API_URL ?? '/api'
 
+export class ApiError extends Error {
+  constructor(message, status, fieldErrors) {
+    super(message)
+    this.name = 'ApiError'
+    this.status = status
+    this.fieldErrors = fieldErrors
+  }
+}
+
 /**
  * Los mocks sólo se activan con `VITE_USE_MOCKS=true` explícito y en desarrollo.
  * Un build de producción nunca simula envíos.
@@ -37,16 +46,17 @@ export async function apiFetch(path, options = {}) {
   }
 
   if (!response.ok) {
-    let message = 'No pudimos completar la solicitud. Intentá de nuevo.'
+    let problem
 
     try {
-      const data = await response.json()
-      message = data.message ?? data.title ?? message
+      problem = await response.json()
     } catch {
       // El cuerpo del error no era JSON: se conserva el mensaje genérico.
     }
 
-    throw new Error(message)
+    const message = problem?.message ?? problem?.title ??
+      'No pudimos completar la solicitud. Intentá de nuevo.'
+    throw new ApiError(message, response.status, problem?.errors)
   }
 
   if (response.status === 204) return null

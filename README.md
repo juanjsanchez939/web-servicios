@@ -28,7 +28,7 @@ npm run dev          # http://localhost:5173
 Comprobación rápida:
 
 ```bash
-npm run test:run     # suite completa (61 tests)
+npm run test:run     # suite del frontend
 npm run build        # build de producción en frontend/dist
 npm run lint         # oxlint
 ```
@@ -40,11 +40,78 @@ npm run lint         # oxlint
 | `frontend/.env.development` | Sí | `VITE_USE_MOCKS=true` para desarrollo |
 | `frontend/.env.test` | Sí | mocks activos en tests |
 | `frontend/.env.example` | Sí | referencia de variables |
-| `frontend/.env` | No (gitignored) | overrides locales |
+| `frontend/.env.development.local` | No (gitignored) | ajustes locales para `npm run dev` |
 
 - `VITE_API_URL=/api` usa el proxy de Vite hacia `http://localhost:5000`.
 - Los **mocks solo se activan** con `VITE_USE_MOCKS=true` **y** en desarrollo.
   Un build de producción nunca simula envíos: sin backend, el formulario muestra un error legible.
+
+### Conectar contacto y newsletter en local
+
+Para usar los endpoints reales desde el frontend, instala el SDK de .NET indicado en
+`backend/global.json`, Docker con Compose y `dotnet-ef` 10.x. Desde la raíz del repositorio,
+levanta PostgreSQL y Mailpit, aplica las migraciones e inicia la API.
+
+```bash
+cd backend
+docker compose up --wait
+dotnet ef database update --project src/StackFive.Infrastructure --startup-project src/StackFive.Api
+dotnet run --project src/StackFive.Api
+```
+
+En `frontend/.env.development.local`, establece estos valores. Git ignora este archivo.
+
+```dotenv
+VITE_API_URL=/api
+VITE_USE_MOCKS=false
+```
+
+Desde otra terminal, en la raíz del repositorio, inicia Vite. Si ya está en ejecución,
+reinícialo para que lea el archivo.
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Con ambos servidores en ejecución, comprueba el health check primero en la API y luego
+a través del proxy de Vite. Las dos solicitudes deben devolver HTTP `200` con
+`status` y `checks.postgresql` en `Healthy`.
+
+```bash
+curl -i http://localhost:5000/api/health
+curl -i http://localhost:5173/api/health
+```
+
+En Windows PowerShell, usa `curl.exe` para estas dos comprobaciones.
+
+La interfaz de Mailpit está en `http://localhost:8025` para revisar notificaciones de
+contacto. Mantén las contraseñas, las claves de firma y las credenciales SMTP en la
+configuración privada del backend. Las variables `VITE_*` son visibles en el navegador.
+
+#### Verificar los formularios
+
+Con Vite, la API, PostgreSQL y Mailpit en ejecución en local, abre una terminal en `frontend` y ejecuta:
+
+```bash
+npm run test:forms:integration
+```
+
+La prueba usa el proxy de Vite en el puerto `5173` y Mailpit en el `8025`. Envía solicitudes
+HTTP reales, verifica los errores `400` de ambos formularios y comprueba la notificación de
+contacto y la reutilización del identificador de la suscripción. Cada ejecución registra una
+consulta y una suscripción de prueba con correos `@example.test` en la base local.
+
+Para probarlo desde el navegador, abre la pestaña **Red** de las herramientas de desarrollo y
+usa dos direcciones ficticias `@example.test` que no hayas usado antes en esa base.
+
+1. En `http://localhost:5173/contacto`, completa el formulario con datos de prueba y un mensaje
+   de al menos 20 caracteres. Acepta el consentimiento y envía. Comprueba el `201` de
+   `POST /api/contact`, el aviso de éxito y la notificación en Mailpit.
+2. En `http://localhost:5173/blog`, suscribe la otra dirección ficticia y comprueba el `201`
+   de `POST /api/newsletter`. Repite con el mismo correo y comprueba el `200`, el mismo
+   identificador en ambas respuestas y la confirmación en la pantalla.
 
 ---
 
