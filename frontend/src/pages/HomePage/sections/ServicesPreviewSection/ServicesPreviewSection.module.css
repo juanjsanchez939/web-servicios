@@ -86,6 +86,10 @@
   border-color: var(--cyan);
 }
 
+.status {
+  color: var(--text-dark-2);
+}
+
 .grid {
   position: relative;
   z-index: 1;

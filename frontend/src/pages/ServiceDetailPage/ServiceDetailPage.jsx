@@ -1,19 +1,26 @@
+import { useCallback } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Button, Breadcrumbs, SectionHeading, TechPill } from '@/components/ui'
 import CTABand from '@/components/sections/CTABand/CTABand'
 import ProcessSection from '@/components/sections/ProcessSection/ProcessSection'
 import { CheckIcon } from '@/assets/icons'
-import { getServiceBySlug, PROCESS_STEPS } from '@/data/services'
+import { PROCESS_STEPS } from '@/data/services'
 import { iconForName } from '@/data/stack'
+import { useApiRequest } from '@/hooks/useApiRequest'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
+import { ApiError } from '@/services/apiClient'
+import { readService } from '@/services/servicesService'
 import styles from './ServiceDetailPage.module.css'
 
 export default function ServiceDetailPage() {
   const { slug } = useParams()
-  const service = getServiceBySlug(slug)
+  const loadService = useCallback((signal) => readService(slug, signal), [slug])
+  const { data: service, error, loading } = useApiRequest(loadService)
+  const notFound = error instanceof ApiError && error.status === 404
+  const title = service?.title ?? (notFound ? 'Servicio no encontrado' : 'Detalle del servicio')
 
   useDocumentTitle(
-    service ? service.title : 'Servicio no encontrado',
+    title,
     service?.summary,
   )
 
@@ -21,9 +28,11 @@ export default function ServiceDetailPage() {
     return (
       <section className={`section ${styles.notFound}`}>
         <div className="container">
-          <h1 className="type-h1">Servicio no encontrado</h1>
-          <p className={styles.notFoundText}>
-            El servicio que buscas no existe o cambió de nombre. Puedes ver el listado completo.
+          <h1 className="type-h1">{title}</h1>
+          {loading && <p className={styles.notFoundText}>Cargando servicio…</p>}
+          <p role="status" className={error ? styles.notFoundText : 'sr-only'}>
+            {notFound && 'El servicio que buscas no existe o cambió de nombre. Puedes ver el listado completo.'}
+            {error && !notFound && 'No pudimos cargar el servicio. Intenta de nuevo más tarde.'}
           </p>
           <Button href="/servicios">Ver servicios</Button>
         </div>

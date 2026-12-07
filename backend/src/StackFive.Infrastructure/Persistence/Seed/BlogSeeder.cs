@@ -114,7 +114,7 @@ public sealed partial class BlogSeeder(
             category: "IA",
             publishedAt: new DateOnly(2026, 9, 21),
             readTimeMinutes: 6,
-            authorSlug: "rodrigo-alamino",
+            authorSlug: "rodrigo-canadas",
             imageUrl: "/images/ai.png",
             body:
             [
@@ -157,7 +157,7 @@ public sealed partial class BlogSeeder(
             category: "Producto",
             publishedAt: new DateOnly(2026, 8, 14),
             readTimeMinutes: 6,
-            authorSlug: "angela-publiese",
+            authorSlug: "angela-pugliese",
             imageUrl: "/images/analysis.png",
             body:
             [

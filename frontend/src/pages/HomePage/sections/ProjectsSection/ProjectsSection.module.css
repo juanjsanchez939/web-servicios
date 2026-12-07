@@ -24,6 +24,10 @@
   color: var(--text-dark-3);
 }
 
+.status {
+  color: var(--text-dark-2);
+}
+
 .grid {
   display: flex;
   flex-wrap: wrap;

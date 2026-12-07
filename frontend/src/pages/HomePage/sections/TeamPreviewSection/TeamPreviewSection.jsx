@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom'
 import { Reveal, SectionHeading } from '@/components/ui'
 import TeamCard from '@/components/cards/TeamCard/TeamCard'
-import { TEAM } from '@/data/team'
+import { useApiRequest } from '@/hooks/useApiRequest'
+import { listTeam } from '@/services/teamService'
 import styles from './TeamPreviewSection.module.css'
 
 export default function TeamPreviewSection() {
+  const { data: members, error, loading } = useApiRequest(listTeam)
+
   return (
     <section className={`section blueprint-grid ${styles.section}`} id="equipo">
       <div className="container">
@@ -21,8 +24,13 @@ export default function TeamPreviewSection() {
           </div>
         </Reveal>
 
-        <div className={styles.grid}>
-          {TEAM.map((member, index) => (
+        {loading && <p>Cargando perfiles…</p>}
+        <p role="status" className={error || members?.length === 0 ? undefined : 'sr-only'}>
+          {error && 'No pudimos cargar los perfiles.'}
+          {members?.length === 0 && 'Todavía no hay perfiles disponibles.'}
+        </p>
+        <div className={styles.grid} aria-busy={loading}>
+          {members?.map((member, index) => (
             <Reveal key={member.slug} delay={index * 60} className={styles.cell}>
               <TeamCard member={member} />
             </Reveal>
