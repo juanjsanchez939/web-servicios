@@ -246,6 +246,4 @@ export function getRelatedPosts(slug, limit = 3) {
   return [...sameCategory, ...others].slice(0, limit)
 }
 
-export const FEATURED_POST = POSTS.find((post) => post.featured) ?? POSTS[0]
-
 export const BLOG_CATEGORIES = ['Todos', ...new Set(POSTS.map((post) => post.category))]
