@@ -4,7 +4,7 @@ import { Breadcrumbs, Button, SectionHeading } from '@/components/ui'
 import { PostCard } from '@/components/cards'
 import CTABand from '@/components/sections/CTABand/CTABand'
 import { getMemberBySlug } from '@/data/team'
-import { useBlogRequest } from '@/hooks/useBlogRequest'
+import { useApiRequest } from '@/hooks/useApiRequest'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { ApiError } from '@/services/apiClient'
 import { readPost } from '@/services/postsService'
@@ -40,7 +40,7 @@ function Block({ block }) {
 export default function ArticlePage() {
   const { slug } = useParams()
   const loadArticle = useCallback((signal) => readPost(slug, signal), [slug])
-  const { data: post, error, loading } = useBlogRequest(loadArticle)
+  const { data: post, error, loading } = useApiRequest(loadArticle)
   const missing = error instanceof ApiError && error.status === 404
   const author = post ? getMemberBySlug(post.author) : null
   const title = post?.title ?? (missing ? 'Artículo no encontrado' : 'Artículo del blog')

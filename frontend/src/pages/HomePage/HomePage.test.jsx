@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import HomePage from '@/pages/HomePage/HomePage'
 import { POSTS } from '@/data/posts'
+import { SERVICES } from '@/data/services'
 
 vi.mock(import('@/services/apiClient'), async (importOriginal) => ({
   ...(await importOriginal()),
@@ -12,17 +13,17 @@ vi.mock(import('@/services/apiClient'), async (importOriginal) => ({
 afterEach(() => vi.unstubAllGlobals())
 
 function renderHome() {
-  const fetchPosts = vi.fn().mockResolvedValue(Response.json({
-    items: POSTS.slice(0, 3),
-    categories: ['Todos'],
-  }))
-  vi.stubGlobal('fetch', fetchPosts)
+  const fetchApi = vi.fn(async (url) => url === '/api/services'
+    ? Response.json(SERVICES)
+    : Response.json({ items: POSTS.slice(0, 3), categories: ['Todos'] }),
+  )
+  vi.stubGlobal('fetch', fetchApi)
   render(
     <MemoryRouter>
       <HomePage />
     </MemoryRouter>,
   )
-  return fetchPosts
+  return fetchApi
 }
 
 describe('HomePage', () => {
@@ -35,12 +36,13 @@ describe('HomePage', () => {
     expect(screen.getAllByText(/Hablemos de tu proyecto/).length).toBeGreaterThan(0)
   })
 
-  it('lista los cinco servicios con enlace al detalle', () => {
-    renderHome()
+  it('carga los cinco servicios desde la API y enlaza al detalle', async () => {
+    const fetchApi = renderHome()
+    const preview = within(document.getElementById('servicios'))
 
     for (const slug of ['frontend', 'backend', 'devops', 'ia-fullstack', 'analisis']) {
       expect(
-        screen.getByRole('link', {
+        await preview.findByRole('link', {
           name: new RegExp(
             slug === 'frontend'
               ? 'Desarrollo Frontend'
@@ -55,6 +57,7 @@ describe('HomePage', () => {
         }),
       ).toHaveAttribute('href', `/servicios/${slug}`)
     }
+    expect(fetchApi).toHaveBeenCalledWith('/api/services', expect.any(Object))
   })
 
   it('muestra cinco proyectos próximamente sin cifras inventadas', () => {
