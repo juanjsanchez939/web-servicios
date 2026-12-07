@@ -113,6 +113,20 @@ usa dos direcciones ficticias `@example.test` que no hayas usado antes en esa ba
    de `POST /api/newsletter`. Repite con el mismo correo y comprueba el `200`, el mismo
    identificador en ambas respuestas y la confirmación en la pantalla.
 
+#### Verificar el blog dinámico
+
+Usa el mismo arranque local con `VITE_USE_MOCKS=false`. Al arrancar en `Development` después
+de aplicar las migraciones, la API carga los artículos iniciales que faltan. Desde `frontend`,
+ejecuta `npm run test:blog:integration` para verificar el listado, los filtros, la paginación,
+el destacado, el detalle y el `404` a través del proxy de Vite.
+
+En el navegador, comprueba los tres artículos más recientes en `/`, el destacado y los filtros
+en `/blog`, y el cuerpo con los artículos relacionados al abrir una nota. La paginación aparece
+cuando hay más de una página de resultados.
+
+Para producción, `VITE_API_URL` debe apuntar a la API publicada y PostgreSQL debe contener los
+artículos publicados. La carga inicial automática se ejecuta en `Development`.
+
 ---
 
 ## 2. Stack técnico
