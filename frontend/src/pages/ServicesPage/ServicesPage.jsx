@@ -1,14 +1,15 @@
 import { Accordion, Button, Reveal, SectionHeading } from '@/components/ui'
 import ServiceCard from '@/components/cards/ServiceCard/ServiceCard'
 import CTABand from '@/components/sections/CTABand/CTABand'
-import { METHOD_STEPS, SERVICE_FAQ } from '@/data/services'
+import { METHOD_STEPS } from '@/data/services'
 import { useApiRequest } from '@/hooks/useApiRequest'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
-import { listServices } from '@/services/servicesService'
+import { listServiceFaqs, listServices } from '@/services/servicesService'
 import styles from './ServicesPage.module.css'
 
 export default function ServicesPage() {
   const { data: services, error, loading } = useApiRequest(listServices)
+  const faqs = useApiRequest(listServiceFaqs)
 
   useDocumentTitle(
     'Servicios',
@@ -81,7 +82,12 @@ export default function ServicesPage() {
             <SectionHeading eyebrow="Preguntas frecuentes" title="Lo que suelen preguntarnos" />
           </Reveal>
           <Reveal delay={80} className={styles.faqList}>
-            <Accordion items={SERVICE_FAQ} />
+            {faqs.loading && <p>Cargando preguntas frecuentes…</p>}
+            <p role="status" className={faqs.error || faqs.data?.length === 0 ? undefined : 'sr-only'}>
+              {faqs.error && 'No pudimos cargar las preguntas frecuentes.'}
+              {faqs.data?.length === 0 && 'Todavía no hay preguntas frecuentes.'}
+            </p>
+            {faqs.data?.length > 0 && <Accordion items={faqs.data} />}
           </Reveal>
         </div>
       </section>
