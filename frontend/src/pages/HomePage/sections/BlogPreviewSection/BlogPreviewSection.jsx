@@ -1,11 +1,15 @@
 import { Link } from 'react-router-dom'
 import { Reveal, SectionHeading } from '@/components/ui'
 import PostCard from '@/components/cards/PostCard/PostCard'
-import { POSTS } from '@/data/posts'
+import { useBlogRequest } from '@/hooks/useBlogRequest'
+import { listPosts } from '@/services/postsService'
 import styles from './BlogPreviewSection.module.css'
 
+const loadLatest = (signal) => listPosts({ pageSize: 3 }, signal)
+
 export default function BlogPreviewSection() {
-  const latest = POSTS.slice(0, 3)
+  const { data, error, loading } = useBlogRequest(loadLatest)
+  const latest = data?.items ?? []
 
   return (
     <section className={`section ${styles.section}`} id="blog">
@@ -24,13 +28,22 @@ export default function BlogPreviewSection() {
           </div>
         </Reveal>
 
-        <div className={styles.grid}>
-          {latest.map((post, index) => (
-            <Reveal key={post.slug} delay={index * 70} className={styles.cell}>
-              <PostCard post={post} />
-            </Reveal>
-          ))}
+        <div aria-busy={loading}>
+          {loading && <p className={styles.status}>Cargando artículos…</p>}
+          {!error && !loading && latest.length === 0 && (
+            <p className={styles.status}>Todavía no hay artículos publicados.</p>
+          )}
+          <div className={styles.grid}>
+            {latest.map((post, index) => (
+              <Reveal key={post.slug} delay={index * 70} className={styles.cell}>
+                <PostCard post={post} />
+              </Reveal>
+            ))}
+          </div>
         </div>
+        <p role="status" className={error ? styles.status : 'sr-only'}>
+          {error && 'No pudimos cargar los artículos.'}
+        </p>
       </div>
     </section>
   )

@@ -276,8 +276,8 @@ public sealed partial class CatalogSeeder(
     private static TeamMember[] BuildInitialTeam() =>
     [
         TeamMember.Create(
-            slug: "angela-publiese",
-            name: "Angela Publiese",
+            slug: "angela-pugliese",
+            name: "Ángela Pugliese",
             role: "BA/PM · Analista y Project Manager",
             shortRole: "BA/PM",
             imageUrl: "/images/role-pm.png",
@@ -327,8 +327,8 @@ public sealed partial class CatalogSeeder(
             displayOrder: 3),
 
         TeamMember.Create(
-            slug: "rodrigo-alamino",
-            name: "Rodrigo Alamino",
+            slug: "rodrigo-canadas",
+            name: "Rodrigo Cañadas",
             role: "Full-stack & IA",
             shortRole: "Full-stack e IA",
             imageUrl: "/images/role-fullstack.png",

@@ -14,7 +14,13 @@ public sealed class GetTeamMemberBySlugQueryHandler(ITeamRepository repository)
         CancellationToken cancellationToken)
     {
         var slug = Slug.Create(request.Slug);
-        var member = await repository.GetActiveBySlugAsync(slug, cancellationToken)
+        var canonicalSlug = slug.Value switch
+        {
+            "angela-publiese" => Slug.Create("angela-pugliese"),
+            "rodrigo-alamino" => Slug.Create("rodrigo-canadas"),
+            _ => slug,
+        };
+        var member = await repository.GetActiveBySlugAsync(canonicalSlug, cancellationToken)
             ?? throw new NotFoundException("Perfil no encontrado.");
 
         return TeamMapper.ToDto(member);

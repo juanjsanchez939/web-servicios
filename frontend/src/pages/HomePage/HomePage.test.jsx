@@ -1,14 +1,28 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import HomePage from '@/pages/HomePage/HomePage'
+import { POSTS } from '@/data/posts'
+
+vi.mock(import('@/services/apiClient'), async (importOriginal) => ({
+  ...(await importOriginal()),
+  USE_MOCKS: false,
+}))
+
+afterEach(() => vi.unstubAllGlobals())
 
 function renderHome() {
-  return render(
+  const fetchPosts = vi.fn().mockResolvedValue(Response.json({
+    items: POSTS.slice(0, 3),
+    categories: ['Todos'],
+  }))
+  vi.stubGlobal('fetch', fetchPosts)
+  render(
     <MemoryRouter>
       <HomePage />
     </MemoryRouter>,
   )
+  return fetchPosts
 }
 
 describe('HomePage', () => {
@@ -56,5 +70,13 @@ describe('HomePage', () => {
       screen.getByRole('heading', { name: 'Cinco piezas, un solo sistema' }),
     ).toBeInTheDocument()
     expect(document.querySelectorAll('#mapa-servicios a[href^="/servicios/"]')).toHaveLength(5)
+  })
+
+  it('pide los tres últimos artículos a la API y enlaza al detalle', async () => {
+    const fetchPosts = renderHome()
+
+    expect(await screen.findByRole('link', { name: POSTS[0].title }))
+      .toHaveAttribute('href', `/blog/${POSTS[0].slug}`)
+    expect(fetchPosts).toHaveBeenCalledWith('/api/posts?page=1&pageSize=3', expect.any(Object))
   })
 })

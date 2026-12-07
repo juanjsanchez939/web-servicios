@@ -1,10 +1,13 @@
+import { useCallback } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Breadcrumbs, Button, SectionHeading } from '@/components/ui'
 import { PostCard } from '@/components/cards'
 import CTABand from '@/components/sections/CTABand/CTABand'
-import { getPostBySlug, getRelatedPosts } from '@/data/posts'
 import { getMemberBySlug } from '@/data/team'
+import { useBlogRequest } from '@/hooks/useBlogRequest'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
+import { ApiError } from '@/services/apiClient'
+import { readPost } from '@/services/postsService'
 import styles from './ArticlePage.module.css'
 
 function Block({ block }) {
@@ -36,26 +39,29 @@ function Block({ block }) {
 
 export default function ArticlePage() {
   const { slug } = useParams()
-  const post = getPostBySlug(slug)
+  const loadArticle = useCallback((signal) => readPost(slug, signal), [slug])
+  const { data: post, error, loading } = useBlogRequest(loadArticle)
+  const missing = error instanceof ApiError && error.status === 404
   const author = post ? getMemberBySlug(post.author) : null
+  const title = post?.title ?? (missing ? 'Artículo no encontrado' : 'Artículo del blog')
 
-  useDocumentTitle(post ? post.title : 'Artículo no encontrado', post?.excerpt)
+  useDocumentTitle(title, post?.excerpt)
 
   if (!post) {
     return (
       <section className={`section ${styles.notFound}`}>
         <div className="container">
-          <h1 className="type-h1">Artículo no encontrado</h1>
-          <p className={styles.notFoundText}>
-            El artículo que buscas no existe o cambió de enlace.
+          <h1 className="type-h1">{title}</h1>
+          {loading && <p className={styles.notFoundText}>Cargando artículo…</p>}
+          <p role="status" className={error ? styles.notFoundText : 'sr-only'}>
+            {missing && 'El artículo que buscas no existe o cambió de enlace.'}
+            {error && !missing && 'No pudimos cargar el artículo. Intenta de nuevo más tarde.'}
           </p>
           <Button href="/blog">Ver blog</Button>
         </div>
       </section>
     )
   }
-
-  const related = getRelatedPosts(post.slug, 3)
 
   return (
     <>
@@ -106,16 +112,18 @@ export default function ArticlePage() {
         </div>
       </article>
 
-      <section className={`section blueprint-grid ${styles.related}`}>
-        <div className="container">
-          <SectionHeading eyebrow="Seguí leyendo" title="Artículos relacionados" />
-          <div className={styles.relatedGrid}>
-            {related.map((item) => (
-              <PostCard key={item.slug} post={item} />
-            ))}
+      {post.related.length > 0 && (
+        <section className={`section blueprint-grid ${styles.related}`}>
+          <div className="container">
+            <SectionHeading eyebrow="Seguí leyendo" title="Artículos relacionados" />
+            <div className={styles.relatedGrid}>
+              {post.related.map((item) => (
+                <PostCard key={item.slug} post={item} />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <CTABand
         title="¿Estás construyendo algo parecido?"

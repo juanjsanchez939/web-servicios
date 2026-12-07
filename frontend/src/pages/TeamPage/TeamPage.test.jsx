@@ -16,13 +16,16 @@ describe('TeamPage', () => {
     ).toBeInTheDocument()
 
     for (const name of [
-      'Angela Publiese',
+      'Ángela Pugliese',
       'Rodrigo Rivera',
       'Lucas Fuentes',
-      'Rodrigo Alamino',
+      'Rodrigo Cañadas',
       'Juan Sanchez',
     ]) {
       expect(screen.getByRole('link', { name })).toBeInTheDocument()
     }
+
+    expect(screen.getByRole('link', { name: 'Ángela Pugliese' })).toHaveAttribute('href', '/equipo/angela-pugliese')
+    expect(screen.getByRole('link', { name: 'Rodrigo Cañadas' })).toHaveAttribute('href', '/equipo/rodrigo-canadas')
   })
 })

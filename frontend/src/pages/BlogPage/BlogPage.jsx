@@ -1,12 +1,16 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PostCard } from '@/components/cards'
-import { BLOG_CATEGORIES, FEATURED_POST, POSTS } from '@/data/posts'
+import { Button } from '@/components/ui'
+import { useBlogRequest } from '@/hooks/useBlogRequest'
 import { ApiError } from '@/services/apiClient'
 import { subscribeNewsletter } from '@/services/newsletterService'
+import { listPosts } from '@/services/postsService'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { EMAIL_PATTERN } from '@/utils/validators'
 import styles from './BlogPage.module.css'
+
+const loadFeatured = (signal) => listPosts({ featured: true, pageSize: 1 }, signal)
 
 function FeaturedPost({ post }) {
   return (
@@ -123,8 +127,21 @@ export default function BlogPage() {
   )
 
   const [category, setCategory] = useState('Todos')
-  const posts = POSTS.filter((post) => post.slug !== FEATURED_POST.slug)
-  const visible = category === 'Todos' ? posts : posts.filter((post) => post.category === category)
+  const [page, setPage] = useState(1)
+  const loadPosts = useCallback((signal) => listPosts({ category, page }, signal), [category, page])
+  const featured = useBlogRequest(loadFeatured)
+  const listing = useBlogRequest(loadPosts)
+  const featuredPost = featured.data?.items[0]
+  const categories = listing.data?.categories ?? featured.data?.categories ?? listing.previousData?.categories ?? []
+  const visible = listing.data?.items.filter((post) => post.slug !== featuredPost?.slug) ?? []
+  const totalPages = listing.data?.totalPages ?? listing.previousData?.totalPages ?? 0
+  const loadError = listing.error ? 'No pudimos cargar los artículos.' :
+    featured.error ? 'No pudimos cargar el artículo destacado.' : null
+
+  function selectCategory(item) {
+    setCategory(item)
+    setPage(1)
+  }
 
   return (
     <>
@@ -138,13 +155,13 @@ export default function BlogPage() {
           </p>
 
           <div className={styles.filters} role="group" aria-label="Filtrar por categoría">
-            {BLOG_CATEGORIES.map((item) => (
+            {categories.map((item) => (
               <button
                 key={item}
                 type="button"
                 className={`${styles.filter} ${category === item ? styles.filterActive : ''}`}
                 aria-pressed={category === item}
-                onClick={() => setCategory(item)}
+                onClick={() => selectCategory(item)}
               >
                 {item}
               </button>
@@ -153,24 +170,44 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <section className={`section blueprint-grid ${styles.featuredSection}`}>
-        <div className="container">
-          <p className={styles.sectionLabel}>Destacado</p>
-          <FeaturedPost post={FEATURED_POST} />
-        </div>
-      </section>
+      {featuredPost && (
+        <section className={`section blueprint-grid ${styles.featuredSection}`}>
+          <div className="container">
+            <p className={styles.sectionLabel}>Destacado</p>
+            <FeaturedPost post={featuredPost} />
+          </div>
+        </section>
+      )}
 
       <section className={`section blueprint-grid ${styles.gridSection}`}>
         <div className="container">
           <p className={styles.sectionLabel}>Últimos artículos</p>
-          {visible.length ? (
-            <div className={styles.grid}>
-              {visible.map((post) => (
-                <PostCard key={post.slug} post={post} />
-              ))}
+          <p role="status" className={loadError ? styles.empty : 'sr-only'}>{loadError}</p>
+          <div aria-busy={listing.loading}>
+            {listing.loading && <p className={styles.empty}>Cargando artículos…</p>}
+            {listing.data && visible.length === 0 && (
+              <p className={styles.empty}>Todavía no hay artículos en esta categoría.</p>
+            )}
+            {visible.length > 0 && (
+              <div className={styles.grid}>
+                {visible.map((post) => (
+                  <PostCard key={post.slug} post={post} />
+                ))}
+              </div>
+            )}
+          </div>
+          {totalPages > 1 && (
+            <div className={styles.pagination} role="group" aria-label="Páginas del blog">
+              <Button variant="secondary" disabled={listing.loading || page === 1}
+                onClick={() => setPage(page - 1)}>
+                Anterior
+              </Button>
+              <span>Página {page} de {totalPages}</span>
+              <Button variant="secondary" disabled={listing.loading || page >= totalPages}
+                onClick={() => setPage(page + 1)}>
+                Siguiente
+              </Button>
             </div>
-          ) : (
-            <p className={styles.empty}>Todavía no hay artículos en esta categoría.</p>
           )}
         </div>
       </section>

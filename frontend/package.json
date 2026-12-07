@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest",
     "test:run": "vitest run",
-    "test:forms:integration": "node --test tests/integration/forms.test.mjs"
+    "test:forms:integration": "node --test tests/integration/forms.test.mjs",
+    "test:blog:integration": "node --test tests/integration/blog.test.mjs"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.0",

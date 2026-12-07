@@ -169,6 +169,15 @@
   color: var(--color-text-500);
 }
 
+.pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+  color: var(--color-text-900);
+}
+
 .newsletter {
   padding-block: 56px;
   background: var(--ink-950);

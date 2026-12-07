@@ -70,7 +70,7 @@ variantes de un mismo componente.
 - **Proyectos:** 5 huecos en estado “Próximamente”. No hay cifras inventadas.
 - **Testimonio:** no se incluye hasta tener una cita real.
 - **Equipo:** nombres y roles reales sincronizados en todas las pantallas
-  (Angela Publiese, Rodrigo Rivera, Lucas Fuentes, Rodrigo Alamino y Juan
+  (Ángela Pugliese, Rodrigo Rivera, Lucas Fuentes, Rodrigo Cañadas y Juan
   Sanchez). Las imágenes son ilustraciones de rol; se pueden sustituir por
   fotos reales manteniendo el encuadre.
 - **Contacto:** email y teléfono son placeholder.

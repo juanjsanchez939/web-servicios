@@ -24,7 +24,7 @@
 - Espacios: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128.
 - Rutas: `/`, `/servicios`, `/servicios/:slug`, `/equipo`, `/equipo/:rol`, `/blog`, `/blog/:slug`, `/contacto`, `/privacidad`, `/terminos`, `*` → 404. `Proyectos` es ancla `#proyectos` en Home.
 - Copy fijo: H1 Home "Software a medida, del frontend al despliegue."; subtítulo "Somos cinco especialistas en React, .NET, DevOps e IA. Diseñamos, construimos y desplegamos productos digitales que aguantan producción."; 5 servicios (Frontend, Backend y APIs, DevOps y Cloud, Full-stack e IA, Análisis y gestión); proceso 01 Descubrimiento · 02 Diseño técnico · 03 Desarrollo · 04 Despliegue y soporte.
-- Equipo real (handoff): Angela Publiese (BA/PM), Rodrigo Rivera (Backend), Lucas Fuentes (Frontend), Rodrigo Alamino (Full-stack e IA), Juan Sanchez (DevOps). Verificar roles exactos en `design/reference/v-team-roles.png` antes de escribir `team.js`.
+- Equipo real (handoff): Ángela Pugliese (BA/PM), Rodrigo Rivera (Backend), Lucas Fuentes (Frontend), Rodrigo Cañadas (Full-stack e IA), Juan Sanchez (DevOps). Verificar roles exactos en `design/reference/v-team-roles.png` antes de escribir `team.js`.
 - Proyectos: 5 huecos "Próximamente". Sin cifras ni testimonios inventados.
 - Assets: usar `design/illustrations/*.png` copiados a `frontend/public/images/`. Sin fotos de stock.
 - A11y: contraste AA, foco visible (ring azul 2 px), targets táctiles ≥44 px, menú móvil cierra con Escape y atrapa foco.
