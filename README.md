@@ -40,11 +40,55 @@ npm run lint         # oxlint
 | `frontend/.env.development` | Sí | `VITE_USE_MOCKS=true` para desarrollo |
 | `frontend/.env.test` | Sí | mocks activos en tests |
 | `frontend/.env.example` | Sí | referencia de variables |
-| `frontend/.env` | No (gitignored) | overrides locales |
+| `frontend/.env.development.local` | No (gitignored) | ajustes locales para `npm run dev` |
 
 - `VITE_API_URL=/api` usa el proxy de Vite hacia `http://localhost:5000`.
 - Los **mocks solo se activan** con `VITE_USE_MOCKS=true` **y** en desarrollo.
   Un build de producción nunca simula envíos: sin backend, el formulario muestra un error legible.
+
+### Conectar contacto y newsletter en local
+
+Para usar los endpoints reales desde el frontend, instala el SDK de .NET indicado en
+`backend/global.json`, Docker con Compose y `dotnet-ef` 10.x. Desde la raíz del repositorio,
+levanta PostgreSQL y Mailpit, aplica las migraciones e inicia la API.
+
+```bash
+cd backend
+docker compose up --wait
+dotnet ef database update --project src/StackFive.Infrastructure --startup-project src/StackFive.Api
+dotnet run --project src/StackFive.Api
+```
+
+En `frontend/.env.development.local`, establece estos valores. Git ignora este archivo.
+
+```dotenv
+VITE_API_URL=/api
+VITE_USE_MOCKS=false
+```
+
+Desde otra terminal, en la raíz del repositorio, inicia Vite. Si ya está en ejecución,
+reinícialo para que lea el archivo.
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Con ambos servidores en ejecución, comprueba el health check primero en la API y luego
+a través del proxy de Vite. Las dos solicitudes deben devolver HTTP `200` con
+`status` y `checks.postgresql` en `Healthy`.
+
+```bash
+curl -i http://localhost:5000/api/health
+curl -i http://localhost:5173/api/health
+```
+
+En Windows PowerShell, usa `curl.exe` para estas dos comprobaciones.
+
+La interfaz de Mailpit está en `http://localhost:8025` para revisar notificaciones de
+contacto. Mantén las contraseñas, las claves de firma y las credenciales SMTP en la
+configuración privada del backend. Las variables `VITE_*` son visibles en el navegador.
 
 ---
 
