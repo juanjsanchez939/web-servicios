@@ -130,7 +130,7 @@ export const POSTS = [
     date: '21 sep 2026',
     publishedAt: '2026-09-21',
     readTime: '6 min',
-    author: 'rodrigo-alamino',
+    author: 'rodrigo-canadas',
     image: '/images/ai.png',
     body: [
       {
@@ -197,7 +197,7 @@ export const POSTS = [
     date: '14 ago 2026',
     publishedAt: '2026-08-14',
     readTime: '6 min',
-    author: 'angela-publiese',
+    author: 'angela-pugliese',
     image: '/images/analysis.png',
     body: [
       {

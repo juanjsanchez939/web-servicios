@@ -18,6 +18,19 @@ describe('RoleProfilePage', () => {
     expect(screen.getByText('Contratos de API documentados')).toBeInTheDocument()
   })
 
+  it.each([
+    ['angela-publiese', 'Ángela Pugliese'],
+    ['rodrigo-alamino', 'Rodrigo Cañadas'],
+  ])('mantiene el enlace anterior %s y muestra el nombre corregido', async (slug, name) => {
+    render(
+      <MemoryRouter initialEntries={[`/equipo/${slug}`]}>
+        <AppRoutes />
+      </MemoryRouter>,
+    )
+
+    expect(await screen.findByRole('heading', { level: 1, name })).toBeInTheDocument()
+  })
+
   it('muestra un estado de no encontrado para un rol inválido', async () => {
     render(
       <MemoryRouter initialEntries={['/equipo/no-existe']}>

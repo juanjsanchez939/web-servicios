@@ -165,7 +165,7 @@ Dev: `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/user-event`,
 | `*` | 404 |
 
 Slugs de servicios: `frontend`, `backend`, `devops`, `ia-fullstack`, `analisis`.
-Slugs de equipo: `angela-publiese`, `rodrigo-rivera`, `lucas-fuentes`, `rodrigo-alamino`, `juan-sanchez`.
+Slugs de equipo: `angela-pugliese`, `rodrigo-rivera`, `lucas-fuentes`, `rodrigo-canadas`, `juan-sanchez`.
 
 ---
 
