@@ -3,11 +3,11 @@ import { Link, useParams } from 'react-router-dom'
 import { Breadcrumbs, Button, SectionHeading } from '@/components/ui'
 import { PostCard } from '@/components/cards'
 import CTABand from '@/components/sections/CTABand/CTABand'
-import { getMemberBySlug } from '@/data/team'
 import { useApiRequest } from '@/hooks/useApiRequest'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { ApiError } from '@/services/apiClient'
 import { readPost } from '@/services/postsService'
+import { readTeamMember } from '@/services/teamService'
 import styles from './ArticlePage.module.css'
 
 function Block({ block }) {
@@ -37,12 +37,26 @@ function Block({ block }) {
   }
 }
 
+function ArticleAuthor({ slug, date }) {
+  const loadAuthor = useCallback((signal) => readTeamMember(slug, signal), [slug])
+  const { data: author } = useApiRequest(loadAuthor)
+
+  return (
+    <div className={styles.author}>
+      <img src={author?.image ?? '/images/team.png'} alt="" />
+      <div>
+        <p className={styles.authorName}>{author?.name ?? 'Equipo Stack-Five'}</p>
+        <p className={styles.authorMeta}>{author?.role ?? 'Estudio de producto'} · {date}</p>
+      </div>
+    </div>
+  )
+}
+
 export default function ArticlePage() {
   const { slug } = useParams()
   const loadArticle = useCallback((signal) => readPost(slug, signal), [slug])
   const { data: post, error, loading } = useApiRequest(loadArticle)
   const missing = error instanceof ApiError && error.status === 404
-  const author = post ? getMemberBySlug(post.author) : null
   const title = post?.title ?? (missing ? 'Artículo no encontrado' : 'Artículo del blog')
 
   useDocumentTitle(title, post?.excerpt)
@@ -82,15 +96,7 @@ export default function ArticlePage() {
           <h1 className={`type-h1 ${styles.title}`}>{post.title}</h1>
           <p className={styles.excerpt}>{post.excerpt}</p>
 
-          <div className={styles.author}>
-            <img src={author?.image ?? '/images/team.png'} alt="" />
-            <div>
-              <p className={styles.authorName}>{author?.name ?? 'Equipo Stack-Five'}</p>
-              <p className={styles.authorMeta}>
-                {author?.role ?? 'Estudio de producto'} · {post.date}
-              </p>
-            </div>
-          </div>
+          <ArticleAuthor slug={post.author} date={post.date} />
         </header>
 
         <div className="container">

@@ -1,10 +1,20 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import TeamPage from '@/pages/TeamPage/TeamPage'
+import { TEAM } from '@/data/team'
+
+vi.mock(import('@/services/apiClient'), async (importOriginal) => ({
+  ...(await importOriginal()),
+  USE_MOCKS: false,
+}))
+
+afterEach(() => vi.unstubAllGlobals())
 
 describe('TeamPage', () => {
-  it('muestra los cinco perfiles reales del equipo', () => {
+  it('muestra los perfiles del catálogo de equipo', async () => {
+    const fetchTeam = vi.fn(async () => Response.json(TEAM))
+    vi.stubGlobal('fetch', fetchTeam)
     render(
       <MemoryRouter>
         <TeamPage />
@@ -22,10 +32,11 @@ describe('TeamPage', () => {
       'Rodrigo Cañadas',
       'Juan Sanchez',
     ]) {
-      expect(screen.getByRole('link', { name })).toBeInTheDocument()
+      expect(await screen.findByRole('link', { name })).toBeInTheDocument()
     }
 
     expect(screen.getByRole('link', { name: 'Ángela Pugliese' })).toHaveAttribute('href', '/equipo/angela-pugliese')
     expect(screen.getByRole('link', { name: 'Rodrigo Cañadas' })).toHaveAttribute('href', '/equipo/rodrigo-canadas')
+    expect(fetchTeam).toHaveBeenCalledWith('/api/team', expect.any(Object))
   })
 })

@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import HomePage from '@/pages/HomePage/HomePage'
 import { POSTS } from '@/data/posts'
 import { SERVICES } from '@/data/services'
+import { TEAM } from '@/data/team'
 
 vi.mock(import('@/services/apiClient'), async (importOriginal) => ({
   ...(await importOriginal()),
@@ -13,10 +14,11 @@ vi.mock(import('@/services/apiClient'), async (importOriginal) => ({
 afterEach(() => vi.unstubAllGlobals())
 
 function renderHome() {
-  const fetchApi = vi.fn(async (url) => url === '/api/services'
-    ? Response.json(SERVICES)
-    : Response.json({ items: POSTS.slice(0, 3), categories: ['Todos'] }),
-  )
+  const fetchApi = vi.fn(async (url) => {
+    if (url === '/api/services') return Response.json(SERVICES)
+    if (url === '/api/team') return Response.json(TEAM)
+    return Response.json({ items: POSTS.slice(0, 3), categories: ['Todos'] })
+  })
   vi.stubGlobal('fetch', fetchApi)
   render(
     <MemoryRouter>
@@ -81,5 +83,15 @@ describe('HomePage', () => {
     expect(await screen.findByRole('link', { name: POSTS[0].title }))
       .toHaveAttribute('href', `/blog/${POSTS[0].slug}`)
     expect(fetchPosts).toHaveBeenCalledWith('/api/posts?page=1&pageSize=3', expect.any(Object))
+  })
+
+  it('carga el equipo desde la API y enlaza al perfil', async () => {
+    const fetchApi = renderHome()
+    const [member] = TEAM
+    const preview = within(document.getElementById('equipo'))
+
+    expect(await preview.findByRole('link', { name: member.name }))
+      .toHaveAttribute('href', `/equipo/${member.slug}`)
+    expect(fetchApi).toHaveBeenCalledWith('/api/team', expect.any(Object))
   })
 })
