@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 
 const pending = { data: null, error: null, loading: true }
 
-export function useBlogRequest(request) {
+export function useApiRequest(request) {
   const [result, setResult] = useState(null)
 
   useEffect(() => {

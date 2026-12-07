@@ -2,9 +2,10 @@ import { useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { Button, Checkbox, Input, Select, Textarea, Toast } from '@/components/ui'
-import { SERVICE_OPTIONS } from '@/data/services'
+import { useApiRequest } from '@/hooks/useApiRequest'
 import { ApiError } from '@/services/apiClient'
 import { submitContact } from '@/services/contactService'
+import { listServices } from '@/services/servicesService'
 import { validateContact } from '@/utils/validators'
 import { useToast } from '@/hooks/useToast'
 import styles from './ContactForm.module.css'
@@ -17,6 +18,9 @@ const INITIAL = {
   message: '',
   consent: false,
 }
+
+// Slugs admitidos por ServiceSlug en el endpoint de contacto.
+const contactServiceSlugs = new Set(['frontend', 'backend', 'devops', 'ia-fullstack', 'analisis'])
 
 function getContactFieldErrors(error) {
   const fieldErrors = {}
@@ -38,6 +42,11 @@ export default function ContactForm() {
   const [errors, setErrors] = useState({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const { toast, showToast, hideToast } = useToast()
+  const { data: services, error: servicesError, loading: servicesLoading } = useApiRequest(listServices)
+  const options = (services ?? [])
+    .filter(({ slug }) => contactServiceSlugs.has(slug))
+    .map(({ slug, title }) => ({ value: slug, label: title }))
+  const servicesUnavailable = options.length === 0
 
   function update(field) {
     return (event) => {
@@ -57,7 +66,7 @@ export default function ContactForm() {
 
   async function onSubmit(event) {
     event.preventDefault()
-    if (isSubmitting) return
+    if (isSubmitting || servicesUnavailable) return
 
     const form = event.currentTarget
     const result = validateContact(values)
@@ -138,14 +147,18 @@ export default function ContactForm() {
         <Select
           label="Servicio"
           name="service"
-          placeholder="Seleccioná un servicio"
-          options={SERVICE_OPTIONS}
+          placeholder={servicesLoading ? 'Cargando servicios…' : 'Seleccioná un servicio'}
+          options={options}
           value={values.service}
           onChange={update('service')}
           error={errors.service}
-          disabled={isSubmitting}
+          disabled={isSubmitting || servicesUnavailable}
           required
         />
+        <p role="status" className={servicesUnavailable && !servicesLoading ? styles.catalogStatus : 'sr-only'}>
+          {servicesError && 'No pudimos cargar los servicios. Recargá la página para volver a intentar.'}
+          {!servicesError && !servicesLoading && servicesUnavailable && 'Todavía no hay servicios disponibles para consultas.'}
+        </p>
 
         <Textarea
           label="Mensaje"
@@ -172,7 +185,7 @@ export default function ContactForm() {
           }
         />
 
-        <Button type="submit" disabled={isSubmitting} className={styles.submit}>
+        <Button type="submit" disabled={isSubmitting || servicesUnavailable} className={styles.submit}>
           {isSubmitting ? 'Enviando…' : 'Enviar mensaje'}
         </Button>
       </form>

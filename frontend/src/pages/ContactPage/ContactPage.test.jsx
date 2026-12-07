@@ -20,7 +20,13 @@ const contact = {
   consent: true,
 }
 
-function renderContact() {
+function renderContact(submit = vi.fn(), catalog = () => Response.json([
+  { slug: 'frontend', title: 'Servicio frontend de prueba' },
+  { slug: 'fuera-de-catalogo-de-contacto', title: 'Servicio no seleccionable' },
+])) {
+  vi.stubGlobal('fetch', async (url, options) =>
+    url === '/api/services' ? catalog() : submit(url, options),
+  )
   return render(
     <MemoryRouter>
       <ContactPage />
@@ -32,6 +38,7 @@ async function fillContact(user, company = contact.company) {
   await user.type(screen.getByLabelText('Nombre'), contact.name)
   await user.type(screen.getByLabelText('Email'), contact.email)
   await user.type(screen.getByLabelText('Empresa'), company)
+  await screen.findByRole('option', { name: 'Servicio frontend de prueba' })
   await user.selectOptions(screen.getByLabelText('Servicio'), contact.service)
   await user.type(screen.getByLabelText('Mensaje'), contact.message)
   await user.click(screen.getByLabelText(/Acepto la/))
@@ -42,6 +49,7 @@ describe('ContactPage', () => {
     const user = userEvent.setup()
     renderContact()
 
+    await screen.findByRole('option', { name: 'Servicio frontend de prueba' })
     await user.click(screen.getByRole('button', { name: 'Enviar mensaje' }))
 
     expect(screen.getByText('Escribe tu nombre.')).toBeInTheDocument()
@@ -55,10 +63,10 @@ describe('ContactPage', () => {
   it('envía el formulario por HTTP y muestra el éxito cuando la API responde 201', async () => {
     const user = userEvent.setup()
     const fetchMock = vi.fn().mockResolvedValue(Response.json({ ok: true }, { status: 201 }))
-    vi.stubGlobal('fetch', fetchMock)
-    renderContact()
+    renderContact(fetchMock)
 
     await fillContact(user)
+    expect(screen.queryByRole('option', { name: 'Servicio no seleccionable' })).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Enviar mensaje' }))
 
     expect(await screen.findByText('Mensaje enviado')).toBeInTheDocument()
@@ -79,8 +87,7 @@ describe('ContactPage', () => {
         errors: { company: [companyError] },
       }, { status: 400 }))
       .mockResolvedValueOnce(Response.json({ ok: true }, { status: 201 }))
-    vi.stubGlobal('fetch', fetchMock)
-    renderContact()
+    renderContact(fetchMock)
 
     await fillContact(user, invalidCompany)
     await user.click(screen.getByRole('button', { name: 'Enviar mensaje' }))
@@ -101,5 +108,15 @@ describe('ContactPage', () => {
 
     expect(await screen.findByText('Mensaje enviado')).toBeInTheDocument()
     expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it('bloquea el envío y avisa si no puede cargar el catálogo', async () => {
+    const submit = vi.fn()
+    renderContact(submit, () => Response.json({}, { status: 503 }))
+
+    expect(await screen.findByText(/No pudimos cargar los servicios/)).toHaveAttribute('role', 'status')
+    expect(screen.getByLabelText('Servicio')).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Enviar mensaje' })).toBeDisabled()
+    expect(submit).not.toHaveBeenCalled()
   })
 })

@@ -203,8 +203,3 @@ export const SERVICE_FAQ = [
 export function getServiceBySlug(slug) {
   return SERVICES.find((service) => service.slug === slug)
 }
-
-export const SERVICE_OPTIONS = SERVICES.map((service) => ({
-  value: service.slug,
-  label: service.title,
-}))

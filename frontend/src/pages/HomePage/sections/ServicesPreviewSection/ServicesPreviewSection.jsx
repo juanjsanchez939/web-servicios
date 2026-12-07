@@ -1,19 +1,22 @@
 import { Link } from 'react-router-dom'
 import { Reveal, SectionHeading } from '@/components/ui'
 import ServiceCard from '@/components/cards/ServiceCard/ServiceCard'
-import { SERVICES } from '@/data/services'
+import { useApiRequest } from '@/hooks/useApiRequest'
+import { listServices } from '@/services/servicesService'
 import styles from './ServicesPreviewSection.module.css'
 
 export default function ServicesPreviewSection() {
+  const { data: services, error, loading } = useApiRequest(listServices)
+
   return (
     <section className={`section ${styles.section}`} id="servicios">
       <div className="container">
         <Reveal>
           <div className={styles.head}>
             <SectionHeading
-              eyebrow="// servicios · 05 módulos"
+              eyebrow="// servicios"
               title="Lo que construimos, de punta a punta"
-              description="Cinco disciplinas, un solo equipo. Cada servicio se conecta con el resto."
+              description="Cada servicio se conecta con el resto."
               tone="dark"
             />
             <div className={styles.headMeta}>
@@ -25,8 +28,13 @@ export default function ServicesPreviewSection() {
           </div>
         </Reveal>
 
-        <div className={styles.grid}>
-          {SERVICES.map((service, index) => (
+        {loading && <p className={styles.status}>Cargando servicios…</p>}
+        <p role="status" className={error || services?.length === 0 ? styles.status : 'sr-only'}>
+          {error && 'No pudimos cargar los servicios.'}
+          {services?.length === 0 && 'Todavía no hay servicios disponibles.'}
+        </p>
+        <div className={styles.grid} aria-busy={loading}>
+          {services?.map((service, index) => (
             <Reveal key={service.slug} delay={index * 70} className={styles.cell}>
               <ServiceCard service={service} index={index} />
             </Reveal>

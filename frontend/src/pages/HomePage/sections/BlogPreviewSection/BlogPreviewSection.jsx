@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom'
 import { Reveal, SectionHeading } from '@/components/ui'
 import PostCard from '@/components/cards/PostCard/PostCard'
-import { useBlogRequest } from '@/hooks/useBlogRequest'
+import { useApiRequest } from '@/hooks/useApiRequest'
 import { listPosts } from '@/services/postsService'
 import styles from './BlogPreviewSection.module.css'
 
 const loadLatest = (signal) => listPosts({ pageSize: 3 }, signal)
 
 export default function BlogPreviewSection() {
-  const { data, error, loading } = useBlogRequest(loadLatest)
+  const { data, error, loading } = useApiRequest(loadLatest)
   const latest = data?.items ?? []
 
   return (

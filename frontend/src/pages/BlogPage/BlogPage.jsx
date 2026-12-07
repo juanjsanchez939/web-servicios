@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PostCard } from '@/components/cards'
 import { Button } from '@/components/ui'
-import { useBlogRequest } from '@/hooks/useBlogRequest'
+import { useApiRequest } from '@/hooks/useApiRequest'
 import { ApiError } from '@/services/apiClient'
 import { subscribeNewsletter } from '@/services/newsletterService'
 import { listPosts } from '@/services/postsService'
@@ -129,8 +129,8 @@ export default function BlogPage() {
   const [category, setCategory] = useState('Todos')
   const [page, setPage] = useState(1)
   const loadPosts = useCallback((signal) => listPosts({ category, page }, signal), [category, page])
-  const featured = useBlogRequest(loadFeatured)
-  const listing = useBlogRequest(loadPosts)
+  const featured = useApiRequest(loadFeatured)
+  const listing = useApiRequest(loadPosts)
   const featuredPost = featured.data?.items[0]
   const categories = listing.data?.categories ?? featured.data?.categories ?? listing.previousData?.categories ?? []
   const visible = listing.data?.items.filter((post) => post.slug !== featuredPost?.slug) ?? []

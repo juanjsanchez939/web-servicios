@@ -127,6 +127,17 @@ cuando hay más de una página de resultados.
 Para producción, `VITE_API_URL` debe apuntar a la API publicada y PostgreSQL debe contener los
 artículos publicados. La carga inicial automática se ejecuta en `Development`.
 
+#### Verificar los catálogos
+
+Usa el mismo arranque local con las migraciones aplicadas, la API en `Development` y
+`VITE_USE_MOCKS=false`. Con Vite en ejecución, abre una terminal en `frontend` y ejecuta
+`npm run test:catalogs:integration`. La prueba consulta servicios, preguntas frecuentes,
+equipo y proyectos a través del proxy de Vite. También comprueba los detalles, los enlaces
+anteriores de equipo y las respuestas `404`. Usa los datos iniciales y solo realiza lecturas.
+
+En el navegador, revisa los catálogos en portada, el detalle y las FAQ en `/servicios`,
+un perfil en `/equipo`, el autor al abrir una nota y las opciones de servicio en `/contacto`.
+
 ---
 
 ## 2. Stack técnico

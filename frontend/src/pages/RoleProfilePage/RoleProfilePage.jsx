@@ -1,24 +1,32 @@
+import { useCallback } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Breadcrumbs, Button, SectionHeading } from '@/components/ui'
 import CTABand from '@/components/sections/CTABand/CTABand'
 import { CheckIcon } from '@/assets/icons'
-import { getMemberBySlug } from '@/data/team'
+import { useApiRequest } from '@/hooks/useApiRequest'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
+import { ApiError } from '@/services/apiClient'
+import { readTeamMember } from '@/services/teamService'
 import styles from './RoleProfilePage.module.css'
 
 export default function RoleProfilePage() {
   const { rol } = useParams()
-  const member = getMemberBySlug(rol)
+  const loadMember = useCallback((signal) => readTeamMember(rol, signal), [rol])
+  const { data: member, error, loading } = useApiRequest(loadMember)
+  const notFound = error instanceof ApiError && error.status === 404
+  const title = member?.name ?? (notFound ? 'Perfil no encontrado' : 'Perfil del equipo')
 
-  useDocumentTitle(member ? member.name : 'Perfil no encontrado', member?.bio)
+  useDocumentTitle(title, member?.bio)
 
   if (!member) {
     return (
       <section className={`section ${styles.notFound}`}>
         <div className="container">
-          <h1 className="type-h1">Perfil no encontrado</h1>
-          <p className={styles.notFoundText}>
-            La persona que buscas no está en el equipo o cambió de enlace.
+          <h1 className="type-h1">{title}</h1>
+          {loading && <p className={styles.notFoundText}>Cargando perfil…</p>}
+          <p role="status" className={error ? styles.notFoundText : 'sr-only'}>
+            {notFound && 'La persona que buscas no está en el equipo o cambió de enlace.'}
+            {error && !notFound && 'No pudimos cargar el perfil. Intenta de nuevo más tarde.'}
           </p>
           <Button href="/equipo">Ver equipo</Button>
         </div>
