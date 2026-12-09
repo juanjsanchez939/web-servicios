@@ -1,7 +1,7 @@
 export const TEAM = [
   {
     slug: 'angela-publiese',
-    name: 'Angela Publiese',
+    name: 'Angela Pugliese',
     role: 'BA/PM · Analista y Project Manager',
     shortRole: 'BA/PM',
     image: '/images/role-pm.png',

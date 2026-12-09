@@ -16,7 +16,7 @@ describe('TeamPage', () => {
     ).toBeInTheDocument()
 
     for (const name of [
-      'Angela Publiese',
+      'Angela Pugliese',
       'Rodrigo Rivera',
       'Lucas Fuentes',
       'Rodrigo Alamino',
