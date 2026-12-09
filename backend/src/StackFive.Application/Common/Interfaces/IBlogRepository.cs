@@ -23,4 +23,20 @@ public interface IBlogRepository
         BlogPost current,
         int limit,
         CancellationToken cancellationToken = default);
+
+    Task<(IReadOnlyList<BlogPost> Items, int TotalCount)> GetAllPagedAsync(
+        int page,
+        int pageSize,
+        CancellationToken cancellationToken = default);
+
+    Task<BlogPost?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
+
+    Task<bool> ExistsBySlugAsync(
+        Slug slug,
+        Guid? excludeId = null,
+        CancellationToken cancellationToken = default);
+
+    Task AddAsync(BlogPost post, CancellationToken cancellationToken = default);
+
+    void Remove(BlogPost post);
 }

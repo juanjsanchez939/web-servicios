@@ -1,8 +1,8 @@
 using Microsoft.Extensions.Logging.Abstractions;
 using StackFive.Application.Common.Exceptions;
 using StackFive.Application.Common.Interfaces;
-using StackFive.Application.Features.Newsletter.SubscribeNewsletter;
-using StackFive.Application.Features.Newsletter.UnsubscribeNewsletter;
+using StackFive.Application.Features.Newsletter.Commands.SubscribeNewsletter;
+using StackFive.Application.Features.Newsletter.Commands.UnsubscribeNewsletter;
 using StackFive.Domain.Entities;
 using StackFive.Domain.ValueObjects;
 using Xunit;
@@ -26,6 +26,13 @@ public sealed class NewsletterTests
             Subscribers.Add(subscriber);
             return Task.CompletedTask;
         }
+
+        public Task<(IReadOnlyList<NewsletterSubscriber> Items, int TotalCount)> GetPagedAsync(
+            bool? activeOnly,
+            int page,
+            int pageSize,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult<(IReadOnlyList<NewsletterSubscriber>, int)>((Subscribers, Subscribers.Count));
     }
 
     private sealed class FakeUnitOfWork : IUnitOfWork

@@ -10,6 +10,11 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<ContactMessage> ContactMessages => Set<ContactMessage>();
     public DbSet<NewsletterSubscriber> NewsletterSubscribers => Set<NewsletterSubscriber>();
     public DbSet<BlogPost> BlogPosts => Set<BlogPost>();
+    public DbSet<ServiceOffering> Services => Set<ServiceOffering>();
+    public DbSet<ServiceFaq> ServiceFaqs => Set<ServiceFaq>();
+    public DbSet<TeamMember> TeamMembers => Set<TeamMember>();
+    public DbSet<Project> Projects => Set<Project>();
+    public DbSet<AdminUser> AdminUsers => Set<AdminUser>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

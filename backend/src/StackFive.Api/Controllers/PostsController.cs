@@ -2,8 +2,8 @@ using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using StackFive.Application.Features.Blog.Dtos;
-using StackFive.Application.Features.Blog.GetPostBySlug;
-using StackFive.Application.Features.Blog.GetPosts;
+using StackFive.Application.Features.Blog.Queries.GetPostBySlug;
+using StackFive.Application.Features.Blog.Queries.GetPosts;
 
 namespace StackFive.Api.Controllers;
 

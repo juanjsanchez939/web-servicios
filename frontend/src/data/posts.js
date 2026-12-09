@@ -130,7 +130,7 @@ export const POSTS = [
     date: '21 sep 2026',
     publishedAt: '2026-09-21',
     readTime: '6 min',
-    author: 'rodrigo-alamino',
+    author: 'rodrigo-canadas',
     image: '/images/ai.png',
     body: [
       {
@@ -197,7 +197,7 @@ export const POSTS = [
     date: '14 ago 2026',
     publishedAt: '2026-08-14',
     readTime: '6 min',
-    author: 'angela-publiese',
+    author: 'angela-pugliese',
     image: '/images/analysis.png',
     body: [
       {
@@ -245,7 +245,5 @@ export function getRelatedPosts(slug, limit = 3) {
 
   return [...sameCategory, ...others].slice(0, limit)
 }
-
-export const FEATURED_POST = POSTS.find((post) => post.featured) ?? POSTS[0]
 
 export const BLOG_CATEGORIES = ['Todos', ...new Set(POSTS.map((post) => post.category))]

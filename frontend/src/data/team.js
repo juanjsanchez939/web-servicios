@@ -1,7 +1,7 @@
 export const TEAM = [
   {
-    slug: 'angela-publiese',
-    name: 'Angela Pugliese',
+    slug: 'angela-pugliese',
+    name: 'Ángela Pugliese',
     role: 'BA/PM · Analista y Project Manager',
     shortRole: 'BA/PM',
     image: '/images/role-pm.png',
@@ -45,8 +45,8 @@ export const TEAM = [
     ],
   },
   {
-    slug: 'rodrigo-alamino',
-    name: 'Rodrigo Alamino',
+    slug: 'rodrigo-canadas',
+    name: 'Rodrigo Cañadas',
     role: 'Full-stack & IA',
     shortRole: 'Full-stack e IA',
     image: '/images/role-fullstack.png',
@@ -76,9 +76,15 @@ export const TEAM = [
   },
 ]
 
+const legacySlugs = new Map([
+  ['angela-publiese', 'angela-pugliese'],
+  ['rodrigo-alamino', 'rodrigo-canadas'],
+])
+
 /**
  * @param {string} slug
  */
 export function getMemberBySlug(slug) {
-  return TEAM.find((member) => member.slug === slug)
+  const canonicalSlug = legacySlugs.get(slug) ?? slug
+  return TEAM.find((member) => member.slug === canonicalSlug)
 }

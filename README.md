@@ -28,7 +28,7 @@ npm run dev          # http://localhost:5173
 Comprobación rápida:
 
 ```bash
-npm run test:run     # suite completa (61 tests)
+npm run test:run     # suite del frontend
 npm run build        # build de producción en frontend/dist
 npm run lint         # oxlint
 ```
@@ -40,11 +40,103 @@ npm run lint         # oxlint
 | `frontend/.env.development` | Sí | `VITE_USE_MOCKS=true` para desarrollo |
 | `frontend/.env.test` | Sí | mocks activos en tests |
 | `frontend/.env.example` | Sí | referencia de variables |
-| `frontend/.env` | No (gitignored) | overrides locales |
+| `frontend/.env.development.local` | No (gitignored) | ajustes locales para `npm run dev` |
 
 - `VITE_API_URL=/api` usa el proxy de Vite hacia `http://localhost:5000`.
 - Los **mocks solo se activan** con `VITE_USE_MOCKS=true` **y** en desarrollo.
   Un build de producción nunca simula envíos: sin backend, el formulario muestra un error legible.
+
+### Conectar contacto y newsletter en local
+
+Para usar los endpoints reales desde el frontend, instala el SDK de .NET indicado en
+`backend/global.json`, Docker con Compose y `dotnet-ef` 10.x. Desde la raíz del repositorio,
+levanta PostgreSQL y Mailpit, aplica las migraciones e inicia la API.
+
+```bash
+cd backend
+docker compose up --wait
+dotnet ef database update --project src/StackFive.Infrastructure --startup-project src/StackFive.Api
+dotnet run --project src/StackFive.Api
+```
+
+En `frontend/.env.development.local`, establece estos valores. Git ignora este archivo.
+
+```dotenv
+VITE_API_URL=/api
+VITE_USE_MOCKS=false
+```
+
+Desde otra terminal, en la raíz del repositorio, inicia Vite. Si ya está en ejecución,
+reinícialo para que lea el archivo.
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Con ambos servidores en ejecución, comprueba el health check primero en la API y luego
+a través del proxy de Vite. Las dos solicitudes deben devolver HTTP `200` con
+`status` y `checks.postgresql` en `Healthy`.
+
+```bash
+curl -i http://localhost:5000/api/health
+curl -i http://localhost:5173/api/health
+```
+
+En Windows PowerShell, usa `curl.exe` para estas dos comprobaciones.
+
+La interfaz de Mailpit está en `http://localhost:8025` para revisar notificaciones de
+contacto. Mantén las contraseñas, las claves de firma y las credenciales SMTP en la
+configuración privada del backend. Las variables `VITE_*` son visibles en el navegador.
+
+#### Verificar los formularios
+
+Con Vite, la API, PostgreSQL y Mailpit en ejecución en local, abre una terminal en `frontend` y ejecuta:
+
+```bash
+npm run test:forms:integration
+```
+
+La prueba usa el proxy de Vite en el puerto `5173` y Mailpit en el `8025`. Envía solicitudes
+HTTP reales, verifica los errores `400` de ambos formularios y comprueba la notificación de
+contacto y la reutilización del identificador de la suscripción. Cada ejecución registra una
+consulta y una suscripción de prueba con correos `@example.test` en la base local.
+
+Para probarlo desde el navegador, abre la pestaña **Red** de las herramientas de desarrollo y
+usa dos direcciones ficticias `@example.test` que no hayas usado antes en esa base.
+
+1. En `http://localhost:5173/contacto`, completa el formulario con datos de prueba y un mensaje
+   de al menos 20 caracteres. Acepta el consentimiento y envía. Comprueba el `201` de
+   `POST /api/contact`, el aviso de éxito y la notificación en Mailpit.
+2. En `http://localhost:5173/blog`, suscribe la otra dirección ficticia y comprueba el `201`
+   de `POST /api/newsletter`. Repite con el mismo correo y comprueba el `200`, el mismo
+   identificador en ambas respuestas y la confirmación en la pantalla.
+
+#### Verificar el blog dinámico
+
+Usa el mismo arranque local con `VITE_USE_MOCKS=false`. Al arrancar en `Development` después
+de aplicar las migraciones, la API carga los artículos iniciales que faltan. Desde `frontend`,
+ejecuta `npm run test:blog:integration` para verificar el listado, los filtros, la paginación,
+el destacado, el detalle y el `404` a través del proxy de Vite.
+
+En el navegador, comprueba los tres artículos más recientes en `/`, el destacado y los filtros
+en `/blog`, y el cuerpo con los artículos relacionados al abrir una nota. La paginación aparece
+cuando hay más de una página de resultados.
+
+Para producción, `VITE_API_URL` debe apuntar a la API publicada y PostgreSQL debe contener los
+artículos publicados. La carga inicial automática se ejecuta en `Development`.
+
+#### Verificar los catálogos
+
+Usa el mismo arranque local con las migraciones aplicadas, la API en `Development` y
+`VITE_USE_MOCKS=false`. Con Vite en ejecución, abre una terminal en `frontend` y ejecuta
+`npm run test:catalogs:integration`. La prueba consulta servicios, preguntas frecuentes,
+equipo y proyectos a través del proxy de Vite. También comprueba los detalles, los enlaces
+anteriores de equipo y las respuestas `404`. Usa los datos iniciales y solo realiza lecturas.
+
+En el navegador, revisa los catálogos en portada, el detalle y las FAQ en `/servicios`,
+un perfil en `/equipo`, el autor al abrir una nota y las opciones de servicio en `/contacto`.
 
 ---
 
@@ -84,7 +176,7 @@ Dev: `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/user-event`,
 | `*` | 404 |
 
 Slugs de servicios: `frontend`, `backend`, `devops`, `ia-fullstack`, `analisis`.
-Slugs de equipo: `angela-publiese`, `rodrigo-rivera`, `lucas-fuentes`, `rodrigo-alamino`, `juan-sanchez`.
+Slugs de equipo: `angela-pugliese`, `rodrigo-rivera`, `lucas-fuentes`, `rodrigo-canadas`, `juan-sanchez`.
 
 ---
 

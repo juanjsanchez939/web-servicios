@@ -2,7 +2,8 @@ import { SectionHeading, TechPill } from '@/components/ui'
 import TeamCard from '@/components/cards/TeamCard/TeamCard'
 import CTABand from '@/components/sections/CTABand/CTABand'
 import { CheckIcon } from '@/assets/icons'
-import { TEAM } from '@/data/team'
+import { useApiRequest } from '@/hooks/useApiRequest'
+import { listTeam } from '@/services/teamService'
 import { TECH_STACK } from '@/data/stack'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import styles from './TeamPage.module.css'
@@ -23,6 +24,8 @@ const PRINCIPLES = [
 ]
 
 export default function TeamPage() {
+  const { data: members, error, loading } = useApiRequest(listTeam)
+
   useDocumentTitle(
     'Equipo',
     'Cinco especialistas en frontend, backend, DevOps, full-stack e IA, y gestión de producto.',
@@ -78,8 +81,13 @@ export default function TeamPage() {
       <section className={`section blueprint-grid ${styles.people}`}>
         <div className="container">
           <SectionHeading eyebrow="Personas" title="Quién está detrás" />
-          <div className={styles.grid}>
-            {TEAM.map((member) => (
+          {loading && <p>Cargando perfiles…</p>}
+          <p role="status" className={error || members?.length === 0 ? undefined : 'sr-only'}>
+            {error && 'No pudimos cargar los perfiles.'}
+            {members?.length === 0 && 'Todavía no hay perfiles disponibles.'}
+          </p>
+          <div className={styles.grid} aria-busy={loading}>
+            {members?.map((member) => (
               <TeamCard key={member.slug} member={member} />
             ))}
           </div>

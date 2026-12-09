@@ -1,11 +1,16 @@
 import { Accordion, Button, Reveal, SectionHeading } from '@/components/ui'
 import ServiceCard from '@/components/cards/ServiceCard/ServiceCard'
 import CTABand from '@/components/sections/CTABand/CTABand'
-import { METHOD_STEPS, SERVICES, SERVICE_FAQ } from '@/data/services'
+import { METHOD_STEPS } from '@/data/services'
+import { useApiRequest } from '@/hooks/useApiRequest'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
+import { listServiceFaqs, listServices } from '@/services/servicesService'
 import styles from './ServicesPage.module.css'
 
 export default function ServicesPage() {
+  const { data: services, error, loading } = useApiRequest(listServices)
+  const faqs = useApiRequest(listServiceFaqs)
+
   useDocumentTitle(
     'Servicios',
     'Frontend, backend, DevOps, full-stack e IA, y gestión de proyecto. Cinco formas de trabajar con Stack-Five.',
@@ -35,10 +40,15 @@ export default function ServicesPage() {
       <section className={`section blueprint-grid ${styles.services}`}>
         <div className="container">
           <Reveal>
-            <SectionHeading eyebrow="Qué hacemos" title="Cinco formas de trabajar con nosotros" />
+            <SectionHeading eyebrow="Qué hacemos" title="Formas de trabajar con nosotros" />
           </Reveal>
-          <div className={styles.grid}>
-            {SERVICES.map((service, index) => (
+          {loading && <p>Cargando servicios…</p>}
+          <p role="status" className={error || services?.length === 0 ? undefined : 'sr-only'}>
+            {error && 'No pudimos cargar los servicios.'}
+            {services?.length === 0 && 'Todavía no hay servicios disponibles.'}
+          </p>
+          <div className={styles.grid} aria-busy={loading}>
+            {services?.map((service, index) => (
               <Reveal key={service.slug} delay={index * 60} className={styles.gridItem}>
                 <ServiceCard service={service} variant="media" index={index} />
               </Reveal>
@@ -72,7 +82,12 @@ export default function ServicesPage() {
             <SectionHeading eyebrow="Preguntas frecuentes" title="Lo que suelen preguntarnos" />
           </Reveal>
           <Reveal delay={80} className={styles.faqList}>
-            <Accordion items={SERVICE_FAQ} />
+            {faqs.loading && <p>Cargando preguntas frecuentes…</p>}
+            <p role="status" className={faqs.error || faqs.data?.length === 0 ? undefined : 'sr-only'}>
+              {faqs.error && 'No pudimos cargar las preguntas frecuentes.'}
+              {faqs.data?.length === 0 && 'Todavía no hay preguntas frecuentes.'}
+            </p>
+            {faqs.data?.length > 0 && <Accordion items={faqs.data} />}
           </Reveal>
         </div>
       </section>

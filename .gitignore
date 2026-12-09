@@ -41,3 +41,4 @@ TestResults/
 *.trx
 *.coverage
 *.coveragexml
+backlog.md
