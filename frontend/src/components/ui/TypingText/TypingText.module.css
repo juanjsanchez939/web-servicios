@@ -1,0 +1,25 @@
+.typing {
+  display: inline;
+}
+
+.cursor {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  margin-left: 2px;
+  background: var(--cyan);
+  vertical-align: middle;
+  animation: typing-blink 0.8s steps(2, start) infinite;
+}
+
+@keyframes typing-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    display: none;
+  }
+}

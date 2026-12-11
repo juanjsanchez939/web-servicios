@@ -1,4 +1,4 @@
-import { Button, MatrixRain } from '@/components/ui'
+import { Button, MatrixRain, TypingText } from '@/components/ui'
 import HeroConsole from './HeroConsole'
 import styles from './HeroSection.module.css'
 
@@ -14,7 +14,7 @@ export default function HeroSection() {
         <div className={styles.copy}>
           <p className={styles.eyebrow}>
             <span className={styles.status} aria-hidden="true" />
-            ~/stack-five $ estado: disponible
+            <TypingText text="~/stack-five $ estado: disponible" speed={40} delay={300} />
           </p>
 
           <h1 className={`type-display ${styles.title}`} data-text="Software que aguanta producción.">
