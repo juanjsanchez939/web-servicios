@@ -1,4 +1,5 @@
 .console {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -10,6 +11,21 @@
     0 0 0 1px rgba(34, 211, 238, 0.04),
     0 30px 80px rgba(0, 0, 0, 0.45);
   overflow: hidden;
+}
+
+.console::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 10;
 }
 
 .bar {

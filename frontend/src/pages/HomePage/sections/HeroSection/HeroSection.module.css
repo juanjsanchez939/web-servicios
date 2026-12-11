@@ -85,6 +85,42 @@
   margin: 0;
   max-width: 760px;
   color: var(--text-dark-1);
+  position: relative;
+}
+
+.title::before,
+.title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.title::before {
+  color: var(--cyan);
+  animation: glitch-1 8s infinite;
+}
+
+.title::after {
+  color: var(--violet);
+  animation: glitch-2 8s infinite;
+}
+
+@keyframes glitch-1 {
+  0%, 92%, 100% { opacity: 0; transform: none; }
+  93% { opacity: 0.8; transform: translate(-2px, 1px); }
+  94% { opacity: 0; }
+  95% { opacity: 0.6; transform: translate(2px, -1px); }
+  96% { opacity: 0; }
+}
+
+@keyframes glitch-2 {
+  0%, 94%, 100% { opacity: 0; transform: none; }
+  95% { opacity: 0.8; transform: translate(2px, -1px); }
+  96% { opacity: 0; }
+  97% { opacity: 0.6; transform: translate(-2px, 1px); }
+  98% { opacity: 0; }
 }
 
 .subtitle {
@@ -212,5 +248,10 @@
   .actions,
   .consoleWrap {
     animation: none;
+  }
+
+  .title::before,
+  .title::after {
+    display: none;
   }
 }

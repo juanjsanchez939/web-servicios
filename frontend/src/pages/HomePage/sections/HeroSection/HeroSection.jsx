@@ -1,10 +1,11 @@
-import { Button } from '@/components/ui'
+import { Button, MatrixRain } from '@/components/ui'
 import HeroConsole from './HeroConsole'
 import styles from './HeroSection.module.css'
 
 export default function HeroSection() {
   return (
     <section className={`${styles.hero} noise`}>
+      <MatrixRain />
       <span className={styles.grid} aria-hidden="true" />
       <span className={styles.glow} aria-hidden="true" />
       <span className={styles.aurora} aria-hidden="true" />
@@ -16,7 +17,7 @@ export default function HeroSection() {
             ~/stack-five $ estado: disponible
           </p>
 
-          <h1 className={`type-display ${styles.title}`}>
+          <h1 className={`type-display ${styles.title}`} data-text="Software que aguanta producción.">
             Software que{' '}
             <br />
             aguanta producción.
