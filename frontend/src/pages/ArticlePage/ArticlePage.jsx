@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { Breadcrumbs, Button, SectionHeading } from '@/components/ui'
+import { Breadcrumbs, Button, ResponsiveImage, SectionHeading } from '@/components/ui'
 import { PostCard } from '@/components/cards'
 import CTABand from '@/components/sections/CTABand/CTABand'
 import { useApiRequest } from '@/hooks/useApiRequest'
@@ -43,7 +43,7 @@ function ArticleAuthor({ slug, date }) {
 
   return (
     <div className={styles.author}>
-      <img src={author?.image ?? '/images/team.png'} alt="" />
+      <ResponsiveImage src={author?.image ?? '/images/team.png'} alt="" />
       <div>
         <p className={styles.authorName}>{author?.name ?? 'Equipo Stack-Five'}</p>
         <p className={styles.authorMeta}>{author?.role ?? 'Estudio de producto'} · {date}</p>
@@ -101,7 +101,7 @@ export default function ArticlePage() {
 
         <div className="container">
           <div className={styles.cover}>
-            <img src={post.image} alt="" />
+            <ResponsiveImage src={post.image} alt="" />
           </div>
         </div>
 

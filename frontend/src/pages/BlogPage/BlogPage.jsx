@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PostCard } from '@/components/cards'
-import { Button } from '@/components/ui'
+import { Button, ResponsiveImage } from '@/components/ui'
 import { useApiRequest } from '@/hooks/useApiRequest'
 import { ApiError } from '@/services/apiClient'
 import { subscribeNewsletter } from '@/services/newsletterService'
@@ -16,7 +16,7 @@ function FeaturedPost({ post }) {
   return (
     <article className={styles.featured}>
       <div className={styles.featuredMedia}>
-        <img src={post.image} alt="" />
+        <ResponsiveImage src={post.image} alt="" />
       </div>
       <div className={styles.featuredBody}>
         <p className={styles.meta}>

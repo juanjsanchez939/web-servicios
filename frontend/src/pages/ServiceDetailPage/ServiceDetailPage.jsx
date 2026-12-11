@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { Button, Breadcrumbs, SectionHeading, TechPill } from '@/components/ui'
+import { Button, Breadcrumbs, ResponsiveImage, SectionHeading, TechPill } from '@/components/ui'
 import CTABand from '@/components/sections/CTABand/CTABand'
 import ProcessSection from '@/components/sections/ProcessSection/ProcessSection'
 import { CheckIcon } from '@/assets/icons'
@@ -90,7 +90,7 @@ export default function ServiceDetailPage() {
 
       <div className="container">
         <div className={styles.band}>
-          <img src={service.image} alt="" />
+          <ResponsiveImage src={service.image} alt="" />
         </div>
       </div>
 

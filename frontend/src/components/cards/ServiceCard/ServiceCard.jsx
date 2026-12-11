@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowIcon, ChartIcon, CodeIcon, DatabaseIcon, ShieldIcon, SparkIcon } from '@/assets/icons'
+import { ResponsiveImage } from '@/components/ui'
 import styles from './ServiceCard.module.css'
 
 const ICONS = {
@@ -44,7 +45,7 @@ export default function ServiceCard({ service, variant = 'default', index = 0 })
       <article className={`${styles.card} ${styles.mediaCard}`}>
         {header}
         <div className={styles.media}>
-          <img src={service.image} alt="" loading="lazy" />
+          <ResponsiveImage src={service.image} alt="" />
         </div>
         <div className={styles.mediaBody}>
           <h3 className={styles.title}>

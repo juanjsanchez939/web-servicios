@@ -1,10 +1,11 @@
 import { CONTACT } from '@/data/navigation'
+import { ResponsiveImage } from '@/components/ui'
 import styles from './ContactInfoPanel.module.css'
 
 export default function ContactInfoPanel() {
   return (
     <aside className={styles.panel} aria-label="Datos de contacto">
-      <img className={styles.image} src="/images/contact.png" alt="" />
+      <ResponsiveImage className={styles.image} src="/images/contact.png" alt="" />
 
       <p className={styles.label}>Contacto directo</p>
 

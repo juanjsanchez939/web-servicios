@@ -1,4 +1,4 @@
-import { SectionHeading, TechPill } from '@/components/ui'
+import { ResponsiveImage, SectionHeading, TechPill } from '@/components/ui'
 import TeamCard from '@/components/cards/TeamCard/TeamCard'
 import CTABand from '@/components/sections/CTABand/CTABand'
 import { CheckIcon } from '@/assets/icons'
@@ -45,7 +45,7 @@ export default function TeamPage() {
       </section>
 
       <div className={styles.band}>
-        <img src="/images/team.png" alt="Ilustración del equipo trabajando en un producto digital" />
+        <ResponsiveImage src="/images/team.png" alt="Ilustración del equipo trabajando en un producto digital" />
       </div>
 
       <section className={`section blueprint-grid ${styles.method}`}>

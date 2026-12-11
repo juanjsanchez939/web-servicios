@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Badge } from '@/components/ui'
+import { Badge, ResponsiveImage } from '@/components/ui'
 import styles from './PostCard.module.css'
 
 /**
@@ -10,7 +10,7 @@ export default function PostCard({ post }) {
   return (
     <article className={styles.card}>
       <div className={styles.media}>
-        <img src={post.image} alt="" loading="lazy" />
+        <ResponsiveImage src={post.image} alt="" />
       </div>
       <div className={styles.body}>
         <div className={styles.meta}>

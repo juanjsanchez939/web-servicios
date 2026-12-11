@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "test": "vitest",
     "test:run": "vitest run",
+    "optimize:images": "node scripts/optimize-images.mjs",
     "test:forms:integration": "node --test tests/integration/forms.test.mjs",
     "test:blog:integration": "node --test tests/integration/blog.test.mjs",
     "test:catalogs:integration": "node --test tests/integration/catalogs.test.mjs"
@@ -31,6 +32,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "jsdom": "^31.0.1",
     "oxlint": "^1.94.0",
+    "sharp": "^0.35.6",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
   }

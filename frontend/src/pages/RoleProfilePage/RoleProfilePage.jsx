@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { Breadcrumbs, Button, SectionHeading } from '@/components/ui'
+import { Breadcrumbs, Button, ResponsiveImage, SectionHeading } from '@/components/ui'
 import CTABand from '@/components/sections/CTABand/CTABand'
 import { CheckIcon } from '@/assets/icons'
 import { useApiRequest } from '@/hooks/useApiRequest'
@@ -61,7 +61,7 @@ export default function RoleProfilePage() {
             </div>
 
             <div className={styles.visual}>
-              <img src={member.image} alt={`Ilustración de ${member.name}`} />
+              <ResponsiveImage src={member.image} alt={`Ilustración de ${member.name}`} />
             </div>
           </div>
         </div>

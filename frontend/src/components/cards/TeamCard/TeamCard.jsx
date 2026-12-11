@@ -1,4 +1,5 @@
 ﻿import { Link } from 'react-router-dom'
+import { ResponsiveImage } from '@/components/ui'
 import styles from './TeamCard.module.css'
 
 /**
@@ -9,7 +10,7 @@ export default function TeamCard({ member }) {
   return (
     <article className={styles.card}>
       <div className={styles.media}>
-        <img src={member.image} alt={`Ilustración de ${member.name}`} loading="lazy" />
+        <ResponsiveImage src={member.image} alt={`Ilustración de ${member.name}`} />
       </div>
       <div className={styles.body}>
         <h3 className={styles.name}>
